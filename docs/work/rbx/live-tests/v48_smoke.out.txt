@@ -1,0 +1,11 @@
+COMPLETE None {"results": [48]}
+OUTPUT PlaceVersion 48
+OUTPUT InviteRewards true true remote false
+OUTPUT ShopConfig loads true GroupId 0
+OUTPUT new keys true true settings v47 true store kept true v41 lock true
+OUTPUT daily +1 off true DailyView free roll gone true
+OUTPUT RewardsView v48 true LikeForRewardServer kept true
+OUTPUT GetGroupsAsync live true 125
+OUTPUT PromptJoinAsync member true true
+OUTPUT core true TEST_MODE true CombatUtil true
+OUTPUT DataSaveCore loads true

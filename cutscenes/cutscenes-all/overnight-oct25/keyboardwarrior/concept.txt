@@ -1,0 +1,52 @@
+KEYBOARD WARRIOR — "I END THEM."   (LEGENDARY · ability: CAPS LOCK, passive: air-walk on keycaps)   v1 mockup, 23.0 s, 1280x720 30fps
+Not in game. Nothing published. Character = default grey R6 placeholder (built from blocks, same proportions).
+
+PLOT (setup -> turn -> payoff)
+A giant chat window glows in a dark room: xX_Pr0_Xx: "ur blessing is trash lol" / "bro cant even type" / "ratio + L".
+The camera cranes down to a backlit keyboard; two grey R6 dummy arms start typing the reply, slow:
+"i don't lose arguments." — then he keeps going, an essay, faster and faster (WPM gauge -> OVERCLOCK) until keys
+POP OFF the keyboard and float up into a staircase. The R6 dummy materialises (wireframe -> solid) and AIR-WALKS
+up the keycaps (each step lights up and plays the next note of a rising melody). At the top he raises his arm,
+the real CAPS LOCK key flies off the keyboard into his hand and grows, a crosshair locks onto the bubble that
+said "ur blessing is trash lol"... CAPS LOCK LED ON: every letter on screen flips to UPPERCASE and "I END THEM." slams in.
+He fires the giant key: it smashes the message, the screen cracks and glitches -> their window BLUE-SCREENS
+(":( xX_Pr0_Xx ran into a problem... STOP CODE: CAPS_LOCK"), giant ALT and F4 keycaps slam down, the window
+CRT-shuts-off -> "xX_Pr0_Xx has left the game." Keycaps drop in to spell KEYBOARD WARRIOR, LEGENDARY, cursor blinking,
+then the whole picture switches off like an old monitor.
+Keeps the old ALT+F4 / blue-screen gag, reinvented as the payoff. Fits the real kit: CAPS LOCK projectile at the
+target you aim at + air-walk on keycaps.
+
+LOOK
+Palette: graphite black + ONE acid-green keyboard backlight (line-art edges, legends, UI); white-hot green for the
+CAPS LOCK flip; the opponent's BSOD blue is the only other colour (their screen dying). LEGENDARY gold (255,200,50).
+Fonts (OFL): JetBrains Mono (chat/keys/typing), Silkscreen (HUD labels, tag), Press Start 2P (WPM digits).
+Custom UI: chat window, chamfered reply panel, WPM gauge, lock-on crosshair with range/caps readouts, system toast.
+Techniques: one continuous 2.5D camera move through a 3D keyboard world (crane, pull-back, whip to over-the-shoulder),
+per-key backlight bleed + press ripples, keys physically leaving the board to become the stairs, focus-darkening while
+aiming, per-letter uppercase flip, chromatic glitch + slice glitch on impact, CRT power-off transitions, scanlines.
+
+LINE
+"i don't lose arguments."  ->  CAPS LOCK  ->  "I DON'T LOSE ARGUMENTS.  I END THEM."
+
+BEATS (seconds)
+0.35 / 1.25 / 2.05  the three insults pop in (notification pings)
+2.9-4.0   crane down to the keyboard, "is typing..."
+4.0-6.4   reply typed, slow -> fast, synced to real key presses (dummy arms hit the right keys)
+6.4-8.9   essay frenzy, WPM -> OVERCLOCK, 7.3 keys start popping off and flying up
+8.9       pull back wide: keyboard, giant screen, floating keycap staircase; 9.25 dummy materialises
+10.05-12.7 air-walk up 11 keys (rising melody)
+12.94     CAPS LOCK key flies to his hand and grows; 13.54 crosshair locks on the insult
+14.29     LED ON -> UPPERCASE flip, 14.57 "I END THEM." slams
+15.14     fire; 15.46 impact, crack, glitch; 15.91 blue screen
+16.81 ALT, 17.03 F4 slam; 17.58 window CRT-off; 18.03 "xX_Pr0_Xx has left the game."
+18.68-20.0 keycaps drop in: KEYBOARD / WARRIOR, LEGENDARY, ABILITY > CAPS LOCK, blinking cursor
+21.98     whole picture CRT-off -> back to game
+
+PORT TO ROBLOX
+- Easiest faithful port is a tiny 3D set in a ViewportFrame (or workspace + CutsceneCamera): 61 keycap Parts
+  (one MeshPart keycap reused, legends as SurfaceGuis, green Neon edges/PointLights), the R6 dummy rig, a SurfaceGui
+  chat screen, then tween the Camera CFrame along the same keyframes. Everything else is ScreenGui on top.
+- Pure 2D alternative: pre-render the keyboard shots as flipbooks; the chat window, reply panel, WPM gauge, crosshair,
+  BSOD, toast and title are all plain ScreenGui frames/TextLabels/ImageLabels with tweens.
+- BSOD/ALT/F4/CRT-off are ScreenGui tricks (frame colour swap, two keycap images dropping, Size tween to a line then a dot).
+- Sound: our own synth (mockup); swap to uploaded versions in game.

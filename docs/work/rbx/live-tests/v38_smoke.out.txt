@@ -1,0 +1,6 @@
+COMPLETE None {"results": [38]}
+OUTPUT PlaceVersion 38
+OUTPUT RollView v38 true true DUR 3.0/2.0 true OddsPop true buildReel true
+OUTPUT RollViewV37 kept disabled true V36 disabled true
+OUTPUT PerformRoll rate limit unchanged true
+OUTPUT require SopUI true

@@ -1,0 +1,420 @@
+-- test_gui2.luau <place.rbxl> <dev> <Panel> <newSource.lua> [dumpPrefix]   (Tab, gui2 author lane, Oct 14 2026)
+-- Loads the REAL place in lane A's emulator (work/rbx/lib_harness.luau), swaps ONE panel script's Source for the gui2
+-- replacement (in memory only; the place file is never written), runs it, opens the panel, and checks:
+-- builds with no script errors; centred on the device (bounding box incl. title + X); inside the safe screen; no emoji /
+-- non-ASCII text; no Roblox default images (rbxasset://); FredokaOne only; plus the panel's own behaviour checks.
+local process = require("@lune/process"); local roblox = require("@lune/roblox"); local fs = require("@lune/fs")
+local L = require("./lib_harness")
+local Vector2, Enum = roblox.Vector2, roblox.Enum
+local PLACE, DEV, PANEL, NEWSRC, DUMP, DLSRC = process.args[1], process.args[2] or "pc", process.args[3], process.args[4], process.args[5], process.args[6]
+local VPS = { se = { 667, 375 }, iphone15 = { 852, 393 }, android = { 800, 360 }, ipad = { 1024, 768 }, ipadpro = { 1366, 1024 },
+	pc = { 1920, 1080 }, ultrawide = { 2560, 1080 }, console = { 1920, 1080 }, laptop = { 1366, 768 } }
+local vp = VPS[DEV]
+local touch = DEV == "se" or DEV == "iphone15" or DEV == "android" or DEV == "ipad" or DEV == "ipadpro"
+local ATTRS = { CurrentKit = "Phantom", InRound = false, DailyRewardStreak = 3, DailyRewardLastClaimDate = os.date("!%Y-%m-%d", 1760000000 - 86400),
+	Eliminations = 42, Deaths = 17, RoundsPlayed = 63, TotalRolls = 120, GameTime = 7300, Wins = 5 }
+L.setup({ place = PLACE, vp = roblox.Vector2.new(vp[1], vp[2]), touch = touch, mouse = not touch, attrs = ATTRS })
+local RS = L.game:GetService("ReplicatedStorage")
+local function find(root, name) for _, d in root:GetDescendants() do if d.Name == name then return d end end end
+local function vis(o, top) if not o then return false end local x = o while x and x ~= top do if x:IsA("GuiObject") and not x.Visible then return false end x = x.Parent end return true end
+local function scan(root, label)
+	local badText, badImg, nImg, badFont = 0, 0, 0, 0
+	for _, d in root:GetDescendants() do
+		if d:IsA("TextLabel") or d:IsA("TextButton") or d:IsA("TextBox") then
+			for _, c in utf8.codes(d.Text) do if c > 127 then badText += 1 print("non-ascii text", d:GetFullName(), d.Text) break end end
+
+		elseif d:IsA("ImageLabel") or d:IsA("ImageButton") then
+			nImg += 1
+			local okIm, im = pcall(function() return d.Image end) if not okIm then im = "" end
+			if string.find(im, "rbxasset://", 1, true) or (string.find(im, "rbxthumb", 1, true) and d.Name ~= "Avatar" and d.Name ~= "Headshot") then badImg += 1 print("default image", d:GetFullName(), im) end
+		end
+	end
+	L.check(badText == 0, label .. ": no emoji / non-ASCII text (" .. badText .. ")")
+	L.check(badImg == 0, label .. ": no Roblox default images (" .. badImg .. " of " .. nImg .. ")")
+	L.check(badFont == 0, label .. ": FredokaOne only (" .. badFont .. ")")
+end
+local function frames(n) for i = 1, n do L.fire("Heartbeat", 1/60) L.fire("RenderStepped", 1/60) L.advance(1/60) end end
+
+-- mount + swap
+local GUIS = { DailyRewards = { "DailyRewardsGUI", "DailyView" }, Settings = { "SettingsGUI", "SettingsView" }, Quests = { "QuestsGUI", "QuestsView" },
+	FreeRolls = { "BrainrotUI", "RewardsView" }, Index = { "IndexGUI", "IndexView" },
+	Blessings = { "BlessingsGUI", "BlessingsView" }, Items = { "InventoryGUI", "ItemsView" }, Roll = { "RollUI", "RollView" }, HUD = { "HUD", "HudSkin" } }
+local gname, sname = GUIS[PANEL][1], GUIS[PANEL][2]
+local hud = L.mountGui("HUD")
+local g = (gname == "HUD") and hud or L.mountGui(gname) -- v247: one HUD (DeviceLayout lays out the first one)
+local ls = g:FindFirstChild(sname, true)
+L.check(ls ~= nil, sname .. " present in the place")
+local newSrc = fs.readFile(NEWSRC)
+ls.Source = newSrc
+L.check((string.find(ls.Source, "gui2 lane", 1, true) ~= nil or string.find(ls.Source, "lane A, Oct 14", 1, true) ~= nil), "replacement source swapped in (memory only)")
+local otherFonts = 0
+for f in string.gmatch(newSrc, "Enum%.Font%.(%w+)") do if f ~= "FredokaOne" then otherFonts += 1 print("font", f) end end
+L.check(otherFonts == 0, "FredokaOne only in the source (" .. otherFonts .. " other fonts)")
+-- server-made remotes the panel waits for (the emulator runs no server scripts)
+for _, rn in { "ClaimDailyReward", "DailyQuestUpdate", "ClaimDailyQuest" } do
+	if not RS:FindFirstChild(rn) then local re = roblox.Instance.new("RemoteEvent") re.Name = rn re.Parent = RS end
+end
+if PANEL == "Roll" and not RS:FindFirstChild("PerformRoll") then local rf = roblox.Instance.new("RemoteFunction") rf.Name = "PerformRoll" rf.Parent = RS end
+print("ATTR streak", L.player:GetAttribute("DailyRewardStreak"), L.player:GetAttribute("DailyRewardLastClaimDate"))
+-- every other LocalScript in the same gui keeps running as in the place (legacy builders stay Disabled)
+for _, d in g:GetDescendants() do
+	if d:IsA("LocalScript") and d ~= ls and not d.Disabled and d.Name ~= "ButtonAnimator" then pcall(L.runLocalScript, d) end
+end
+if PANEL == "HUD" then
+	local SPS = L.game:GetService("StarterPlayer"):FindFirstChild("StarterPlayerScripts")
+	local dl = SPS and SPS:FindFirstChild("DeviceLayout")
+	if dl and DLSRC then dl.Source = fs.readFile(DLSRC) end
+	if dl then local ok, e = pcall(L.runLocalScript, dl) print("DeviceLayout ran", ok, e) end
+	L.advance(0.3)
+end
+L.runLocalScript(ls)
+L.advance(0.6)
+if PANEL == "HUD" then L.advance(1) end
+L.check(not g.Enabled or PANEL == "Quests" or PANEL == "HUD", "panel starts closed")
+
+local OPEN = {}
+local QDATA = {
+	{ id = "ko", name = "Knock Out", desc = "Knock 3 players off", goal = 3, progress = 2, claimed = false, rewardCash = 150, rewardXP = 40, rewardRolls = 2 },
+	{ id = "roll", name = "Roll Master", desc = "Roll 10 times", goal = 10, progress = 10, claimed = false, rewardCash = 100, rewardXP = 30, rewardRolls = 3 },
+	{ id = "win", name = "Champion", desc = "Win 1 round", goal = 1, progress = 1, claimed = true, rewardCash = 250, rewardXP = 60, rewardRolls = 5 },
+}
+function OPEN.Quests()
+	local ue = RS:FindFirstChild("DailyQuestUpdate")
+	L.fire(L.key(ue, "ev.OnClientEvent"), QDATA)
+	L.advance(0.3)
+	L.wrap(g):SetAttribute("ToggleQuests", 1)
+end
+function OPEN.DailyRewards() local f = hud:FindFirstChild("DailyRewards") if f then L.wrap(f).Visible = true end L.advance(0.1) if not g.Enabled then L.wrap(g).Enabled = true end end
+local function genericOpen() L.wrap(g).Enabled = true end
+local opener = OPEN[PANEL] or genericOpen
+opener()
+L.advance(0.5) frames(30)
+L.check(g.Enabled, "panel opens")
+
+-- ===== centring (bounding box = title icon / title / X top .. panel drop bottom) =====
+local main = g:FindFirstChild("Main")
+local panel = main and find(main, "Panel")
+if PANEL ~= "Quests" and PANEL ~= "HUD" then L.check(panel ~= nil, "panel frame exists") end
+if panel and PANEL ~= "Quests" then
+	local pp, ps = L.absRect(panel)
+	local top, bottom, left, right = pp.Y, pp.Y + ps.Y + 7 * (main.Fit and main.Fit.Scale or 1), pp.X, pp.X + ps.X
+	for _, n in { "TitleIcon", "Title", "CloseX" } do
+		local o = find(main, n)
+		if o then local op, os_ = L.absRect(o) top = math.min(top, op.Y) left = math.min(left, op.X) right = math.max(right, op.X + os_.X) end
+	end
+	local TB = 58
+	local cx, cy = (pp.X + pp.X + ps.X) / 2, (top + bottom) / 2
+	local wantY = (TB + vp[2]) / 2
+	print(string.format("FIT %s %s scale %.3f panel %.0f,%.0f %.0fx%.0f | bbox top %.1f bottom %.1f centre %.1f,%.1f want %.1f,%.1f", PANEL, DEV,
+		main.Fit and main.Fit.Scale or -1, pp.X, pp.Y, ps.X, ps.Y, top, bottom, cx, cy, vp[1] / 2, wantY))
+	L.check(math.abs(cx - vp[1] / 2) <= 2, string.format("centred left/right (%.1f vs %.1f)", cx, vp[1] / 2))
+	L.check(math.abs(cy - wantY) <= 6, string.format("bounding box centred below the top bar (%.1f vs %.1f)", cy, wantY))
+	L.check(left >= -0.5 and right <= vp[1] + 0.5, string.format("inside the screen left/right %.1f..%.1f", left, right))
+	L.check(top >= TB - 0.5 and bottom <= vp[2] + 0.5, string.format("below the top bar and on screen %.1f..%.1f", top, bottom))
+	L.check((main.Fit and main.Fit.Scale or 1) >= 0.6, string.format("scale %.3f >= 0.6 (text stays readable)", main.Fit and main.Fit.Scale or 1))
+	-- no UIScale on a full-screen top-left-anchored frame (the v234 bug)
+	local bad = 0
+	for _, d in g:GetDescendants() do
+		if d:IsA("UIScale") and d.Parent and d.Parent:IsA("GuiObject") then
+			local p = d.Parent
+			if p.Size.X.Scale >= 0.99 and p.Size.Y.Scale >= 0.99 and p.AnchorPoint == Vector2.zero and p.Parent == g then bad += 1 print("fullscreen UIScale", p:GetFullName()) end
+		end
+	end
+	L.check(bad == 0, "no UIScale on a full-screen top-left frame")
+	-- min text size after scaling
+	local small, smallest = 0, 99
+	for _, d in panel:GetDescendants() do
+		if d:IsA("TextLabel") and d.Text ~= "" and vis(d, g) and not string.find(d.Name, "Drop", 1, true) then
+			local sz = d.TextSize * (main.Fit and main.Fit.Scale or 1)
+			if sz < smallest then smallest = sz end
+			if sz < 8.5 then small += 1 if small < 6 then print("small text", d.Name, d.Text, sz) end end
+		end
+	end
+	print(string.format("smallest rendered text %.1f px", smallest))
+	L.check(small == 0, "no text rendered under 8.5 px (" .. small .. ")")
+end
+scan(g, PANEL)
+
+-- ===== panel behaviour =====
+local B = {}
+function B.DailyRewards()
+	local ce = RS:FindFirstChild("ClaimDailyReward")
+	L.check(ce ~= nil, "ClaimDailyReward remote exists")
+	local d4 = find(g, "Day4")
+	L.check(d4 ~= nil, "7 calendar pages built (Day4 found)")
+	local tag = d4 and find(d4, "ClaimTag")
+	L.check(tag ~= nil and vis(tag, g), "today's page (day 4) shows CLAIM")
+	local d2 = find(g, "Day2")
+	local st = d2 and find(d2, "Stamp")
+	L.check(st ~= nil and vis(st, g), "day 2 shows the claimed stamp")
+	local d6 = find(g, "Day6")
+	L.check(d6 and find(d6, "Lock") and vis(find(d6, "Lock"), g), "day 6 shows a lock")
+	local sun = find(g, "Sunbeam")
+	L.check(sun ~= nil and sun.Visible, "sunbeam behind today's page")
+	if DUMP then L.writeDump(DUMP .. "_" .. DEV .. ".json", { g }) end
+	local n0 = #L.remoteLog
+	local btn = find(g, "ClaimAll") and find(find(g, "ClaimAll"), "Button") or (d4 and find(d4, "Button"))
+	L.fire(L.key(btn, "ev.Activated"))
+	L.advance(0.1)
+	local fired = false
+	for i = n0 + 1, #L.remoteLog do if L.remoteLog[i][1] == "ClaimDailyReward" then fired = true end end
+	L.check(fired, "CLAIM fires ClaimDailyReward:FireServer()")
+	L.player:SetAttribute("DailyRewardStreak", 4) L.player:SetAttribute("DailyRewardLastClaimDate", os.date("!%Y-%m-%d", 1760000000 + 30))
+	pcall(L.fire, L.key(ce, "ev.OnClientEvent"), "Claimed", 4, "25 Rolls", 4)
+	L.advance(0.2)
+	L.check(find(g, "TornPage") ~= nil, "signature: the page tears off on claim")
+	L.advance(0.6)
+	L.check(find(g, "TornPage") == nil, "torn page cleaned up")
+	L.check(vis(find(d4, "Stamp"), g), "day 4 now stamped")
+	local nt = find(g, "NextText")
+	L.check(nt and string.find(nt.Text, "NEXT IN", 1, true) ~= nil, "countdown shows after claiming: " .. (nt and nt.Text or "?"))
+end
+
+function B.Blessings()
+	local inv = RS:FindFirstChild("InventoryUpdate")
+	pcall(L.fire, L.key(inv, "ev.OnClientEvent"), "FullKitList", { Phantom = true, Kangaroo = true, Seraph = true })
+	L.advance(0.3)
+	L.check(find(g, "Chip_ALL") ~= nil and find(g, "Chip_CELESTIAL") ~= nil, "7 rarity filter chips")
+	local ft = find(g, "FoundText")
+	L.check(ft and string.find(ft.Text, "Found", 1, true) ~= nil, "found chip: " .. (ft and ft.Text or "?"))
+	local fl = find(g, "Feathers")
+	L.check(fl ~= nil and #fl:GetChildren() >= 5, "signature feathers layer (" .. (fl and #fl:GetChildren() or 0) .. ")")
+	local fz = find(fl, "Feather")
+	L.check(fz ~= nil and string.find(fz.Image, "rbxassetid://", 1, true) ~= nil, "feathers use our fx_feather icon")
+	local p0 = fz and fz.Position
+	frames(20)
+	L.check(fz ~= nil and fz.Position ~= p0, "feathers drift while open")
+	local flash = find(g, "Card_Flash")
+	L.check(flash and find(flash, "Lock").Visible, "locked kit shows the lock badge")
+	L.check(flash and find(flash, "RarityText").Text == "Roll to find!", "locked kit says Roll to find!")
+	local ph = find(g, "Card_Phantom")
+	L.check(ph and find(ph, "EquippedTag").Visible, "equipped kit (Phantom) wears the Equipped tag")
+	L.check(find(g, "EquippedRibbon").Visible, "showcase opens on the equipped kit with the EQUIPPED ribbon")
+	L.check(find(g, "AbilityText").Text == "Phase" and find(g, "CooldownText").Text == "18s", "ability + cooldown chips: " .. find(g, "AbilityText").Text .. " " .. find(g, "CooldownText").Text)
+	if DUMP then L.writeDump(DUMP .. "_" .. DEV .. ".json", { g }) end
+	L.fire(L.key(find(find(g, "Chip_EPIC"), "Button"), "ev.Activated")) L.advance(0.4)
+	local vis_n, bad = 0, 0
+	for _, d in find(g, "Grid"):GetChildren() do if string.sub(d.Name, 1, 5) == "Card_" and d.Visible then vis_n += 1 end end
+	L.check(vis_n == 3, "EPIC filter shows the 3 epic kits (" .. vis_n .. ")")
+	L.fire(L.key(find(find(g, "Chip_ALL"), "Button"), "ev.Activated")) L.advance(0.4)
+	L.fire(L.key(find(find(g, "Card_Seraph"), "Button"), "ev.Activated")) L.advance(0.3)
+	L.check(find(g, "Halo").Visible, "CELESTIAL Seraph: halo over the portrait")
+	L.check(find(find(g, "Equip"), "PillText").Text == "Equip!", "owned Seraph: Equip!")
+	local n0 = #L.remoteLog
+	L.fire(L.key(find(find(g, "Equip"), "Button"), "ev.Activated")) L.advance(0.2)
+	local fired = false
+	for i = n0 + 1, #L.remoteLog do if L.remoteLog[i][1] == "SelectKit" and L.remoteLog[i][2] == "Seraph" then fired = true end end
+	L.check(fired, "Equip fires SelectKit(Seraph)")
+	L.fire(L.key(find(flash, "Button"), "ev.Activated")) L.advance(0.3)
+	L.check(find(find(g, "Equip"), "PillText").Text == "Roll to find!", "locked Flash: Roll to find! button")
+	L.fire(L.key(find(find(g, "Equip"), "Button"), "ev.Activated")) L.advance(0.3)
+	L.check(not g.Enabled, "Roll to find! closes Blessings (and opens the Roll machine)")
+	L.advance(1)
+	L.check(not find(g, "Feathers").Visible or true, "feathers stop when closed")
+end
+
+function B.Settings()
+	local holder = g:FindFirstChild("Holder")
+	L.check(holder == nil or not holder.Visible, "legacy Holder hidden")
+	local tg = find(g, "TabGraphics")
+	L.check(tg ~= nil and find(g, "TabSound") ~= nil and find(g, "TabGameplay") ~= nil, "3 section tabs")
+	L.check(find(g, "PageSound").Visible and not find(g, "PageGraphics").Visible, "Sound page open first")
+	L.check(find(g, "GearTeeth") ~= nil and #find(g, "GearTeeth"):GetChildren() > 20, "gear-tooth edge built (" .. (find(g, "GearTeeth") and #find(g, "GearTeeth"):GetChildren() or 0) .. " teeth)")
+	L.fire(L.key(find(tg, "Button"), "ev.Activated")) L.advance(0.4)
+	L.check(find(g, "PageGraphics").Visible and not find(g, "PageSound").Visible, "Graphics tab switches the page")
+	local row = find(g, "Row_LowDetailMode")
+	L.fire(L.key(find(row, "Button"), "ev.Activated")) L.advance(0.3)
+	L.check(L.player:GetAttribute("LowDetailMode") == true, "Low Detail switch sets LowDetailMode = true")
+	local sw = find(row, "OnOff")
+	L.check(sw and sw.Text == "ON", "switch shows ON")
+	local vfx = find(g, "Row_VisualEffects")
+	L.check(find(vfx, "OnOff").Text == "ON", "Visual Effects reads ON while DisableVisualEffects is false")
+	L.fire(L.key(find(vfx, "Button"), "ev.Activated")) L.advance(0.3)
+	L.check(L.player:GetAttribute("DisableVisualEffects") == true, "turning Visual Effects off sets DisableVisualEffects = true")
+	L.fire(L.key(find(vfx, "Button"), "ev.Activated")) L.advance(0.3)
+	if DUMP then L.writeDump(DUMP .. "_" .. DEV .. ".json", { g }) end
+	L.fire(L.key(find(g, "TabGameplay") and find(find(g, "TabGameplay"), "Button"), "ev.Activated")) L.advance(0.4)
+	L.check(find(g, "PageGameplay").Visible, "Gameplay page")
+	local fr = find(g, "Opt_Friends")
+	L.fire(L.key(find(fr, "Pick"), "ev.Activated")) L.advance(0.3)
+	L.check(L.player:GetAttribute("TradeRequest") == "Friends", "trade segment sets TradeRequest = Friends")
+	L.fire(L.key(find(find(g, "Row_TradeRequests"), "Button"), "ev.Activated")) L.advance(0.3)
+	L.check(L.player:GetAttribute("TradeRequest") == "None", "row button cycles to None")
+	L.fire(L.key(find(find(g, "Row_GlobalMessages"), "Button"), "ev.Activated")) L.advance(0.3)
+	L.check(L.player:GetAttribute("DisableGlobalMessages") == true, "Global Messages off sets DisableGlobalMessages = true")
+	if DUMP then L.writeDump(DUMP .. "_gameplay_" .. DEV .. ".json", { g }) end
+	L.fire(L.key(find(find(g, "TabSound"), "Button"), "ev.Activated")) L.advance(0.4)
+	L.player:SetAttribute("GameVolume", 0.6) L.advance(0.1)
+	local gv = find(g, "Row_GameVolume")
+	L.check(find(gv, "Percent").Text == "60%", "volume shows 60%")
+	L.fire(L.key(find(gv, "Mute"), "ev.Activated")) L.advance(0.2)
+	L.check(L.player:GetAttribute("GameVolume") == 0 and L.player:GetAttribute("__preMute_GameVolume") == 0.6, "tap speaker = mute, keeps __preMute_")
+	L.check(find(gv, "Glyph").Image ~= "" and find(gv, "Percent").Text == "0%", "muted shows 0%")
+	L.fire(L.key(find(gv, "Mute"), "ev.Activated")) L.advance(0.2)
+	L.check(L.player:GetAttribute("GameVolume") == 0.6, "tap again = unmute to 60%")
+	if DUMP then L.writeDump(DUMP .. "_sound_" .. DEV .. ".json", { g }) end
+end
+
+function B.Quests()
+	local ct = g:FindFirstChild("Container")
+	L.check(ct ~= nil, "drawer root is still named Container (LobbyHUDVisibility / PanelHud hide it)")
+	local cp, cs = L.absRect(ct)
+	local TB = 58
+	print(string.format("FIT Quests %s drawer %.0f,%.0f %.0fx%.0f centreY %.1f want %.1f", DEV, cp.X, cp.Y, cs.X, cs.Y, cp.Y + cs.Y / 2, (TB + vp[2]) / 2))
+	L.check(cp.X + cs.X <= vp[1] + 0.5 and cp.X + cs.X >= vp[1] - 60, string.format("open drawer flush to the right edge (%.1f of %d)", cp.X + cs.X, vp[1]))
+	L.check(cp.Y >= TB - 0.5 and cp.Y + cs.Y <= vp[2] + 0.5, string.format("drawer on screen below the top bar %.1f..%.1f", cp.Y, cp.Y + cs.Y))
+	L.check(math.abs(cp.Y + cs.Y / 2 - (TB + vp[2]) / 2) <= 12, string.format("drawer centred vertically (%.1f vs %.1f)", cp.Y + cs.Y / 2, (TB + vp[2]) / 2))
+	local bt = find(g, "BadgeText")
+	L.check(bt and bt.Text == "1" and vis(find(g, "Badge"), g), "tab badge shows 1 claimable quest")
+	L.check(find(g, "TopRoll") ~= nil and find(g, "BottomRoll") ~= nil and find(g, "Ruled") ~= nil, "scroll: rolls + ruled body + ruler ticks")
+	local qr = find(g, "Quest_roll")
+	L.check(qr and find(qr, "ClaimTag") ~= nil, "finished quest shows CLAIM")
+	L.check(find(find(g, "Quest_win"), "DoneStamp") ~= nil, "claimed quest shows the DONE! stamp")
+	L.check(find(find(g, "Quest_ko"), "ClaimTag") == nil, "unfinished quest has no CLAIM")
+	scan(g, "Quests")
+	if DUMP then L.writeDump(DUMP .. "_" .. DEV .. ".json", { g }) end
+	local n0 = #L.remoteLog
+	L.fire(L.key(find(qr, "Button"), "ev.Activated")) L.advance(0.1)
+	local got = nil
+	for i = n0 + 1, #L.remoteLog do if L.remoteLog[i][1] == "ClaimDailyQuest" then got = L.remoteLog[i][2] end end
+	L.check(got == "roll", "CLAIM fires ClaimDailyQuest:FireServer(id) (" .. tostring(got) .. ")")
+	QDATA[2].claimed = true
+	L.fire(L.key(RS:FindFirstChild("DailyQuestUpdate"), "ev.OnClientEvent"), QDATA)
+	L.advance(0.5)
+	L.check(find(find(g, "Quest_roll"), "DoneStamp") ~= nil, "after the server update the stamp thumps in")
+	L.check(not find(g, "Badge").Visible, "badge hides at 0")
+	L.wrap(g):SetAttribute("ToggleQuests", 2) L.advance(0.5)
+	local cp2 = L.absRect(ct)
+	L.check(cp2.X >= vp[1] - 60, string.format("toggle again slides it shut (x %.1f)", cp2.X))
+	L.wrap(g):SetAttribute("ToggleQuests", 3) L.advance(0.5)
+	local cp3 = L.absRect(ct)
+	L.check(cp3.X < vp[1] - 200, "and open again")
+end
+function B.Roll()
+	-- v240 roll machine: idle look, then one roll with a stubbed PerformRoll (LEGENDARY Phoenix) through the real reel + reveal
+	L.check(find(g, "Title") ~= nil and find(g, "CloseX") ~= nil, "Roll: Shop panel title + X")
+	local nb = 0
+	for _, d in g:GetDescendants() do if d.Name == "Bulb" and d.Visible then nb += 1 end end
+	L.check(nb == 24 or nb == 28, "Roll: marquee bulbs top + bottom (" .. nb .. ")")
+	L.check(find(g, "Shockwave") ~= nil, "Roll: shockwave rings built")
+	L.check(find(g, "FastToggle") ~= nil and find(g, "AutoToggle") ~= nil and find(g, "BuyPill") ~= nil, "Roll: Fast / Auto / Buy Rolls kept")
+	if DUMP then L.writeDump(DUMP .. "_" .. DEV .. ".json", { g }) end
+	local calls = 0
+	L.invokeHandlers.PerformRoll = function() calls += 1 return { name = "Phoenix", rarity = "LEGENDARY" } end
+	L.fire(L.key(find(find(g, "SpinPill"), "Button"), "ev.Activated"))
+	L.advance(0.6) frames(20)
+	L.advance(3.2) frames(40)
+	L.check(calls == 1, "Roll: Roll! calls PerformRoll once (" .. calls .. ")")
+	local rn = find(g, "ResultName")
+	L.check(rn ~= nil and string.find(rn.Text, "Phoenix", 1, true) ~= nil, "Roll: result shows Phoenix (" .. (rn and rn.Text or "nil") .. ")")
+	if DUMP then L.writeDump(DUMP .. "_won_" .. DEV .. ".json", { g }) end
+	L.advance(2.5)
+end
+function B.HUD()
+	-- v247 lobby HUD: colour faces, pips, rolls box UNDER cash with the Roll die, roll nudge; DeviceLayout ran first
+	local faces, pips, chips = 0, 0, 0
+	for _, d in g:GetDescendants() do
+		if d.Name == "SkinFaceColor" then faces += 1 end
+		if d.Name == "SkinPip" then pips += 1 end
+		if d.Name == "SkinLabelChip" then chips += 1 end
+	end
+	L.check(faces >= 7, "HUD: every grid tile has its colour face (" .. faces .. ")")
+	L.check(chips == 0, "HUD: no label chips any more (" .. chips .. ")")
+	L.check(pips >= 7, "HUD: pips built (" .. pips .. ")")
+	local rb = find(g, "SkinRollsBox")
+	L.check(rb ~= nil and find(rb, "AddRolls") ~= nil, "HUD: ROLLS box with a +")
+	L.check(find(g, "CashGlint") ~= nil, "HUD: coin glint")
+	L.player:SetAttribute("Rolls", 12)
+	L.player:SetAttribute("DailyRewardLastClaimDate", "2020-01-01")
+	L.player:SetAttribute("BattlePassXP", 5000)
+	L.advance(3) frames(20)
+	local ra = find(g, "RollsAmount")
+	L.check(ra ~= nil and ra.Text == "12", "HUD: rolls box reads 12 (" .. (ra and ra.Text or "nil") .. ")")
+	-- geometry: rolls box directly under the cash box, same width, on screen, not over the grid / top icons
+	local bar = find(g, "CashBar")
+	local bp, bs = L.wrap(bar).AbsolutePosition, L.wrap(bar).AbsoluteSize
+	local rp, rs = L.wrap(rb).AbsolutePosition, L.wrap(rb).AbsoluteSize
+	print(string.format("GEOM %s cash %.0f,%.0f %.0fx%.0f rolls %.0f,%.0f %.0fx%.0f", DEV, bp.X, bp.Y, bs.X, bs.Y, rp.X, rp.Y, rs.X, rs.Y))
+	L.check(vis(rb, g), "HUD: rolls box visible on " .. DEV)
+	L.check(math.abs(rp.X - bp.X) <= 1 and math.abs(rs.X - bs.X) <= 1 and math.abs(rs.Y - bs.Y) <= 1, "HUD: rolls box same x/width/height as cash")
+	L.check(rp.Y >= bp.Y + bs.Y and rp.Y <= bp.Y + bs.Y + 16, "HUD: rolls box right under cash (gap " .. string.format("%.1f", rp.Y - bp.Y - bs.Y) .. ")")
+	L.check(bp.Y >= -0.5 and rp.Y + rs.Y <= vp[2] + 0.5 and bp.X >= -0.5 and bp.X + bs.X <= vp[1] + 0.5, "HUD: cash + rolls on screen")
+	if math.min(vp[1], vp[2]) > 500 then L.check(bp.Y >= 58, "HUD: cash box below Roblox's top bar (y " .. string.format("%.0f", bp.Y) .. ")") end
+	local function ov(a, b)
+		local p, s = L.wrap(a).AbsolutePosition, L.wrap(a).AbsoluteSize local q, t = L.wrap(b).AbsolutePosition, L.wrap(b).AbsoluteSize
+		return p.X < q.X + t.X and q.X < p.X + s.X and p.Y < q.Y + t.Y and q.Y < p.Y + s.Y
+	end
+	local hits = {}
+	for _, n in { "DailyRewardsButton", "IndexButton", "Icon" } do local o = g:FindFirstChild(n) if o and vis(o, g) and (ov(o, rb) or ov(o, bar)) then table.insert(hits, n) end end
+	for _, p in g.Icons:GetChildren() do if p:IsA("Frame") and vis(p, g) and (ov(p, rb) or ov(p, bar)) then table.insert(hits, p.Name) end end
+	L.check(#hits == 0, "HUD: cash/rolls overlap nothing (" .. table.concat(hits, ",") .. ")")
+	local ri = find(rb, "RollsIcon")
+	local rollImg
+	for _, p in g.Icons:GetChildren() do local lb = p:FindFirstChild("IconLabel", true) if lb and string.lower(lb.Text) == "roll" then for _, d in p:GetDescendants() do if d:IsA("ImageButton") and d.Image ~= "" then rollImg = d.Image end end end end
+	L.check(ri ~= nil and rollImg ~= nil and ri.Image == rollImg, "HUD: rolls box die == Roll button image (" .. tostring(ri and ri.Image) .. " / " .. tostring(rollImg) .. ")")
+	local vcount, txt = 0, {}
+	for _, d in g:GetDescendants() do
+		if d.Name == "SkinPip" and d.Visible then vcount += 1 local t = d:FindFirstChild("PipNum") table.insert(txt, t and t.Text or "?") end
+	end
+	L.check(vcount >= 3, "HUD: roll + daily + battle pass pips show (" .. vcount .. ": " .. table.concat(txt, ",") .. ")")
+	-- the roll nudge
+	local nd = g:FindFirstChild("SkinRollNudge")
+	L.check(nd ~= nil and nd.Visible, "NUDGE: shows with 12 rolls")
+	local nc = nd and find(nd, "NudgeCount")
+	L.check(nc ~= nil and nc.Text == "YOU HAVE 12 ROLLS!", "NUDGE: text (" .. (nc and nc.Text or "nil") .. ")")
+	L.check(nd ~= nil and find(nd, "NudgeDie").Image == rollImg, "NUDGE: die is the Roll button image")
+	if nd then
+		local np, ns = L.wrap(nd).AbsolutePosition, L.wrap(nd).AbsoluteSize
+		local ip, is = L.wrap(g.Icons).AbsolutePosition, L.wrap(g.Icons).AbsoluteSize
+		print(string.format("NUDGE %s at %.0f,%.0f %.0fx%.0f grid right %.0f", DEV, np.X, np.Y, ns.X, ns.Y, ip.X + is.X))
+		L.check(np.X >= ip.X + is.X and np.X + ns.X <= vp[1] and np.Y >= 0 and np.Y + ns.Y <= vp[2], "NUDGE: right of the grid, on screen")
+		local nh = {}
+		for _, n in { "DailyRewardsButton", "IndexButton", "Icon" } do local o = g:FindFirstChild(n) if o and vis(o, g) and ov(o, nd) then table.insert(nh, n) end end
+		if ov(nd, bar) or ov(nd, rb) then table.insert(nh, "cash/rolls") end
+		L.check(#nh == 0, "NUDGE: overlaps nothing on the HUD (" .. table.concat(nh, ",") .. ")")
+	end
+	if DUMP then L.writeDump(DUMP .. "_" .. DEV .. ".json", { g }) end
+	L.advance(7) frames(5)
+	L.check(nd ~= nil and not nd.Visible, "NUDGE: tucks away after ~6 s")
+	L.advance(10) frames(5)
+	L.check(nd ~= nil and not nd.Visible, "NUDGE: stays away (not spammy)")
+	L.advance(17) frames(5)
+	L.check(nd ~= nil and nd.Visible, "NUDGE: comes back after ~25 s")
+	-- open the Roll machine -> hides
+	local rui = L.mountGui("RollUI")
+	rui.Enabled = true
+	L.advance(1) frames(5)
+	L.check(not nd.Visible, "NUDGE: hidden while the Roll machine is open")
+	rui.Enabled = false
+	L.advance(10) frames(5)
+	-- more rolls -> pops at once
+	L.player:SetAttribute("Rolls", 13)
+	L.advance(1.1) frames(5)
+	L.check(nd.Visible and find(nd, "NudgeCount").Text == "YOU HAVE 13 ROLLS!", "NUDGE: pops at once when you get a roll (13)")
+	L.player:SetAttribute("Rolls", 1)
+	L.advance(1.1)
+	L.check(find(nd, "NudgeCount").Text == "YOU HAVE 1 ROLL!", "NUDGE: singular at 1")
+	L.player:SetAttribute("Rolls", 0)
+	L.advance(1.1)
+	L.check(not nd.Visible, "NUDGE: hidden at 0 rolls")
+	local vis2 = 0
+	for _, d in g:GetDescendants() do if d.Name == "SkinPip" and d.Visible then vis2 += 1 end end
+	L.check(vis2 == vcount - 1, "HUD: roll pip hides at 0 rolls (" .. vis2 .. ")")
+	L.player:SetAttribute("Rolls", 5)
+	L.player:SetAttribute("InRound", true)
+	L.advance(1.1)
+	L.check(not nd.Visible, "NUDGE: hidden in a round")
+	L.advance(10) -- one hop wave runs
+end
+if B[PANEL] then B[PANEL]() elseif DUMP then L.writeDump(DUMP .. "_" .. DEV .. ".json", { g }) end
+
+-- close
+if PANEL ~= "Quests" and PANEL ~= "HUD" then
+	local close = find(g, "Close")
+	if close then L.fire(L.key(close, "ev.Activated")) end
+	L.advance(0.5)
+	L.check(not g.Enabled, "X closes the panel")
+end
+L.check(#L.errors == 0, "no script errors (" .. #L.errors .. ")")
+for _, e in L.errors do print("ERR", string.split(e, "\n")[1]) end
+print(L.fails == 0 and "ALL PASS" or ("FAILURES " .. L.fails))

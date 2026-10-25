@@ -1,0 +1,7 @@
+COMPLETE None {"results": [45]}
+OUTPUT PlaceVersion 45
+OUTPUT roll equip rule true
+OUTPUT phoenix hooks true true true
+OUTPUT crown true necro true
+OUTPUT v44 kept true v43 kept true
+OUTPUT CombatUtil loads true

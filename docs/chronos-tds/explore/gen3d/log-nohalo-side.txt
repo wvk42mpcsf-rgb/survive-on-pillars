@@ -1,0 +1,4 @@
+[   1.5s] submit 200 {"status":"IN_QUEUE","request_id":"01a1600e-6c7f-7aa2-8b0e-006721ae42f7","response_url":"https://queue.fal.run/fal-ai/nano-banana-pro/requests/01a1600e-6c7f-7aa2-8b0e-006721ae42f7","status_url":"https://queue.fal.run/fal-ai/nano-banana-pro/requests/01a1600e-6c7f-7aa2-8b0e-006721ae42f7/status","cancel_url":"https://queue.fal.run/fal-ai/nano-banana-pro/requests/01a1600e-6c7f-7aa2-8b0e-006721ae42f7/cancel","logs":null,"metrics":{},"queue_position":0,"user_queue_position":0,"user_queued_count":1}
+[  25.6s] result 200 {"images":[{"url":"https://v3b.fal.media/files/b/0aaf4f6c/-un3eklRfUUOVEVfPMdFX_fBdfMnLX.png","content_type":"image/png","file_name":"-un3eklRfUUOVEVfPMdFX_fBdfMnLX.png","file_size":null,"width":null,"height":null}],"description":""}
+[  26.2s] saved /home/user/tab/files/game/chronos-tds/explore/gen3d/nohalo-side_images_0.png 1059665
+[  26.2s] END

@@ -1,0 +1,15 @@
+state=COMPLETE error=None results={"results": []}
+[OUTPUT] 2026-10-10T04:21:10.95Z subscribed to TabLiveTest_668680 in 0.093s
+[OUTPUT] 2026-10-10T04:21:12Z publish 1 true  call took 0.033s
+[OUTPUT] 2026-10-10T04:21:12.35Z publish 2 true  call took 0.033s
+[OUTPUT] 2026-10-10T04:21:12.683Z publish 3 true  call took 0.033s
+[OUTPUT] 2026-10-10T04:21:13.033Z publish 4 true  call took 0.033s
+[OUTPUT] 2026-10-10T04:21:13.383Z publish 5 true  call took 0.033s
+[OUTPUT] 2026-10-10T04:21:16.716Z received 5 of 5
+[OUTPUT] 2026-10-10T04:21:16.716Z   msg i=1 latency 0.112s (publish->callback, same server clock)
+[OUTPUT] 2026-10-10T04:21:16.716Z   msg i=2 latency 0.063s (publish->callback, same server clock)
+[OUTPUT] 2026-10-10T04:21:16.716Z   msg i=3 latency 0.031s (publish->callback, same server clock)
+[OUTPUT] 2026-10-10T04:21:16.716Z   msg i=4 latency 0.083s (publish->callback, same server clock)
+[OUTPUT] 2026-10-10T04:21:16.716Z   msg i=5 latency 0.034s (publish->callback, same server clock)
+[OUTPUT] 2026-10-10T04:21:16.716Z avg latency 0.065s
+[OUTPUT] 2026-10-10T04:21:16.717Z PASS true

@@ -1,0 +1,34 @@
+OVERNIGHT AUTONOMOUS PROTOCOL: POST-CHRONOS POLISH, UI OVERHAUL, AND BUG BASHING  (Nguyen, 11:19 PM Oct 21 2026, verbatim)
+
+PREREQUISITE GATE:
+Do NOT begin ANY of the following tasks until every single step for Chronos is 100% completed, rigged to R6, scripted for Temporal Stasis, tested, and published to the place via Open Cloud. Once Chronos is fully locked, switch immediately to this autonomous loop and DO NOT STOP WORKING until instructed. Keep executing continuously overnight
+
+MISSION 1: FULL UI OVERHAUL (SETTINGS, ROLL, BLESSINGS, ITEMS, SHOP)
+The current UI is raw. You must overhaul all major menus to hit the clean, saturated, high-contrast standard of our existing Shop GUI and top-tier titles like Anime Vanguards and Tower Defense Simulator
+1. Visual & Design Standards:
+- Typography: Mandatory use of "FredokaOne" for every single title, button label, stat readout, and header. Zero default Arial or SourceSans
+- Palette & Shading: Bold saturated accents with dark contrast backdrops (#12161E to #1B2232). Thick, clean borders (UIStroke with Thickness 2 to 4, rounded corners via UICorner with 8px to 14px radius)
+- Custom Images & Textures: Under NO circumstances are you to leave bare, flat plastic Frames. Use custom image assets, stylized modular panels, icon frames, gradient fills (UIGradient), and distinct patterned backing plates
+- Benchmark: Match the neatness, padding, and layout polish of the existing Shop GUI. Every panel must have breathing room, consistent padding, and drop-shadows
+2. Specific Menu Rebuilds:
+- Settings Menu: Clean modular layout. Toggles for Music, SFX, Camera Shake, Low Detail Mode (for mobile optimization), and Particle FX. Custom toggle switch graphics (not default checkbox boxes) with smooth TweenService animations on state change
+- Roll / Gacha Menu: High-aura summon interface. Massive centered preview frame for the rolling animation, crisp rarity banners (Common, Rare, Epic, Legendary, Mythic) with colored gradient backgrounds, clean "Roll 1x" and "Roll 10x" buttons with coin/pack cost tags, and an active pity counter bar at the bottom
+- Blessings Menu (Inventory & Equipping): Grid layout with UIGridLayout/UIListLayout. Card frames for each blessing showing icon, rarity color, level/aura badge, and equip state. Right-side inspection panel showing the 3D viewport of the selected avatar, lore, ability description, cooldown, and damage/stun stats
+- Items & Consumables Menu: Category tabs (Packs, Potions, Relics). Clean grid tiles with stack counters in the bottom-right corner, description tooltips on tap/hover, and clear "Use" / "Sell" action buttons
+
+MISSION 2: LIVE TEST PLAYTHROUGHS, SCREEN RECORDINGS & QA LOGGING
+You must continuously test the game live via Roblox Open Cloud API and game runner automation:
+1. Verification Runs:
+- Load into the game directly and run live simulation checks
+- Test every single unlocked Blessing (Infinity, Kangaroo, Sloth, Tank, Swimmer, and Chronos): verify walk animations, ability activation, cooldown timers, GUI overlays, and hitboxes
+- Test the rising water/hazard loop: ensure water level increments consistently, collision works, and game-over states trigger properly
+- Check UI scaling on multiple viewports, especially iPhone/mobile aspect ratios, ensuring zero overlapping text or clipping buttons (all scale elements must use proper UIAspectRatioConstraint and Offset-free Scale sizing)
+2. Screen Recording & Bug Logs:
+- Capture screen recordings and timestamped run logs of your test runs showing UI navigations and blessing casts so there is visual proof ready to review in the morning
+- Log every bug found into a clean categorized markdown report:
+  - Severity (Critical, Major, Polish)
+  - Reproduction Steps
+  - Fix Applied & Verified
+
+MISSION 3: CONTINUOUS EXECUTION DIRECTIVE
+Do not pause. Do not stop after fixing one script or polishing one frame. Loop through the menus, polish transitions, tune mobile button hitboxes, fix memory leaks, optimize Luau tables, and keep iterating until morning. Everything must be ready for review on wake up

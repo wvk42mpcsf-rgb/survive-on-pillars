@@ -1,0 +1,6 @@
+COMPLETE None {"results": [33]}
+OUTPUT PlaceVersion 33
+OUTPUT KitHandler reads RollLuck true true
+OUTPUT PotionManager sets RollLuck true
+OUTPUT DataSaveCore require true
+OUTPUT require SopUI true

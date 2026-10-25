@@ -1,0 +1,10 @@
+COMPLETE None {"results": [20]}
+OUTPUT PlaceVersion 20
+OUTPUT UIScale UIScale 
+OUTPUT Frame Holder 
+OUTPUT LocalScript SettingsController enabled
+OUTPUT LocalScript ButtonAnimator enabled
+OUTPUT LocalScript SettingsView enabled
+OUTPUT SopUI true FX true
+OUTPUT require SopUI true 
+OUTPUT BattlePassData true 25 3000

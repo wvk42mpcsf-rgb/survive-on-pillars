@@ -1,0 +1,1164 @@
+-- v276 live smoke (v275 base): whole-game bug sweep batch 1 (DailyRewardManager, DailyView, BlessingsView, Flight, PotionsClient).
+-- v270 live smoke (v269 base): water surface FX. Earlier: v269 live smoke (v268 base): bug sweep (SettingsController shadows/effects restore, ItemsV2Client respawn reset, CameraShake exact name).
+-- v268 live smoke (v267 base): lane B full item revamp (all 14 items).
+-- v267 live smoke (v266 base): lane B revamp batch 1 (Sword, Slam Hammer, Longbow, Fireball, Freeze Ray look: models, anims, RevampFX).
+-- v266 live smoke (v265 base): Settings 4 tabs + 8 saved options + Button/Hotbar Size + Shift Lock Button.
+-- v265 live smoke (v264 base): lane B lab items (6 weapons) + no NEW ITEM! timer flash.
+-- v264 live smoke (v263 base): panel audit fixes (WinScreen XP chip + draw empty state, Settings/Daily/Blessings phone spacing).
+-- v263 live smoke (v262 base): Roll screen respacing (SopUI ctx.fillHeight, one spacing table, phone header band).
+-- v262 live smoke (v261 base): plain white roll box (SopUI pattern opt-in), Roll! hero centred, Buy = + on Rolls box.
+-- v261 live smoke (v260 base): Roll screen back in the Shop box (white, 5 px ink, 29 corner, drop), re-laid, popup/result/banner white boxes.
+-- v260 live smoke (v259 base): Roll machine panel see-through (no fill/pattern/border/drop).
+-- v259 live smoke (v258 base): Roll screen has no backdrop (RollView STAGE_OFF, stage transparent).
+-- v258 live smoke (v257 base): no sprint / shift lock in the lobby (SOPSprint AllowInLobby=false, SprintClient lobby guard + MouseLock off, HUD lobby shift-off).
+-- v257 live smoke (v256 base): shift lock padlock image + before-camera + any touch, cluster gaps 26/20 incl ring/badge, quests hidden in-round.
+-- v256 live smoke (v255 base): text only, Celestial luck-only sentence removed from Odds popup footer + ResultDesc.
+-- v255 live smoke (v254 base): odds 60/24/12/3/0.9/0.1, no Epic pity, Legendary 100 / Mythic 250 exact tier, potions exact tier.
+-- v254 live smoke (v253 base): item never steals the hand, card on hover/hold, mobile shift lock, control cluster arc.
+-- v253 live smoke (v252 base): quests calm, jump-style action buttons, solid lobby tiles.
+-- v252 live smoke (v251 base): UI sounds (PanelOpen/PanelClose, playUI, click dedup), UI Sounds setting (saved), HudFeel v252 reward pop.
+-- v238 live smoke (v237 base): ItemsV2 14-item rebuild + MeterItem, Daily Rewards v2, RoundUI skips old item toast.
+-- v237 live smoke (v236 base): GUI batch 2 (kill-feed slash, zzz/ghost glyphs, blessing icon, star removed, emotes Z/C/V/B, popup skin, spectate film strip, kill cam burst) + BP PremiumGamePassId 2036528368.
+-- v236 live smoke (v235 base): reviewer fixes (bounty only from real players + 3-min pair rule, streak banners centred, knock XP cap, Seraph lobby toast, quiet survivor bounty reset).
+-- v235 live smoke (v234 base): GUI batch 1 (PlayerCard trading card, RoundUI no emoji, QuickEmotes bubbles, Index card tag, BP view ASCII separators).
+-- v234 live smoke (v233 base): knock streaks + bounty (SOPStreaks, StreakServer, StreakClient).
+-- v233 live smoke (v232 base): Battle Pass Season 1 (lane C backend + new view + BPPreviewSetup), updated HUD/Sprint.
+-- v232 live smoke (v231 base): Sprint + mobile Action HUD modules, ControlSystem/KitAbilityUI patched.
+-- v231 live smoke (v230 base): smarter bots (BotAI v231 loads, new API, personalities).
+-- v230 live smoke (v229 base): bug sweep (WeaponTrails id, PillarCrumbling restore, BackpackUI guard, Rainbow task.wait, backup Clouds off).
+-- v229 live smoke (v228 base): kill credit = last hitter, no time limit (KnockTag, KillCam, KnockoffFX, kill feed).
+-- v228 live smoke (v227 base): layered realistic splash (WaterFX v228 splash + KnockoffFX hook), new textures + heavy splash sound load.
+-- v227 live smoke (built on the v224 smoke)
+-- v224 live smoke (v223 base): shop owned state, like reward off, Free Rolls 2 steps, FirstItemTip, dead intermission id, SS junk.
+-- v223 live smoke (v222 base): all generated scenery out of Workspace (SOPv222_Scenery -> ServerStorage.SOPv223_RemovedScenery).
+-- v221 live smoke (v220 base): SOPv221_Scenery = 14 custom generated MeshParts (Persistent, non-collidable, outside the arena); v218+v214 scenery moved to ServerStorage.SOPv221_OldScenery.
+-- v218 live smoke (v217 base): tone-down (Brightness 2, Exp -.2, Bloom .08/18/2.4, CC 0/.15/.3), water 10,126,150 R.4, SOPv221_Scenery ring (Persistent, non-collidable, outside the arena).
+-- v217 live smoke (v216 base): BedWars look: no Atmosphere/DOF, ShadowMap shadows on (softness .2), Brightness 2.6, Exp 0, CC .02/.1/.3 white, Bloom .15/18/2.2, SunRays .03/.25, Sky unchanged (72835926026092).
+-- v213 live smoke (v212 base): scene look pass: Sky SunnyTropicalIsles (72835926026092 faces), Atmosphere .22/.2/.6/.2, Clouds .45/.3, SunRays .08, 23 non-collidable distant scenery parts; originals in SOPv213_Original.
+-- v212 live smoke (v211 base): glare pass: exposure -.25, bloom .3/24/1.8, CC 0/.16/.32, atmosphere .22/.1, water R .65; pillars v210; rise code untouched.
+-- v211 live smoke (v210 base): water only: 14,140,170 T.27 R.85 wave .4/12, underwater v211 colours; pillars/lighting v210; rise code untouched.
+-- v210 live smoke (v209 base): Shop-GUI vibe: water 28,190,215, CC/Bloom/Atmosphere/ambient retune, 48 pillar parts recoloured (originals in SOPv210_Original); rise code untouched.
+-- v209 live smoke (v208 base): bright Caribbean water 12,166,190 + Atmosphere Decay/Haze tweak, underwater v209 colours; WaterFX v208 unchanged; rise code untouched.
+-- v208 live smoke (v207 base): realistic water (terrain deep teal, WaterFX v208 whitewater/white spray, underwater v208 colours; rise code untouched).
+-- v207 live smoke (v206 base): + water port (terrain look, WaterFX client script, splash stub, v19 colours; rise code untouched).
+-- v206 live smoke (v205 base): Kangaroo leg meshes (back slit welded) + all 7 Kangaroo textures (joey cheeks, belly bottom, leg seam, despeckle, gutter fill).
+-- v205 live smoke (v204 base): Skin_Joey now welded to Skin_Torso (was Torso -> rotated 180 onto the back); joey orientation check added.
+-- v204 live smoke (v203 base): Kangaroo Head/Legs textures, Torso mesh+texture, NEW Skin_Joey (own mesh+texture, welded to Torso).
+-- v203 live smoke (v202 base): Kangaroo Torso skin swapped for the tail fix (new mesh 86349088757250 + texture 135980743914031).
+-- v202 live smoke (v201 base): + Kangaroo/Tank kit skins: new mesh/texture ids, matte SurfaceAppearance, Precise fidelity, welds follow.
+-- v201 live smoke (v200 base): + TNT fuse 5 s + countdown billboard tree + beep asset.
+-- v200 live smoke (v199 base): + self-affect flags/helpers (CombatUtil.selfEx etc.), BotAI hazard avoidance.
+-- v199 live smoke (v198 base): + StarterGui client scripts in SOPClientScripts (run once), rising water core 480 + ring.
+-- v198 live smoke (v197 base): + perf pass (item mesh hulls dropped, barrier guis emptied, underwater 10 Hz).
+-- v197 live smoke (v196 base): + the 15 new items (AH2+AI).
+-- v196 live smoke (v195 base): + touch aim (AimInput) + client error log.
+-- v194 live smoke (v193 base) (v119 base) (item overhaul): items + modules + anims load + held-item geometry + a real bow shot / sword swing between two dummies.
+local RS=game:GetService("ReplicatedStorage"); local SS=game:GetService("ServerStorage"); local SSS=game:GetService("ServerScriptService")
+local Players=game:GetService("Players"); local LS=game:GetService("LogService"); local HttpService=game:GetService("HttpService")
+local out={}
+local IS=RS:FindFirstChild("ItemSystem")
+local Defs=IS and require(IS.ItemDefs)
+local items=SS:FindFirstChild("Items")
+local names={}
+for _,t in items:GetChildren() do table.insert(names, t.Name.."("..tostring(t:GetAttribute("ItemId"))..","..tostring(t:GetAttribute("Uses"))..","..#t:GetChildren()..")") end
+table.sort(names)
+out.items=table.concat(names," ")
+out.previewsGone = RS:FindFirstChild("ItemPreviews")==nil
+out.dropOff = (function() for _,t in items:GetChildren() do if t.CanBeDropped then return false end end return true end)()
+out.ctrl = string.find(game:GetService("StarterGui").SOPClientScripts.ControlSystem.Source, "_G.SOPItemInput", 1, true) ~= nil
+out.arrowAsset = IS and IS:FindFirstChild("Assets") and IS.Assets:FindFirstChild("Arrow")~=nil
+out.shortN = (function() local n=0 for _ in (Defs and Defs.ShortDesc or {}) do n+=1 end return n end)() -- v192 tooltip short lines
+out.tipW = string.find(game:GetService("StarterPlayer").StarterCharacterScripts.BackpackUI.Source, "local TIP_W = 156", 1, true) ~= nil
+-- v193 next-item timer: server sets SOPNextItemAt per give cycle (paced loop), BackpackUI pill reads it
+local okB, eB = pcall(function() -- v238 smoke: block guarded (old-item checks die with ItemsV2)
+  local rsSrc = SSS.RoundSystem.Source
+  local bpSrc = game:GetService("StarterPlayer").StarterCharacterScripts.BackpackUI.Source
+  out.niServer = string.find(rsSrc, "setNextItemAt(aliveParticipants, nextAt)", 1, true) ~= nil and string.find(rsSrc, "clearNextItemAt() -- v193: round over", 1, true) ~= nil and string.find(rsSrc, "local ITEM_INTERVAL = 10", 1, true) ~= nil
+  out.niClient = string.find(bpSrc, 'Name = "NextItemTimer"', 1, true) ~= nil and string.find(bpSrc, 'local NI_ATTR = "SOPNextItemAt"', 1, true) ~= nil
+  local f = Instance.new("Folder")
+  local t = workspace:GetServerTimeNow() + 10
+  local ok = pcall(function() f:SetAttribute("SOPNextItemAt", t) end)
+  out.niAttr = ok and math.abs((f:GetAttribute("SOPNextItemAt") or 0) - t) < 1e-3
+  f:SetAttribute("SOPNextItemAt", nil)
+  out.niAttrClear = f:GetAttribute("SOPNextItemAt") == nil
+  out.serverTime = workspace:GetServerTimeNow()
+  f:Destroy()
+end) if not okB then out.blockErr = (out.blockErr or "") .. string.sub(tostring(eB), 1, 140) .. " | " end
+-- every animation loads in this place
+local function rig(kind)
+  local d=Instance.new("HumanoidDescription")
+  local m=Players:CreateHumanoidModelFromDescription(d, kind)
+  m.Parent=workspace
+  return m
+end
+local animOk, animBad = 0, {}
+local geo={}
+for _,kind in {Enum.HumanoidRigType.R15, Enum.HumanoidRigType.R6} do
+  local okR, m = pcall(rig, kind)
+  if not okR then out["rig"..tostring(kind)]=tostring(m) continue end
+  local rk = kind==Enum.HumanoidRigType.R6 and "R6" or "R15"
+  m:PivotTo(CFrame.new(0, 600, 0))
+  m.HumanoidRootPart.Anchored=true
+  local hum=m:FindFirstChildOfClass("Humanoid"); local an=hum:FindFirstChildOfClass("Animator") or Instance.new("Animator",hum)
+  local tracks={}
+  for name,id in Defs.Anims[rk] do
+    local a=Instance.new("Animation"); a.AnimationId=id
+    local ok,tr=pcall(function() return an:LoadAnimation(a) end)
+    if ok and tr then
+      local t0=os.clock(); while tr.Length==0 and os.clock()-t0<3 do task.wait(0.05) end
+      if tr.Length>0 then animOk+=1 tracks[name]=tr else table.insert(animBad, rk..":"..name) end
+    else table.insert(animBad, rk..":"..name.."!") end
+  end
+  local j={}
+  for _,d in m:GetDescendants() do
+    if d:IsA("Motor6D") then j[d.Name]={p0=d.Part0.Name,p1=d.Part1.Name,c0={d.C0:GetComponents()},c1={d.C1:GetComponents()}} end
+    if d:IsA("Attachment") and d.Name=="RightGripAttachment" then j.RightGripAttachment={parent=d.Parent.Name,cf={d.CFrame:GetComponents()}} end
+  end
+  local sizes={} for _,p in m:GetChildren() do if p:IsA("BasePart") then sizes[p.Name]={p.Size.X,p.Size.Y,p.Size.Z} end end
+  geo[rk]={joints=j,sizes=sizes}
+  m:Destroy()
+end
+out.anims=animOk; out.animBad=table.concat(animBad," ")
+
+-- v101: left-hand bow geometry in the real engine (scripts don't run in this session, so the weld is made here the same way ItemHandler does)
+local lh={}
+for _,kind in {Enum.HumanoidRigType.R15, Enum.HumanoidRigType.R6} do
+  local rk = kind==Enum.HumanoidRigType.R6 and "R6" or "R15"
+  local okR, m = pcall(rig, kind)
+  if not okR then lh[rk]=tostring(m) continue end
+  m:PivotTo(CFrame.new(0, 600, 0)); m.HumanoidRootPart.Anchored=true
+  local hum=m:FindFirstChildOfClass("Humanoid"); local an=hum:FindFirstChildOfClass("Animator") or Instance.new("Animator",hum)
+  local res={}
+  for _,pair in {{"Bow","LBowDraw"},{"Slingshot","LSlingDraw"}} do
+    local srcT=items:FindFirstChild(pair[1]); if not srcT then res[pair[1]]="absent (ItemsV2)" continue end
+    local tool=srcT:Clone()
+    local root=tool:FindFirstChild("HoldRoot"); local hw=root and root:FindFirstChild("HandleHold")
+    res[pair[1].."_parts"]= (root and hw and root:FindFirstChild("Nock") and root:FindFirstChild("String1") and tool:GetAttribute("LeftHold")) and true or false
+    tool.Parent=m
+    local hand=m:FindFirstChild("LeftHand") or m:FindFirstChild("Left Arm")
+    local att=hand:FindFirstChild("LeftGripAttachment")
+    local d=Defs.Items[pair[1]]
+    local lw=Instance.new("Weld"); lw.Name="LeftHold"; lw.Part0=hand; lw.Part1=root
+    lw.C0=CFrame.new(att and att.Position or Vector3.new(0,-1,0))*CFrame.Angles(-math.pi/2,0,0)*CFrame.Angles(0,0,math.rad(d.leftHold.cant)); lw.Parent=root
+    hw.Enabled=false
+    local a=Instance.new("Animation"); a.AnimationId=Defs.Anims[rk][pair[2]]
+    local tr=an:LoadAnimation(a); tr:Play(0)
+    task.wait(1.0)
+    local rel=m.HumanoidRootPart.CFrame:PointToObjectSpace(root.Position)
+    local rh=(m:FindFirstChild("RightHand") or m:FindFirstChild("Right Arm"))
+    local rga=rh:FindFirstChild("RightGripAttachment")
+    local relH=m.HumanoidRootPart.CFrame:PointToObjectSpace(rga and rga.WorldPosition or rh.Position)
+    local fr=m.HumanoidRootPart.CFrame:VectorToObjectSpace(root.CFrame.LookVector)
+    res[pair[1]]=string.format("grip %.2f %.2f %.2f | rhand %.2f %.2f %.2f | front %.2f %.2f %.2f | playing %s t=%.2f", rel.X,rel.Y,rel.Z, relH.X,relH.Y,relH.Z, fr.X,fr.Y,fr.Z, tostring(tr.IsPlaying), tr.TimePosition)
+    tr:Stop(0); tool:Destroy()
+  end
+  lh[rk]=res
+  m:Destroy()
+end
+out.leftHold=lh
+
+-- v107: projectile visual pivots (must sit on the item origin / balance point, not studs away)
+local piv={}
+for _,mdl in IS.Assets:GetChildren() do
+  if mdl:IsA("Model") and mdl.PrimaryPart then
+    local d=(mdl:GetPivot().Position - mdl.PrimaryPart.Position).Magnitude
+    piv[mdl.Name]=math.floor(d*100)/100
+  end
+end
+out.pivots=piv
+-- v107 sounds
+local CP=game:GetService("ContentProvider")
+local snd={}
+for _,n in {"Squeak","Boing","Reel","Chain","Bubbles","BubblePop","Wind","GravHum","Zap","Thunder","Whip","Splat","Shrink","Drum"} do
+  local s=Instance.new("Sound"); s.SoundId=Defs.Sounds[n].id; s.Parent=workspace
+  local st="?"
+  CP:PreloadAsync({s}, function(_,status) st=tostring(status) end)
+  snd[n]=st.." "..string.format("%.2f", s.TimeLength)
+  s:Destroy()
+end
+out.sounds107=snd
+out.v111 = {}
+for _,tn in {"Grappling Hook","Gravity Bomb","Bubble Wand","Wind Fan","Magnet","Portal Pads","Lightning Staff","Mirror Shield","Lasso","Shrink Ray","Glue Bomb","Thunder Drum","Balloons","Decoy","Cannon","Trampoline","Freeze Ray","Honey Pot","Cloud Jar","Hourglass","Wrecking Ball","Pogo Stick","Rocket Boots","Pinata","Bee Hive","Anvil","Jack-in-the-Box","Slippery Potion","Magic Carpet","Tornado","Megaphone","Kite","Ink Bottle","Ghost Potion","Bowling Ball","Hot Potato","Jetpack","Umbrella","Snow Globe","Bubblegum","Yo-Yo","Gravity Remote","Mystery Box","Boombox","Caltrops","Sticky Hand","Teleport Remote","Super Mushroom","Whistle","Lantern","Buzzsaw","Spring Shoes","Bolas","Drill","Cream Pie","Leaf Blower"} do
+  local t=SS.Items:FindFirstChild(tn)
+  out.v111[tn]= t and (tostring(t:GetAttribute("ItemId")).."/"..tostring(t:GetAttribute("Uses")).."/"..#t:GetChildren()) or "MISSING"
+end
+out.v111.grappleTip = SS.Items:FindFirstChild("Grappling Hook") and SS.Items["Grappling Hook"].Handle:FindFirstChild("RodTip") ~= nil
+out.v111.spinWeld = SS.Items:FindFirstChild("Wind Fan") and SS.Items["Wind Fan"]:FindFirstChild("SpinWeld", true) ~= nil
+out.v111.assets = (IS.Assets:FindFirstChild("GrappleClaw") and IS.Assets:FindFirstChild("GravityBomb") and IS.Assets:FindFirstChild("Bubble") and IS.Assets:FindFirstChild("PortalPad") and IS.Assets:FindFirstChild("LassoLoop") and IS.Assets:FindFirstChild("GlueBomb") and IS.Assets:FindFirstChild("GluePuddle") and IS.Assets:FindFirstChild("CannonBall") and IS.Assets:FindFirstChild("HoneyBlob") and IS.Assets:FindFirstChild("CloudPlatform") and IS.Assets:FindFirstChild("InkBlob") and IS.Assets:FindFirstChild("HotPotato") and IS.Assets:FindFirstChild("BowlingBall") and IS.Assets:FindFirstChild("SnowGlobe") and IS.Assets:FindFirstChild("GumBubble") and IS.Assets:FindFirstChild("Jetpack") and IS.Assets:FindFirstChild("YoYo") and IS.Assets:FindFirstChild("Caltrop") and IS.Assets:FindFirstChild("StickyHandTip") and IS.Assets:FindFirstChild("BeaconPad") and IS.Assets:FindFirstChild("SawBlade") and IS.Assets:FindFirstChild("Bolas") and IS.Assets:FindFirstChild("PieSplat")) ~= nil
+out.rodTip = SS.Items:FindFirstChild("Fishing Rod") and SS.Items["Fishing Rod"].Handle:FindFirstChild("RodTip") ~= nil
+local B=require(IS.Ballistics)
+out.boomBack=(B.boomerangPos(Vector3.new(0,10,0), Vector3.new(0,0,-54), 6, B.boomerangTime(54)) - Vector3.new(0,10,0)).Magnitude
+
+local mods, bad = 0, 0
+for _,d in ipairs(SSS:GetDescendants()) do
+  if d:IsA("ModuleScript") then mods+=1 local ok,e=pcall(require,d) if not ok then bad+=1 print("REQFAIL",d:GetFullName(),tostring(e)) end end
+end
+for _,n in {"ItemDefs","Ballistics","ItemAnims"} do local d=IS:FindFirstChild(n) if d then mods+=1 local ok,e=pcall(require,d) if not ok then bad+=1 print("REQFAIL",d:GetFullName(),tostring(e)) end end end
+out.mods=mods; out.reqFails=bad
+local errs = 0
+for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 print("ERR",m.message) end end
+out.logErrors=errs
+out.geo=geo
+-- v194 aim overhaul
+pcall(function()
+  local B=require(IS.Ballistics)
+  local n=0 for _ in (Defs.Ballistics or {}) do n+=1 end
+  out.balN=n
+  local bp=Defs.Items.Bow.proj
+  out.bowG=bp.gravity; out.bowAssist=bp.assist; out.rocketG=Defs.Items.RocketLauncher.proj.gravity
+  local o,tgt=Vector3.new(0,10,0),Vector3.new(0,10,-60)
+  local sp=B.speedFor(bp,0.12); local dir=B.aimDir(bp,o,tgt,sp)
+  local best=math.huge for i=0,1200 do local p=B.position(o,dir*sp,bp.gravity,i/400) best=math.min(best,(p-tgt).Magnitude) end
+  out.bowTapMiss=best
+  local g0=B.solve(o,tgt,100,0); out.solveG0=g0 and g0.Z==g0.Z
+  out.aimSrc=string.find(IS.AimController.Source,"Ballistics.aimDir(def.proj, origin, target, speed",1,true)~=nil
+  local ic=game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source
+  out.noReticle=string.find(ic,"dot.Visible = false",1,true)~=nil and string.find(ic,"setMouseIcon(not centred)",1,true)==nil
+  out.crosshairUIOff=game:GetService("StarterGui").CrosshairUI:GetAttribute("CrosshairEnabled")==false
+  out.botDir=string.find(SSS.BotAI.Source,"Ballistics.botDir(def.proj",1,true)~=nil
+end)
+-- v196 touch aim + client error log
+pcall(function()
+  out.aimInput = IS:FindFirstChild("AimInput")~=nil and (pcall(require, IS.AimInput))
+  local ic=game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source
+  out.touchWired = string.find(ic,"aimInput = AimInput.new({",1,true)~=nil and string.find(ic,"if not touchOwned() then onDown() end",1,true)~=nil
+  out.acOverride = string.find(IS.AimController.Source,"function AimController.setOverride",1,true)~=nil
+  out.reporter = game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("ClientErrorReporter")~=nil and RS:FindFirstChild("ClientErrorReport")~=nil
+  local L = require(SSS.ClientErrorLog)
+  local fake = { UserId = -196, Name = "SmokeTest" }
+  local kept = 0
+  for i=1,25 do if L.add(fake, "smoke error "..i..string.rep("x",400), "trace", "Smoke", "touch") then kept += 1 end end
+  out.errLogKept = kept
+  local last = L.recent(1)[1]
+  out.errLogTrunc = last and #last.msg == 300
+  out.errLogN = #L.buffer
+  out.errGlobal = _G.SOPClientErrors ~= nil
+end)
+do -- v197: the 15 new items are in the pool with defs, short lines, ballistics for the 2 throws
+  local miss = {}
+  for _,id in {"Quill","Mitten","Sprinkler","Stapler","Frog","Tent","Corn","Shark","Ukulele","Tumbleweed","Lunchbox","Hairbrush","Panda","Radio","Owl"} do
+    local t = items:FindFirstChild(id)
+    if not t or not (Defs and Defs.Items[id]) or not Defs.ShortDesc[id] then table.insert(miss, id) end
+  end
+  out.v197miss = table.concat(miss, ",")
+  out.v197ball = Defs and Defs.Ballistics.Stapler ~= nil and Defs.Ballistics.Corn ~= nil and Defs.Items.Stapler.proj.gravity == 0 and Defs.Items.Corn.proj.gravity == 65
+  out.itemN = #items:GetChildren()
+  out.v197assets = IS.Assets:FindFirstChild("Owl") ~= nil and IS.Assets:FindFirstChild("Corn") ~= nil
+end
+do -- v198 perf checks (live)
+  local boxN, other, pcd = 0, 0, 0
+  for _,root in {IS.Assets, items} do
+    for _,d in root:GetDescendants() do
+      if d:IsA("MeshPart") then
+        if d.CollisionFidelity == Enum.CollisionFidelity.Box then boxN += 1 else other += 1 end
+      end
+    end
+  end
+  out.v198box = boxN out.v198notBox = other
+  -- a cloned asset still renders (has its mesh) and scales
+  local a = IS.Assets:FindFirstChild("Owl")
+  local okC, info = pcall(function()
+    local m = a:Clone() m.Parent = workspace m:ScaleTo(5)
+    local mp = m:FindFirstChildWhichIsA("MeshPart", true)
+    local r = tostring(mp.MeshContent.Uri or mp.MeshId) .. " size " .. tostring(mp.Size)
+    m:Destroy() return r
+  end)
+  out.v198clone = okC and info or ("ERR " .. tostring(info))
+  local signs, kids = 0, 0
+  for _,d in workspace.Arena:GetDescendants() do if d:IsA("SurfaceGui") and (d.Name == "BarrierSigns" or d.Name == "BarrierFlash") then signs += 1 kids += #d:GetChildren() if d.Enabled then kids += 1000 end end end
+  out.v198signs = signs .. " guis, " .. kids .. " children/enabled"
+  out.v198under = string.find(game:GetService("StarterGui").SOPClientScripts.UnderwaterEffect.Source, "RunService.Heartbeat:Connect", 1, true) ~= nil
+  out.wsDesc = #workspace:GetDescendants()
+end
+-- v199: respawn layout + rising water on a real server
+local okB, eB = pcall(function() -- v238 smoke: block guarded (old-item checks die with ItemsV2)
+  local SGs = game:GetService("StarterGui")
+  local loose = 0 for _,c in SGs:GetChildren() do if c:IsA("LuaSourceContainer") then loose += 1 end end
+  local box = SGs:FindFirstChild("SOPClientScripts")
+  local en, dis = 0, 0
+  if box then for _,s in box:GetChildren() do if s:IsA("LocalScript") then if s.Disabled then dis += 1 else en += 1 end end end end
+  out.v199layout = ("loose %d, box %s RoS=%s keep=%s, %d enabled + %d disabled, PlayerCard RoS=%s"):format(loose, tostring(box ~= nil),
+    tostring(box and box.ResetOnSpawn), tostring(box and box:GetAttribute("PanelHudKeep")), en, dis, tostring(SGs.PlayerCard.ResetOnSpawn))
+  local rsSrc = SSS.RoundSystem.Source
+  out.v199roundSrc = string.find(rsSrc, "local RISE_CORE = 480", 1, true) ~= nil and string.find(rsSrc, "Vector3.new(RISE_CORE, 4, RISE_CORE), Enum.Material.Water", 1, true) ~= nil and string.find(rsSrc, "local ITEM_INTERVAL = 10", 1, true) ~= nil
+  -- time real terrain writes on this server: one 4-stud layer, old 724 slab vs new 480 core (+ ring part move), 5 layers each, cleared after
+  local T = workspace.Terrain
+  local function timeFill(size, y0)
+    local t0 = os.clock()
+    for k = 0, 4 do T:FillBlock(CFrame.new(200, y0 + k * 4 + 2, 0), Vector3.new(size, 4, size), Enum.Material.Water) end
+    local dt = (os.clock() - t0) * 1000 / 5
+    local okR, mat = pcall(function() return T:ReadVoxels(Region3.new(Vector3.new(-40, y0, -240), Vector3.new(-36, y0 + 4, -236)):ExpandToGrid(4), 4) end)
+    local corner = okR and tostring(mat[1][1][1]) or "?"
+    local okR2, mat2 = pcall(function() return T:ReadVoxels(Region3.new(Vector3.new(500, y0, 300), Vector3.new(504, y0 + 4, 304)):ExpandToGrid(4), 4) end)
+    local outer = okR2 and tostring(mat2[1][1][1]) or "?"
+    T:FillBlock(CFrame.new(200, y0 + 10, 0), Vector3.new(size, 20, size), Enum.Material.Air)
+    return dt, corner, outer
+  end
+  local okW, a, ac, ao = pcall(timeFill, 724, 300)
+  local okW2, b, bc, bo = pcall(timeFill, 480, 340)
+  out.v199water = okW and okW2 and ("per layer: 724 slab %.2f ms (core corner %s, outer %s) vs 480 core %.2f ms (core corner %s, outer %s)"):format(a, ac, ao, b, bc, bo) or ("ERR " .. tostring(a) .. tostring(b))
+end) if not okB then out.blockErr = (out.blockErr or "") .. string.sub(tostring(eB), 1, 140) .. " | " end
+
+-- v200: SELF-AFFECT (items catch their owner: placed traps after 1 s grace + step-out-once, chasers' boom, blasts away from you)
+local okB, eB = pcall(function() -- v238 smoke: block guarded (old-item checks die with ItemsV2)
+  local cnt = { grace = 0, hunter = 0, blast = 0 }
+  local onItems = 0
+  for id, v in pairs(Defs.SelfAffect or {}) do cnt[v] = (cnt[v] or 0) + 1 if Defs.Items[id] and Defs.Items[id].selfAffect == v then onItems += 1 end end
+  local nItems = 0 for _ in pairs(Defs.Items) do nItems += 1 end
+  out.v200flags = ("items %d, grace %d, hunter %d, blast %d, copied onto items %d, E Ukulele=%s Hammer=%s PaintBucket=%s, Bow=%s"):format(nItems, cnt.grace, cnt.hunter, cnt.blast, onItems,
+    tostring(Defs.Items.Ukulele.selfAffect), tostring(Defs.Items.Hammer.selfAffect), tostring(Defs.Items.PaintBucket.selfAffect), tostring(Defs.Items.Bow.selfAffect))
+  local CU = require(SSS.CombatUtil)
+  local okT, res = pcall(function()
+    local m = Instance.new("Model") m.Name = "SelfTestOwner"
+    local r = Instance.new("Part") r.Name = "HumanoidRootPart" r.Anchored = true r.CanCollide = false r.Position = Vector3.new(0, 700, 0) r.Parent = m
+    m.Parent = workspace
+    local e = { owner = m, def = Defs.Items.BearTrap, t0 = os.clock(), pos = Vector3.new(0, 697, 0) }
+    local a = CU.selfEx(e) == m                      -- in the grace
+    e.t0 = os.clock() - 2
+    local b = CU.selfEx(e) == m                      -- grace over, never stepped out
+    r.Position = Vector3.new(20, 700, 0)
+    local c = CU.selfEx(e) == nil                    -- stepped out = armed for the owner
+    r.Position = Vector3.new(0, 700, 0)
+    local d = CU.selfEx(e) == nil                    -- stays armed when they come back
+    local u = { owner = m, def = Defs.Items.Ukulele, t0 = 0, pos = Vector3.zero }
+    local f = CU.selfEx(u) == m                      -- an unflagged item: owner always left out (as before)
+    local g = CU.blastEx({ def = Defs.Items.Fireball, shooter = m, t0 = os.clock() - 1 }) == nil and CU.blastEx({ def = Defs.Items.Bow, shooter = m, t0 = 0 }) == m
+    local h = CU.selfBlast(Defs.Items.Dynamite, m) == nil and CU.selfBlast(Defs.Items.Hammer, m) == m
+    local k = CU.isSelfKnock(m, m) == true and CU.isSelfKnock(m, nil) == false
+    -- (ownHazards is added to CombatUtil by the ItemHandler script; this execution context has its own require cache, so check the source)
+    local hz = string.find(SSS.ItemHandler.Source, "function CombatUtil.ownHazards(model)", 1, true) ~= nil
+    m:Destroy()
+    return table.concat({ tostring(a), tostring(b), tostring(c), tostring(d), tostring(f), tostring(g), tostring(h), tostring(k), tostring(hz) }, ",")
+  end)
+  out.v200selfEx = okT and res or ("ERR " .. tostring(res))
+  local okB, BotAI = pcall(require, SSS.BotAI)
+  out.v200bot = okB and (type(BotAI.avoidPath) == "function" and type(BotAI.escapeOwn) == "function" and BotAI.makePersonality().clumsy ~= nil
+    and BotAI.ITEMS["Gravity Bomb"] and BotAI.ITEMS["Gravity Bomb"].min) or ("ERR " .. tostring(BotAI))
+  out.v200src = string.find(SSS.ItemHandler.Source, "CombatUtil.selfEx(e)", 1, true) ~= nil and string.find(SSS.ItemHandler.Source, "no credit, no tag", 1, true) ~= nil
+    and string.find(game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source, "model ~= player.Character then -- v200", 1, true) ~= nil
+end) if not okB then out.blockErr = (out.blockErr or "") .. string.sub(tostring(eB), 1, 140) .. " | " end
+
+-- v201: TNT fuse 5 s + server-made 5-4-3-2-1 billboard (white, red on 3-2-1), client pop + the game's Beep
+local okB, eB = pcall(function() -- v238 smoke: block guarded (old-item checks die with ItemsV2)
+  local p = Defs.Items.TNT.place
+  out.v201fuse = ("TNT fuse %s, radius %s, max %s, min %s; ClockBomb %s Radio %s Pinata %s"):format(tostring(p.fuse), tostring(p.blastRadius), tostring(p.blastMax), tostring(p.blastMin),
+    tostring(Defs.Items.ClockBomb.place.fuse), tostring(Defs.Items.Radio.place and Defs.Items.Radio.place.build or Defs.Items.Radio.place and Defs.Items.Radio.place.fuse), tostring(Defs.Items.Pinata.place.fuse))
+  out.v201desc = Defs.Items.TNT.desc
+  local ih = SSS.ItemHandler.Source
+  local ic = game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source
+  out.v201src = string.find(ih, "function ItemHandler.tntCountdown(m, spot, fuse)", 1, true) ~= nil and string.find(ih, "ItemHandler.tntCountdownSet(bb, left)", 1, true) ~= nil
+    and string.find(ic, 'if itemId == "TNT" and model then -- v201', 1, true) ~= nil
+  local okB, res = pcall(function() -- the same instance tree the server builds, made here to prove every property/enum exists live
+    local host = Instance.new("Part") host.Name = "SOPFuseCountdownHost" host.Size = Vector3.new(0.2, 0.2, 0.2) host.Transparency = 1
+    host.Anchored = true host.CanCollide = false host.CanQuery = false host.CanTouch = false host.CastShadow = false host.Massless = true
+    host.CFrame = CFrame.new(0, 720, 0) host.Parent = workspace
+    local bb = Instance.new("BillboardGui") bb.Name = "SOPFuseCountdown" bb.Adornee = host bb.AlwaysOnTop = true bb.LightInfluence = 0 bb.ResetOnSpawn = false
+    bb.MaxDistance = 160 bb.Size = UDim2.new(3.2, 46, 3.2, 46) bb.ClipsDescendants = false
+    local lbl = Instance.new("TextLabel") lbl.Name = "Num" lbl.BackgroundTransparency = 1 lbl.AnchorPoint = Vector2.new(0.5, 0.5) lbl.Position = UDim2.fromScale(0.5, 0.5)
+    lbl.Size = UDim2.fromScale(1, 1) lbl.Font = Enum.Font.FredokaOne lbl.TextScaled = true lbl.TextStrokeTransparency = 1 lbl.Parent = bb
+    local st = Instance.new("UIStroke") st.Color = Color3.fromRGB(28, 16, 12) st.Thickness = 4 st.LineJoinMode = Enum.LineJoinMode.Round st.Parent = lbl
+    local sc = Instance.new("UIScale") sc.Name = "Pop" sc.Parent = lbl
+    bb.Parent = host
+    lbl.Text = "3" lbl.TextColor3 = Color3.fromRGB(255, 52, 52) bb:SetAttribute("Left", 3)
+    local ok = host:FindFirstChild("SOPFuseCountdown") == bb and bb.AlwaysOnTop and lbl.Text == "3" and bb:GetAttribute("Left") == 3
+    host:Destroy()
+    return ok and not bb:IsDescendantOf(game)
+  end)
+  out.v201billboard = okB and res or ("ERR " .. tostring(res))
+  local okP, info = pcall(function() return game:GetService("MarketplaceService"):GetProductInfo(7743999789) end)
+  out.v201beep = okP and (tostring(info.AssetTypeId) .. " " .. tostring(info.Name)) or ("ERR " .. tostring(info))
+end) if not okB then out.blockErr = (out.blockErr or "") .. string.sub(tostring(eB), 1, 140) .. " | " end
+
+-- v202: Kangaroo/Tank kit avatar polish: new meshes/textures + matte SurfaceAppearance + RenderFidelity Precise
+local okB, eB = pcall(function() -- v238 smoke: block guarded (old-item checks die with ItemsV2)
+  local KR = SS:FindFirstChild("KitRigs")
+  local expect = {Kangaroo={["Head"]={"92641075267132","88218493692793"},["Torso"]={"72165425182952","101048914930351"},["Joey"]={"109682079670070","121558523625536"},["Left Arm"]={"113946246476859","128312107140824"},["Right Arm"]={"91697903888721","112921486665598"},["Left Leg"]={"87174332351977","124437100578208"},["Right Leg"]={"131372372749169","88700424035357"}},Tank={["Head"]={"70582121973318","102087536816683"},["Torso"]={"92245174067486","116885372833615"},["Left Arm"]={"114460106729554","106683681918123"},["Right Arm"]={"95189025423857","111757629392819"},["Left Leg"]={"112151886951701","91245573965645"},["Right Leg"]={"75104398587032","72011260786444"}}}
+  local res = {}
+  local okAll = true
+  for rigName, parts in expect do
+    local rig = KR and KR:FindFirstChild(rigName)
+    for pname, e in parts do
+      local p = rig and rig:FindFirstChild("Skin_" .. pname)
+      local r = {}
+      if not p then r.missing = true okAll = false else
+        r.mesh = p.MeshId == "rbxassetid://" .. e[1]
+        r.tex = p.TextureID == "rbxassetid://" .. e[2]
+        local sa = p:FindFirstChildOfClass("SurfaceAppearance")
+        r.sa = sa ~= nil
+        r.fid = p.RenderFidelity == Enum.RenderFidelity.Precise
+        r.mat = p.Material == Enum.Material.Plastic
+        local w = p:FindFirstChildOfClass("WeldConstraint")
+        r.weld = w ~= nil and w.Part0 == p and w.Part1 == rig:FindFirstChild(pname == "Joey" and "Skin_Torso" or pname)
+        for k, v in r do if v ~= true then okAll = false end end
+      end
+      res[rigName .. "." .. pname] = r
+    end
+  end
+  out.v202parts = okAll
+  if not okAll then out.v202detail = res end
+  -- clone each rig, move it, and check every skin follows its R6 part (weld offsets intact)
+  local okC, cres = pcall(function()
+    local s = {}
+    for _, rigName in {"Kangaroo", "Tank"} do
+      local c = KR[rigName]:Clone()
+      c.Parent = workspace
+      c:PivotTo(CFrame.new(40, 760, 40) * CFrame.Angles(0, 1.1, 0))
+      task.wait(0.2)
+      local maxd = 0
+      for _, pn in {"Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg"} do
+        local d = (c["Skin_" .. pn].Position - c[pn].Position).Magnitude
+        if d > maxd then maxd = d end
+      end
+      if c:FindFirstChild("Skin_Joey") then
+        local d = (c.Skin_Joey.Position - c.Torso.Position).Magnitude
+        if d > maxd then maxd = d end
+        local rel = c.Skin_Torso.CFrame:ToObjectSpace(c.Skin_Joey.CFrame)
+        s.joeyRelRotErr = math.floor((1 - rel.LookVector:Dot(Vector3.new(0,0,-1))) * 1000 + 0.5) / 1000
+        s.joeyFrontOfTorso = c.Torso.CFrame:PointToObjectSpace(c.Skin_Joey.CFrame:PointToWorldSpace(Vector3.new(0.035, 0.286, 1.057))).Z < -0.5 -- joey mesh centroid (mesh-local, measured from the mesh asset) must sit on the Torso's front (-Z)
+      end
+      s[rigName] = math.floor(maxd * 1000 + 0.5) / 1000
+      c:Destroy()
+    end
+    return s
+  end)
+  out.v202follow = okC and cres or ("ERR " .. tostring(cres))
+end) if not okB then out.blockErr = (out.blockErr or "") .. string.sub(tostring(eB), 1, 140) .. " | " end
+-- v207 water port: water look + client WaterFX present; rising-water code, kill plane, drown check unchanged
+pcall(function()
+  local T = workspace.Terrain
+  local w = {}
+  w.color = tostring(T.WaterColor); w.tr = T.WaterTransparency; w.refl = T.WaterReflectance; w.wave = T.WaterWaveSize; w.speed = T.WaterWaveSpeed
+  w.lookOK = T.WaterColor == Color3.fromRGB(14,140,170) and math.abs(T.WaterTransparency-0.27)<1e-3 and math.abs(T.WaterReflectance-0.55)<1e-3 and math.abs(T.WaterWaveSize-0.4)<1e-3 and T.WaterWaveSpeed == 12
+  local bx211 = game:GetService("StarterGui").SOPClientScripts; w.v211cols = string.find(bx211.UnderwaterEffect.Source, "80, 182, 208", 1, true) ~= nil and string.find(bx211.UnderwaterBubbles.Source, "215, 240, 248", 1, true) ~= nil; w.v211record = game:GetService("ServerStorage"):FindFirstChild("SOPv211_WaterV210") ~= nil
+  local r = Region3.new(Vector3.new(192, -160, -8), Vector3.new(208, 260, 8)):ExpandToGrid(4)
+  local mat = T:ReadVoxels(r, 4)
+  local sz = mat.Size; local cx = math.floor(sz.X/2)+1; local cz = math.floor(sz.Z/2)+1; local top = -160
+  for y = 1, sz.Y do if mat[cx][y][cz] == Enum.Material.Water then top = -160 + y*4 end end
+  w.seaTop = top
+  local kp = workspace.Arena.WaterController.KillPlane
+  w.killPlane = tostring(kp.Position) .. " " .. tostring(kp.Size) .. " cc=" .. tostring(kp.CanCollide)
+  local rs = SSS.RoundSystem.Source
+  w.riseCode = string.find(rs, "local riseDuration = 120", 1, true) ~= nil and string.find(rs, "local maxWaterY = 195", 1, true) ~= nil and string.find(rs, "local progress = rawProgress * rawProgress * (3 - 2 * rawProgress)", 1, true) ~= nil and string.find(rs, 'roundEvent:FireAllClients("WaterRising", "WATER IS RISING!")', 1, true) ~= nil
+  w.rsLen = #rs; w.wdLen = #SSS.WaterDeath.Source
+  local fx = game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("WaterFX")
+  w.waterFX = fx ~= nil and fx:IsA("LocalScript") and not fx.Disabled and string.find(fx.Source, "87004824439030", 1, true) ~= nil and string.find(fx.Source, "SOP Test v208", 1, true) ~= nil and string.find(fx.Source, "77383191380333", 1, true) == nil
+  local box = game:GetService("StarterGui").SOPClientScripts
+  w.splashStub = string.find(box.WaterSplashEffect.Source, "SOP Test v207", 1, true) ~= nil
+  w.v208cols = string.find(box.UnderwaterEffect.Source, "105, 200, 205", 1, true) ~= nil and string.find(box.UnderwaterEffect.Source, "tint.TintColor = Color3.fromRGB(110, 165, 180)", 1, true) == nil and string.find(box.UnderwaterBubbles.Source, "220, 245, 245", 1, true) ~= nil
+  local nsh = 0 for _, m in workspace.Arena:GetChildren() do if m:IsA("Model") and m:FindFirstChild("shaft_geom", true) then nsh += 1 end end
+  w.pillars = nsh
+  w.v207record = game:GetService("ServerStorage"):FindFirstChild("SOPv208_WaterV207") ~= nil
+  w.v208record = game:GetService("ServerStorage"):FindFirstChild("SOPv209_WaterV208") ~= nil
+  local At = game:GetService("Lighting"):FindFirstChild("Atmosphere"); w.atmos = At ~= nil and At.Decay == Color3.fromRGB(100,165,222) and At.Color == Color3.fromRGB(165,208,245) and math.abs(At.Haze-0.3)<1e-3 and math.abs(At.Density-0.18)<1e-3 and math.abs(At.Offset-0.3)<1e-3 and math.abs(At.Glare-0.3)<1e-3; local Lz=game:GetService("Lighting"); local skz=Lz:FindFirstChildOfClass("Sky"); w.sky213 = skz~=nil and skz.Name=="SOPv213_SunnyTropicalIsles" and skz.SkyboxFt=="rbxassetid://18351376800" and #Lz:GetChildren()>0; local clz=workspace.Terrain:FindFirstChildOfClass("Clouds"); w.clouds213 = clz~=nil and math.abs(clz.Cover-0.45)<1e-3 and math.abs(clz.Density-0.3)<1e-3; local scz=workspace:FindFirstChild("SOPv214_Scenery"); local okz=scz~=nil and #scz:GetChildren()==65 and workspace:FindFirstChild("SOPv213_Scenery")==nil; local up=0; if scz then for _,p in scz:GetChildren() do if p.CanCollide or p.CanTouch or p.CanQuery or not p.Anchored then okz=false end; if p:IsA("Part") and p.Shape==Enum.PartType.Cylinder and math.abs(p.CFrame.RightVector.Y)>0.99 then up+=1 end; local d=Vector3.new(p.Position.X-200,0,p.Position.Z).Magnitude; if d<850 then okz=false end end end; w.scenery214=okz; w.uprightCyl=up; local o214=game:GetService("ServerStorage"):FindFirstChild("SOPv214_Original"); w.v214record = o214~=nil and o214:FindFirstChild("Atmosphere")~=nil and o214:FindFirstChild("Props")~=nil and o214:FindFirstChild("SOPv213_Scenery")~=nil and #o214.SOPv213_Scenery:GetChildren()==23; local Lq=game:GetService("Lighting"); local dof=Lq:FindFirstChild("SOPv214_DistanceDOF"); w.dof214 = dof~=nil and dof:IsA("DepthOfFieldEffect") and math.abs(dof.FarIntensity-0.05)<1e-3 and dof.NearIntensity==0 and Lq.ColorShift_Top==Color3.fromRGB(255,234,204) and Lq.OutdoorAmbient==Color3.fromRGB(166,178,196); w.polishOff = game:GetService("ServerScriptService").VisualPolish.Enabled==false and workspace:FindFirstChild("PolishClouds")==nil; local o213=game:GetService("ServerStorage"):FindFirstChild("SOPv213_Original"); w.v213record = o213~=nil and o213:FindFirstChild("SunlessBlueSky")~=nil and o213:FindFirstChild("Atmosphere")~=nil and o213:FindFirstChild("Clouds")~=nil and game:GetService("ServerStorage"):FindFirstChild("SOPv213_Looks")~=nil and #game:GetService("ServerStorage").SOPv213_Looks:GetChildren()==3; local CCx=game:GetService("Lighting"):FindFirstChild("MainColor"); w.cc212 = CCx~=nil and math.abs(CCx.Saturation-0.32)<1e-3 and math.abs(CCx.Contrast-0.16)<1e-3 and math.abs(CCx.Brightness)<1e-3; local Lx=game:GetService("Lighting"); local Bx=Lx:FindFirstChild("Bloom"); w.light212 = math.abs(Lx.ExposureCompensation+0.25)<1e-3 and Bx~=nil and math.abs(Bx.Intensity-0.3)<1e-3 and math.abs(Bx.Threshold-1.8)<1e-3 and Bx.Size==24; w.v212record = game:GetService("ServerStorage"):FindFirstChild("SOPv212_LightingV211") ~= nil; local o210=game:GetService("ServerStorage"):FindFirstChild("SOPv210_Original"); w.v210record = o210~=nil and #o210.PillarColors:GetChildren()==48; local p1=workspace.Arena.Outer1.shaft.shaft_geom; w.pillar210 = p1.Color==Color3.fromRGB(242,66,60)
+  out.v208water = w
+end)
+local EXP={["MiddlePillar.PlatformCover"]={"SmoothPlastic","FFFFFF",0.10000000149011612},
+["MiddlePillar.abacus.abacus_geom"]={"SmoothPlastic","FFFFFF",0.10000000149011612},
+["MiddlePillar.capital.capital_geom"]={"SmoothPlastic","FFFFFF",0.10000000149011612},
+["MiddlePillar.shaft.shaft_geom"]={"SmoothPlastic","FFFFFF",0.10000000149011612},
+["Outer1.PlatformCover"]={"SmoothPlastic","F2423C",0},
+["Outer1.abacus.abacus_geom"]={"SmoothPlastic","F2423C",0},
+["Outer1.capital.capital_geom"]={"SmoothPlastic","F2423C",0},
+["Outer1.shaft.shaft_geom"]={"SmoothPlastic","F2423C",0},
+["Outer10.PlatformCover"]={"SmoothPlastic","2196F3",0},
+["Outer10.abacus.abacus_geom"]={"SmoothPlastic","2196F3",0},
+["Outer10.capital.capital_geom"]={"SmoothPlastic","2196F3",0},
+["Outer10.shaft.shaft_geom"]={"SmoothPlastic","2196F3",0},
+["Outer11.PlatformCover"]={"SmoothPlastic","AC54F0",0},
+["Outer11.abacus.abacus_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer11.capital.capital_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer11.shaft.shaft_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer12.PlatformCover"]={"SmoothPlastic","FF48B2",0},
+["Outer12.abacus.abacus_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer12.capital.capital_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer12.shaft.shaft_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer2.PlatformCover"]={"SmoothPlastic","FFBE1E",0},
+["Outer2.abacus.abacus_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer2.capital.capital_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer2.shaft.shaft_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer3.PlatformCover"]={"SmoothPlastic","16D48A",0},
+["Outer3.abacus.abacus_geom"]={"SmoothPlastic","16D48A",0},
+["Outer3.capital.capital_geom"]={"SmoothPlastic","16D48A",0},
+["Outer3.shaft.shaft_geom"]={"SmoothPlastic","16D48A",0},
+["Outer4.PlatformCover"]={"SmoothPlastic","2196F3",0},
+["Outer4.abacus.abacus_geom"]={"SmoothPlastic","2196F3",0},
+["Outer4.capital.capital_geom"]={"SmoothPlastic","2196F3",0},
+["Outer4.shaft.shaft_geom"]={"SmoothPlastic","2196F3",0},
+["Outer5.PlatformCover"]={"SmoothPlastic","AC54F0",0},
+["Outer5.abacus.abacus_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer5.capital.capital_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer5.shaft.shaft_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer6.PlatformCover"]={"SmoothPlastic","FF48B2",0},
+["Outer6.abacus.abacus_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer6.capital.capital_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer6.shaft.shaft_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer7.PlatformCover"]={"SmoothPlastic","F2423C",0},
+["Outer7.abacus.abacus_geom"]={"SmoothPlastic","F2423C",0},
+["Outer7.capital.capital_geom"]={"SmoothPlastic","F2423C",0},
+["Outer7.shaft.shaft_geom"]={"SmoothPlastic","F2423C",0},
+["Outer8.PlatformCover"]={"SmoothPlastic","FFBE1E",0},
+["Outer8.abacus.abacus_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer8.capital.capital_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer8.shaft.shaft_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer9.PlatformCover"]={"SmoothPlastic","16D48A",0},
+["Outer9.abacus.abacus_geom"]={"SmoothPlastic","16D48A",0},
+["Outer9.capital.capital_geom"]={"SmoothPlastic","16D48A",0},
+["Outer9.shaft.shaft_geom"]={"SmoothPlastic","16D48A",0},}
+pcall(function()
+  local v={}
+  local MS=game:GetService("MaterialService")
+  v.variantGone = MS:FindFirstChild("SOPv215_PolishedStone")==nil and #MS:GetChildren()==0
+  v.recordGone = game:GetService("ServerStorage"):FindFirstChild("SOPv215_Original")==nil
+  local n,bad,badList=0,0,{}
+  for _,pil in workspace.Arena:GetChildren() do
+    if string.match(pil.Name,"^Outer%d+$") or pil.Name=="MiddlePillar" then
+      for _,d in pil:GetDescendants() do
+        if (d:IsA("MeshPart") and string.match(d.Name,"_geom$")) or (d:IsA("Part") and d.Name=="PlatformCover") then
+          n+=1
+          local rel=string.gsub(d:GetFullName(),"^Workspace%.Arena%.","")
+          local e=EXP[rel]
+          if e==nil or d.MaterialVariant~="" or d.Material.Name~=e[1] or string.upper(d.Color:ToHex())~=e[2] or math.abs(d.Reflectance-e[3])>1e-6 then bad+=1; table.insert(badList,rel) end
+        end
+      end
+    end
+  end
+  v.pillarParts=n; v.pillarBad=bad; v.badList=badList
+  local pp=workspace.Arena.Outer1.PlatformCover.CurrentPhysicalProperties; v.phys={pp.Density,pp.Friction,pp.Elasticity}
+  local ls=game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("SOPv215_AmbientAudio"); v.audioScript = ls~=nil and ls:IsA("LocalScript") and ls.Enabled
+  out.v216=v
+end)
+pcall(function()
+  local v={}; local L=game:GetService("Lighting"); local SS=game:GetService("ServerStorage")
+  v.noAtmos = L:FindFirstChildOfClass("Atmosphere")==nil
+  v.noDOF = L:FindFirstChildOfClass("DepthOfFieldEffect")==nil
+  v.shadows=L.GlobalShadows; v.soft=L.ShadowSoftness; v.bright=L.Brightness; v.exp=L.ExposureCompensation
+  v.oa = L.OutdoorAmbient:ToHex(); v.cst = L.ColorShift_Top:ToHex()
+  local cc=L:FindFirstChild("MainColor"); v.cc = cc and {cc.Brightness,cc.Contrast,cc.Saturation,cc.TintColor:ToHex()}
+  local b=L:FindFirstChild("Bloom"); v.bloom = b and {b.Intensity,b.Size,b.Threshold}
+  local r=L:FindFirstChild("SunRays"); v.rays = r and {r.Intensity,r.Spread}
+  local sky=L:FindFirstChildOfClass("Sky"); v.sky = sky and sky.Name.." "..sky.SkyboxFt
+  local o=SS:FindFirstChild("SOPv217_LightingOriginal"); v.record = o~=nil and o:FindFirstChildOfClass("Atmosphere")~=nil and o:FindFirstChildOfClass("DepthOfFieldEffect")~=nil and o:FindFirstChild("Props")~=nil
+  local CP=game:GetService("ContentProvider"); local st={}; local insts={}
+  for _,k in {"Bk","Dn","Ft","Lf","Rt","Up"} do local d=Instance.new("Decal"); d.Texture=sky["Skybox"..k]; table.insert(insts,d) end
+  CP:PreloadAsync(insts,function(c,s) if s~=Enum.AssetFetchStatus.Success then table.insert(st,c..":"..tostring(s)) end end)
+  v.skyFail = #st; v.skyFailList=st
+  local ls=game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("SOPv215_AmbientAudio"); v.audioScript = ls~=nil and ls.Enabled
+  v.scenery = workspace:FindFirstChild("SOPv214_Scenery") and #workspace.SOPv214_Scenery:GetChildren()
+  out.v217=v
+end)
+pcall(function()
+  local v={}; local L=game:GetService("Lighting"); local SS=game:GetService("ServerStorage"); local T=workspace.Terrain
+  v.bright=L.Brightness; v.exp=L.ExposureCompensation; v.shadows=L.GlobalShadows; v.oa=L.OutdoorAmbient:ToHex()
+  local cc=L:FindFirstChild("MainColor"); v.cc = cc and {cc.Brightness,cc.Contrast,cc.Saturation,cc.TintColor:ToHex()}
+  local b=L:FindFirstChild("Bloom"); v.bloom = b and {b.Intensity,b.Size,b.Threshold}
+  v.noAtmos = L:FindFirstChildOfClass("Atmosphere")==nil; v.noDOF = L:FindFirstChildOfClass("DepthOfFieldEffect")==nil
+  v.water = {T.WaterColor:ToHex(), T.WaterReflectance, T.WaterTransparency, T.WaterWaveSize, T.WaterWaveSpeed}
+  local o=SS:FindFirstChild("SOPv218_LightingV217"); v.record = o~=nil and o:FindFirstChild("Props")~=nil and o.Props:GetAttribute("Brightness")
+  local M=workspace:FindFirstChild("SOPv222_Scenery")
+  v.scenery = M~=nil; v.persistent = M and tostring(M.ModelStreamingMode)
+  local n,bad,minSep,maxTop=0,0,1e9,-1e9
+  local barrier=workspace.Arena.ArenaBarrier
+  if M then for _,d in M:GetDescendants() do if d:IsA("BasePart") then n+=1
+    if d.CanCollide or d.CanQuery or d.CanTouch or not d.Anchored then bad+=1 end
+    local p=d.Position; local r=d.Size.Magnitude/2
+    minSep=math.min(minSep, math.max(math.abs(p.X-200),math.abs(p.Z-0))-r); maxTop=math.max(maxTop,p.Y+r)
+  end end end
+  v.parts=n; v.collidableOrQueryable=bad; v.minClearanceFromCentre=minSep; v.maxTop=maxTop
+  -- a downward ray onto every pillar top and the arena centre must not hit scenery (CanQuery false) and the barrier box stays clear
+  local rp=RaycastParams.new(); local hits=0
+  for x=-200,600,50 do for z=-400,400,50 do local r=workspace:Raycast(Vector3.new(x,400,z),Vector3.new(0,-500,0),rp); if r and M and r.Instance:IsDescendantOf(M) then hits+=1 end end end
+  v.rayHitsScenery=hits
+  local bmin,bmax
+  for _,w in barrier:GetDescendants() do if w:IsA("BasePart") then local p,h=w.Position,w.Size/2
+    bmin = bmin and Vector3.new(math.min(bmin.X,p.X-h.X),0,math.min(bmin.Z,p.Z-h.Z)) or Vector3.new(p.X-h.X,0,p.Z-h.Z)
+    bmax = bmax and Vector3.new(math.max(bmax.X,p.X+h.X),0,math.max(bmax.Z,p.Z+h.Z)) or Vector3.new(p.X+h.X,0,p.Z+h.Z) end end
+  local inside=0
+  if M and bmin then for _,d in M:GetDescendants() do if d:IsA("BasePart") then local p=d.Position; local r=d.Size.Magnitude/2
+    if p.X+r>bmin.X and p.X-r<bmax.X and p.Z+r>bmin.Z and p.Z-r<bmax.Z then inside+=1 end end end end
+  v.barrierBox = bmin and {bmin.X,bmin.Z,bmax.X,bmax.Z}; v.partsOverlappingBarrierBox=inside
+  v.v214Scenery = workspace:FindFirstChild("SOPv214_Scenery") and #workspace.SOPv214_Scenery:GetChildren()
+  out.v218=v
+end)
+
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage")
+  local left={}
+  for _,c in workspace:GetChildren() do if string.find(c.Name,"Scenery") then table.insert(left,c.Name) end end
+  v.sceneryInWorkspace=left
+  local mp=0; for _,d in workspace:GetDescendants() do if d:IsA("MeshPart") and d:GetAttribute("SOP222_tris") then mp+=1 end end
+  v.generatedMeshPartsInWorkspace=mp
+  local r=SS:FindFirstChild("SOPv223_RemovedScenery"); v.stored = r and r:FindFirstChild("SOPv222_Scenery") and #r.SOPv222_Scenery:GetChildren()
+  local r2=SS:FindFirstChild("SOPv222_Removed"); v.v221Stored = r2 and r2:FindFirstChild("SOPv221_Scenery") and #r2.SOPv221_Scenery:GetChildren()
+  local sig={}; local nb=0
+  for _,w in workspace.Arena.ArenaBarrier:GetDescendants() do nb+=1
+    if w:IsA("BasePart") then table.insert(sig, string.format("%s|%s|%s|%.3f|%s|%s|%s|%s", w:GetFullName(), tostring(w.Position), tostring(w.Size), w.Transparency, tostring(w.CanCollide), tostring(w.CanTouch), tostring(w.CanQuery), w.Color:ToHex()))
+    else table.insert(sig, w:GetFullName().."|"..w.ClassName) end end
+  table.sort(sig); v.barrierDesc=nb
+  local h=0; local s=table.concat(sig,"\n"); for k=1,#s do h=(h*31+string.byte(s,k))%2147483647 end; v.barrierHash=h
+  v.lobbyKids = workspace:FindFirstChild("LobbyHub") and #workspace.LobbyHub:GetDescendants()
+  v.arenaKids = #workspace.Arena:GetDescendants()
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v223=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SPS=game:GetService("StarterPlayer").StarterPlayerScripts
+  local okc,cfg=pcall(function() return require(RS.ShopConfig) end); v.previewIgnoreOwnership = okc and cfg.PreviewIgnoreOwnership
+  local ls=SSS:FindFirstChild("LikeForRewardServer"); local lc=SPS:FindFirstChild("LikeForRewardClient")
+  v.likeServerEnabled = ls and ls.Enabled; v.likeClientEnabled = lc and lc.Enabled; v.likeRemotes = RS:FindFirstChild("LikeRewardRemotes")~=nil
+  local ir=SSS:FindFirstChild("InviteRewards"); v.inviteNoLike = ir and ir.Enabled and not string.find(ir.Source,'like = "InviteStep_Like"',1,true)
+  local rv=game:GetService("StarterGui").BrainrotUI:FindFirstChild("RewardsView"); v.rewardsNoLike = rv and not string.find(rv.Source,"steps.like",1,true) and string.find(rv.Source,"(FULLW - GAP) / 2",1,true)~=nil
+  v.inviteRemote = RS:FindFirstChild("InviteRewards")~=nil
+  local tip=SPS:FindFirstChild("FirstItemTip"); v.tip = tip~=nil and tip.Enabled and #tip.Source
+  local okm,SM=pcall(function() return require(RS.SoundManager) end)
+  v.tracks = okm and SM.Tracks and {SM.Tracks.Lobby, SM.Tracks.Battle, SM.Tracks.Victory, tostring(SM.Tracks.Intermission)}
+  -- does each audio the round actually plays load here? (music + the win sounds)
+  local CP=game:GetService("ContentProvider"); local res={}
+  local list={ {"Lobby",okm and SM.Tracks.Lobby}, {"Battle",okm and SM.Tracks.Battle}, {"VictoryTrack",okm and SM.Tracks.Victory}, {"VictorySFX",okm and SM.SFX.Victory},
+    {"WinnerFanfare", SS:FindFirstChild("WinnerFanfare") and SS.WinnerFanfare.SoundId}, {"DeadIntermission","rbxassetid://132319769870114"} }
+  for _,e in list do
+    local snd=Instance.new("Sound"); snd.SoundId=e[2] or ""; snd.Parent=workspace
+    local st="?"; pcall(function() CP:PreloadAsync({snd},function(_,s) st=tostring(s) end) end)
+    local t0=os.clock(); while not snd.IsLoaded and os.clock()-t0<4 do task.wait(0.1) end
+    res[e[1]]={e[2], st, snd.IsLoaded, math.floor(snd.TimeLength*10)/10}
+    snd:Destroy()
+  end
+  v.audio=res
+  local junk={}; for _,n in {"RollUI_Builder_Backup_Manual_20260801_171619","RollButton_Backup","SuperSword","KangarooV6","KangarooR6v5","KangarooNew","TankV1"} do if SS:FindFirstChild(n) then table.insert(junk,n) end end
+  v.junkLeft=junk; v.ssKids=#SS:GetChildren(); v.keptRollbacks = SS:FindFirstChild("SOPv221_OldScenery")~=nil and SS:FindFirstChild("SOPv222_Removed")~=nil and SS:FindFirstChild("SOPv223_RemovedScenery")~=nil
+  v.kitRigs = SS:FindFirstChild("KitRigs") and #SS.KitRigs:GetChildren()
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  local likeReady=false; for _,m in LS:GetLogHistory() do if string.find(m.message,"[LikeReward] Server ready",1,true) then likeReady=true end end; v.likeServerRan=likeReady
+  out.v224=v
+end)
+
+
+pcall(function()
+  local v={}; local SPS=game:GetService("StarterPlayer").StarterPlayerScripts
+  local k=SPS:FindFirstChild("KnockoffFX"); v.knockFX = k~=nil and k:IsA("LocalScript") and k.Enabled and #k.Source
+  v.killCam = SPS:FindFirstChild("KillCam")~=nil and SPS.KillCam.Enabled
+  v.waterFX = SPS:FindFirstChild("WaterFX")~=nil and string.find(SPS.WaterFX.Source,"_G.SOPWaterSplash = splash",1,true)~=nil
+  local wc=workspace:FindFirstChild("Arena") and workspace.Arena:FindFirstChild("WaterController"); v.killPlanePath = wc~=nil and wc:FindFirstChild("KillPlane")~=nil
+  local ctl=game:GetService("StarterGui").SOPClientScripts:FindFirstChild("ControlSystem")
+  v.helpGone = ctl~=nil and ctl.Enabled and string.find(ctl.Source,"HelpButton",1,true)==nil and string.find(ctl.Source,"KeyCode.F1",1,true)==nil
+  v.itemButtonKept = ctl~=nil and string.find(ctl.Source,"TouchItemButton",1,true)~=nil
+  local rm=game:GetService("ServerStorage"):FindFirstChild("SOPv227_Removed"); v.helpKept = rm~=nil and rm:FindFirstChild("ControlSystem_v226")~=nil and rm.ControlSystem_v226.Disabled
+  local CP=game:GetService("ContentProvider"); local res={}
+  for _,e in {{"Splash","rbxassetid://126105529228330"},{"Whoosh","rbxassetid://9126229255"},{"KO","rbxassetid://79476956608476"}} do
+    local snd=Instance.new("Sound"); snd.SoundId=e[2]; snd.Parent=workspace
+    pcall(function() CP:PreloadAsync({snd}) end)
+    local t0=os.clock(); while not snd.IsLoaded and os.clock()-t0<4 do task.wait(0.1) end
+    res[e[1]]={snd.IsLoaded, math.floor(snd.TimeLength*10)/10}; snd:Destroy()
+  end
+  v.sfx=res
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v227=v
+end)
+
+pcall(function()
+  local v={}; local SPS=game:GetService("StarterPlayer").StarterPlayerScripts
+  local w=SPS:FindFirstChild("WaterFX"); local k=SPS:FindFirstChild("KnockoffFX")
+  v.waterFX228 = w~=nil and w.Enabled and string.find(w.Source,"SOP Test v228",1,true)~=nil and string.find(w.Source,"_G.SOPWaterSplash = splash",1,true)~=nil and string.find(w.Source,"rbxassetid://242203531",1,true)==nil
+  v.knock228 = k~=nil and k.Enabled and string.find(k.Source,"_G.SOPSplashScale",1,true)~=nil and string.find(k.Source,"KnockRing",1,true)==nil
+  v.killCam = SPS:FindFirstChild("KillCam")~=nil and SPS.KillCam.Enabled
+  local CP=game:GetService("ContentProvider"); local tex={}
+  for _,e in {{"crown_fb","rbxassetid://95077985098678"},{"spray_fb","rbxassetid://74946196921889"},{"droplet","rbxassetid://102205518711597"},{"foamring","rbxassetid://99331804061302"},{"ripple","rbxassetid://108341852418180"},{"mist","rbxassetid://258128463"},{"whitewater","rbxassetid://87004824439030"}} do
+    local d=Instance.new("Decal"); d.Texture=e[2]
+    local st="?"; pcall(function() CP:PreloadAsync({d},function(_,s) st=tostring(s) end) end)
+    tex[e[1]]=st; d:Destroy()
+  end
+  v.tex=tex
+  local res={}
+  for _,e in {{"Heavy","rbxassetid://9120585252"},{"Light","rbxassetid://126105529228330"}} do
+    local snd=Instance.new("Sound"); snd.SoundId=e[2]; snd.Parent=workspace
+    pcall(function() CP:PreloadAsync({snd}) end)
+    local t0=os.clock(); while not snd.IsLoaded and os.clock()-t0<5 do task.wait(0.1) end
+    res[e[1]]={snd.IsLoaded, math.floor(snd.TimeLength*10)/10}; snd:Destroy()
+  end
+  v.sfx=res
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v228=v
+end)
+
+
+pcall(function()
+  local v={}; local SPS=game:GetService("StarterPlayer").StarterPlayerScripts
+  local kc=SPS:FindFirstChild("KillCam"); local kf=SPS:FindFirstChild("KnockoffFX")
+  local ru=game:GetService("StarterGui").SOPClientScripts:FindFirstChild("RoundUILocalScript")
+  v.killCam229 = kc~=nil and kc.Enabled and string.find(kc.Source,"v229",1,true)~=nil and string.find(kc.Source,"HIT_WINDOW = math.huge",1,true)~=nil
+  v.knock229 = kf~=nil and kf.Enabled and string.find(kf.Source,"groundBelow",1,true)~=nil
+  v.feed229 = ru~=nil and string.find(ru.Source,"v229Feed.rewrite",1,true)~=nil
+  local okK, KT = pcall(function() return require(SSS.KnockTag) end)
+  v.ktLoads = okK
+  if okK then
+    v.window = tostring(KT.WINDOW); v.legacy = KT.LEGACY_WINDOW
+    local m=Instance.new("Model"); m.Name="SmokeVictim"
+    m:SetAttribute("LastKnocker", 999999999); m:SetAttribute("LastKnockTime", os.clock()-600)
+    local okG,g=pcall(function() return KT:getLast(m) end); v.goneHitterSafe = okG and g==nil
+    local bot=Instance.new("Model"); bot.Name="SmokeBot"
+    KT:tag(m, bot); v.botTag = m:GetAttribute("LastHitBy")=="SmokeBot" and KT:getLast(m)==nil
+    KT:tag(m, m); v.selfIgnored = m:GetAttribute("LastHitBy")=="SmokeBot"
+    KT:clear(m); v.cleared = m:GetAttribute("LastHitBy")==nil and m:GetAttribute("LastKnocker")==nil
+    m:Destroy(); bot:Destroy()
+  end
+  local ih=SSS:FindFirstChild("ItemHandler"); v.karma6 = ih~=nil and string.find(ih.Source,"KnockTag:getLast(char, KnockTag.LEGACY_WINDOW or 6)",1,true)~=nil
+  v.trampTag = ih~=nil and string.find(ih.Source,"bounced by an enemy's trampoline",1,true)~=nil
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v229=v
+end)
+
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui")
+  local wt=SG.SOPClientScripts:FindFirstChild("WeaponTrails")
+  v.trail230 = wt~=nil and string.find(wt.Source,"v230",1,true)~=nil and string.find(wt.Source,"10636239103\"",1,true)==nil
+  local pc=SG.SOPClientScripts:FindFirstChild("PillarCrumbling"); v.pillar230 = pc~=nil and string.find(pc.Source,"v230",1,true)~=nil
+  local bp=game:GetService("StarterPlayer").StarterCharacterScripts:FindFirstChild("BackpackUI"); v.bp230 = bp~=nil and string.find(bp.Source,"v230: an old copy",1,true)~=nil
+  local okR,rh=pcall(function() return SG.HUD.DailyRewards.Day7.Info.RainbowAnimated.Handler end); v.rainbow230 = okR and string.find(rh.Source,"task.wait()",1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv213_Original"); local c=bk and bk:FindFirstChild("Clouds")
+  v.backupCloudsOff = c~=nil and c.Enabled==false
+  v.liveClouds = workspace.Terrain:FindFirstChildOfClass("Clouds")~=nil and workspace.Terrain:FindFirstChildOfClass("Clouds").Enabled
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v230=v
+end)
+
+
+pcall(function()
+  local v={}; local ba=SSS:FindFirstChild("BotAI")
+  v.src231 = ba~=nil and string.find(ba.Source,"v231",1,true)~=nil
+  local ok,B=pcall(function() return require(ba) end); v.loads=ok
+  if ok then
+    v.api = type(B.pickTarget)=="function" and type(B.approachPoint)=="function" and B._targetOf~=nil
+    local p=B.makePersonality(Random.new(5)); v.pers = p.reactMin~=nil and p.reactMax>p.reactMin and p.zoneOut~=nil and p.hopChance~=nil
+    v.empty = B.pickTarget(Instance.new("Model"), Vector3.zero, {}, nil, nil)==nil
+  else v.err=tostring(B) end
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v231=v
+end)
+
+pcall(function()
+  local v={}; local RS=game:GetService("ReplicatedStorage"); local SP=game:GetService("StarterPlayer"); local SG=game:GetService("StarterGui")
+  local sps=SP:FindFirstChild("StarterPlayerScripts")
+  v.inst = RS:FindFirstChild("SOPIcons")~=nil and RS:FindFirstChild("SOPSprint")~=nil and RS:FindFirstChild("SOPActionHUDCore")~=nil
+    and SSS:FindFirstChild("SprintServer")~=nil and sps:FindFirstChild("SprintClient")~=nil and sps:FindFirstChild("SOPActionHUD")~=nil
+  local ok1,I=pcall(require,RS.SOPIcons); v.icons = ok1 and I.id("act_sword")==108889973791888 and I.get("act_sprint_on")~="" ; if not ok1 then v.e1=tostring(I) end
+  local nIds=0; if ok1 then for _ in pairs(I.IDS) do nIds+=1 end end; v.nIds=nIds
+  local ok2,Sp=pcall(require,RS.SOPSprint); v.sprint = ok2 and type(Sp)=="table" and Sp.Config~=nil; if not ok2 then v.e2=tostring(Sp) end
+  local ok3,C=pcall(require,RS.SOPActionHUDCore); v.core = ok3 and type(C.actionFor)=="function"; if not ok3 then v.e3=tostring(C) end
+  if ok3 then local t=Instance.new("Tool"); t.Name="Wooden Sword"; local okA,a=pcall(C.actionFor,t,nil); v.swordIcon=okA and a or tostring(a) end
+  local cs=SG.SOPClientScripts:FindFirstChild("ControlSystem"); v.csPatched = cs~=nil and string.find(cs.Source,"[lane C] SOPActionHUD",1,true)~=nil
+  local ka=sps:FindFirstChild("KitAbilityUI"); v.kaPatched = ka~=nil and string.find(ka.Source,"_G.SOPKitAbility",1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv232_Removed"); v.backup = bk~=nil and #bk:GetChildren()==2
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v232=v
+end)
+
+pcall(function()
+  local v={}; local RS=game:GetService("ReplicatedStorage"); local SG=game:GetService("StarterGui")
+  local ok,BP=pcall(require,RS.BattlePassData); v.data=ok
+  if ok then
+    v.tiers=BP.TIERS; v.reach25=BP:xpToReach(25); v.lvl=BP:levelFromXP(1100); v.gp=BP.PremiumGamePassId
+    local nf=0; for t=1,25 do if BP.Free[t] then nf+=1 end end; v.nFree=nf; v.prem25=BP.Premium[25] and BP.Premium[25].kit; v.free25=BP.Free[25] and BP.Free[25].id
+  else v.e=tostring(BP) end
+  v.xpScript = SSS:FindFirstChild("BattlePassXP")~=nil and SSS:FindFirstChild("BPPreviewSetup")~=nil
+  local cs=SSS:FindFirstChild("BattlePassClaimServer"); v.claimAll = cs~=nil and string.find(cs.Source,"BattlePassClaimAll",1,true)~=nil
+  local bv=SG.BattlePassUI:FindFirstChild("BattlePassView"); v.view = bv~=nil and string.find(bv.Source,"BattlePassView v233",1,true)~=nil and not bv.Disabled
+  local lg=SG.BattlePassUI:FindFirstChild("BuilderV5Legacy"); v.legacyOff = lg==nil or lg.Disabled
+  local iv=SG.IndexGUI:FindFirstChild("IndexView"); v.indexPatched = iv~=nil and string.find(iv.Source,"levelFromXP",1,true)~=nil
+  v.rig = game:GetService("ServerStorage"):FindFirstChild("KitRigs")~=nil and game:GetService("ServerStorage").KitRigs:FindFirstChild("Seraph")~=nil
+  local hud=game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("SOPActionHUD"); v.hudMeter = hud~=nil and string.find(hud.Source,"meter items",1,true)~=nil
+  local ss=SSS:FindFirstChild("SprintServer"); v.sprintBlocked = ss~=nil and string.find(ss.Source,"SprintBlocked",1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv233_Removed"); v.backup = bk~=nil and #bk:GetChildren()==6
+  -- run the preview setup logic directly (place Scripts don't run on this server)
+  local okP,eP=pcall(function()
+    local src=game:GetService("ServerStorage").KitRigs.Seraph:Clone()
+    local n=0 for _,d in src:GetDescendants() do if d:IsA("BasePart") then n+=1 end end
+    local cf,sz=src:GetBoundingBox(); v.seraphParts=n; v.seraphSize=string.format("%.1f,%.1f,%.1f",sz.X,sz.Y,sz.Z)
+    src:Destroy()
+  end); if not okP then v.ePrev=tostring(eP) end
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v233=v
+end)
+
+pcall(function()
+  local v={}; local RS=game:GetService("ReplicatedStorage")
+  v.inst = RS:FindFirstChild("SOPStreaks")~=nil and SSS:FindFirstChild("StreakServer")~=nil and game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("StreakClient")~=nil
+  local ok,S=pcall(require,RS.SOPStreaks); v.loads=ok; if not ok then v.e=tostring(S) else
+    v.cfg = type(S)=="table" and S.Config~=nil
+    local okB,b=pcall(S.banner,3); v.banner3 = okB and (type(b)=="table" and tostring(b.text or b[1]) or tostring(b)) or ("err "..tostring(b)); local okP,p=pcall(S.bounty,3); v.bounty3=okP and p or tostring(p)
+  end
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v234=v
+end)
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui")
+  local function src(o) return o and o.Source or "" end
+  local pcg=SG:FindFirstChild("PlayerCard"); local pcs=nil; if pcg then for _,d in pcg:GetDescendants() do if d:IsA("LocalScript") then pcs=d end end end
+  v.card = string.find(src(pcs),"PlayerCard v235",1,true)~=nil
+  local sc=SG:FindFirstChild("SOPClientScripts")
+  v.round = sc~=nil and string.find(src(sc:FindFirstChild("RoundUILocalScript")),"v235 (Tab, lane A)",1,true)~=nil
+  v.emotes = sc~=nil and string.find(src(sc:FindFirstChild("QuickEmotes")),"QuickEmotes v235",1,true)~=nil
+  v.index = string.find(src(SG.IndexGUI:FindFirstChild("IndexView")),"holo trading card",1,true)~=nil
+  local bv=SG.BattlePassUI:FindFirstChild("BattlePassView"); v.bpAscii = bv~=nil and string.find(bv.Source,"\\u{B7}",1,true)~=nil
+  local bad=0
+  for _,o in {pcs, sc and sc:FindFirstChild("RoundUILocalScript"), sc and sc:FindFirstChild("QuickEmotes"), SG.IndexGUI:FindFirstChild("IndexView"), bv} do
+    local s=src(o); for i=1,#s do if string.byte(s,i)>127 then bad+=1 break end end
+  end
+  v.nonAsciiSources=bad
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv235_Removed"); v.backup = bk~=nil and #bk:GetChildren()==7
+  local okI,I=pcall(require,game:GetService("ReplicatedStorage").SOPIcons); v.icons = okI and I.get("emo_wave")~="" and I.get("hud_crown")~=""
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v235=v
+end)
+
+pcall(function()
+  local v={}; local SSS2=game:GetService("ServerScriptService"); local SG=game:GetService("StarterGui")
+  local ss=SSS2:FindFirstChild("StreakServer"); v.streak = ss~=nil and string.find(ss.Source,"BountyKnocks",1,true)~=nil and string.find(ss.Source,"PAIR_COOLDOWN",1,true)~=nil
+  local sc=game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("StreakClient"); v.centre = sc~=nil and string.find(sc.Source,"root.AnchorPoint = Vector2.new(0.5, 0.5)",1,true)~=nil
+  local bx=SSS2:FindFirstChild("BattlePassXP"); v.xpcap = bx~=nil and string.find(bx.Source,"roundKnocks",1,true)~=nil
+  local bv=SG.BattlePassUI:FindFirstChild("BattlePassView"); v.toast = bv~=nil and select(2,string.gsub(bv.Source,"in the lobby!",""))==2
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv236_Removed"); v.backup = bk~=nil and #bk:GetChildren()==4
+  local ok,S=pcall(require,game:GetService("ReplicatedStorage").SOPStreaks); v.rules = ok and S.bounty(3)==50
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v236=v
+end)
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui")
+  local hs=SG.HUD:FindFirstChild("HudSkin"); local s=hs and hs.Source or ""
+  v.hud = string.find(s,"SkinRollCue",1,true)~=nil and string.find(s,"SkinRollNudge",1,true)==nil and string.find(s,"SkinFaceColor",1,true)~=nil and string.find(s,"PipCore",1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv248_Removed"); v.backup = bk~=nil and #bk:GetChildren()==1
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v248=v
+end)
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui")
+  local hs=SG.HUD:FindFirstChild("HudSkin"); local s=hs and hs.Source or ""
+  v.hud = string.find(s,"PipBang",1,true)~=nil and string.find(s,"PipNum",1,true)==nil and string.find(s,"SkinAlertCue",1,true)~=nil and string.find(s,"SkinFaceColor",1,true)~=nil and string.find(s,"SkinRollNudge",1,true)==nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv249_Removed"); v.backup = bk~=nil and #bk:GetChildren()==1
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v249=v
+end)
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui"); local SSS=game:GetService("ServerScriptService"); local SPS=game:GetService("StarterPlayer").StarterPlayerScripts
+  local function src(p) local o=p return o and o.Source or "" end
+  v.loot = string.find(src(SSS:FindFirstChild("CenterLootSpawner")),"FindFirstChildOfClass(\"Backpack\")",1,true)~=nil
+  v.sprint = string.find(src(SSS:FindFirstChild("SprintServer")),"guarded like the Heartbeat path",1,true)~=nil
+  v.popup = string.find(src(SPS:FindFirstChild("CenterPopupV2")),'["FINAL 2!"]',1,true)~=nil
+  v.round = string.find(src(SG.SOPClientScripts:FindFirstChild("RoundUILocalScript")),"v251Final",1,true)~=nil
+  v.bless = SG.BlessingsGUI.ResetOnSpawn==false
+  v.hudSeenServer = SSS:FindFirstChild("HudSeenServer")~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv251_Removed"); v.backup = bk~=nil and #bk:GetChildren()==5
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v251=v
+end)
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui"); local SSS=game:GetService("ServerScriptService"); local SPS=game:GetService("StarterPlayer").StarterPlayerScripts; local RS=game:GetService("ReplicatedStorage")
+  local function src(p) local o=p return o and o.Source or "" end
+  v.sm = string.find(src(RS:FindFirstChild("SoundManager")),"PanelClose = \"rbxassetid://15675081158\"",1,true)~=nil
+  local okSM,SM=pcall(require,RS:FindFirstChild("SoundManager")); v.smReq = okSM and SM.SFX.PanelOpen=="rbxassetid://15675012262" and type(SM.playUI)=="function"
+  v.panelhud = string.find(src(RS:FindFirstChild("PanelHud")),"panelSfx(owner, \"PanelOpen\")",1,true)~=nil
+  v.sopui = string.find(src(RS:FindFirstChild("SopUI")),"SoundManager:playUI(n, v)",1,true)~=nil
+  v.dm = string.find(src(SSS:FindFirstChild("DataManager")),"UISounds = { \"boolean\" }",1,true)~=nil
+  v.settings = string.find(src(SG.SettingsGUI:FindFirstChild("SettingsView")),"\"UI Sounds\", \"UISounds\"",1,true)~=nil
+  v.ctrl = string.find(src(SG.SettingsGUI:FindFirstChild("SettingsController")),"\"TradeRequest\", \"UISounds\" }",1,true)~=nil
+  v.feel = string.find(src(SPS:FindFirstChild("HudFeel")),"HudFeel v252",1,true)~=nil
+  v.soundsys = string.find(src(SG.SOPClientScripts:FindFirstChild("SoundSystem")),"SOPUISounds",1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv252_Removed"); v.backup = bk~=nil and #bk:GetChildren()==8
+  -- the two new sound ids load on the live server
+  local CP=game:GetService("ContentProvider"); local s1=Instance.new("Sound"); s1.SoundId="rbxassetid://15675012262"; s1.Parent=workspace; local s2=Instance.new("Sound"); s2.SoundId="rbxassetid://15675081158"; s2.Parent=workspace
+  pcall(function() CP:PreloadAsync({s1,s2}) end); local t0=os.clock() while os.clock()-t0<6 and not (s1.IsLoaded and s2.IsLoaded) do task.wait(0.2) end
+  v.sndOpen = s1.IsLoaded and s1.TimeLength>0.2 and s1.TimeLength<1; v.sndClose = s2.IsLoaded and s2.TimeLength>0.1 and s2.TimeLength<1; s1:Destroy() s2:Destroy()
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v252=v
+end)
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui"); local SPS=game:GetService("StarterPlayer").StarterPlayerScripts
+  local function src(p) return p and p.Source or "" end
+  local qv = src(SG.QuestsGUI:FindFirstChild("QuestsView"))
+  v.quests = string.find(qv,"QuestsOpen",1,true)~=nil and string.find(qv,"\"Tick\"",1,true)==nil and string.find(qv,"FFF8E7",1,true)~=nil
+  v.action = string.find(src(SPS:FindFirstChild("SOPActionHUD")),"underQuests",1,true)~=nil
+  v.tiles = string.find(src(SG.HUD:FindFirstChild("HudSkin")),"SkinFaceColor\", Rotation = 90, Color = seq3(cols), Enabled = false",1,true)~=nil
+  v.meter = string.find(src(SPS:FindFirstChild("MeterItemClient")),"jump-button look",1,true)~=nil
+  v.items = string.find(src(SPS:FindFirstChild("ItemsV2Client")),"jump-button look",1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv253_Removed"); v.backup = bk~=nil and #bk:GetChildren()==5
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v253=v
+end)
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui"); local SPS=game:GetService("StarterPlayer").StarterPlayerScripts
+  local SCS=game:GetService("StarterPlayer").StarterCharacterScripts
+  local function src(p) return p and p.Source or "" end
+  v.hand = string.find(src(SSS:FindFirstChild("ItemsV2Server")),"A NEW ITEM NEVER STEALS YOUR HAND",1,true)~=nil and string.find(src(SSS:FindFirstChild("ItemsV2Server")),"ItemsV2.skipHand[clone] = true",1,true)~=nil -- (source check: this execution server does not run game scripts, DistributedGameTime stays 0)
+  v.card = string.find(src(SPS:FindFirstChild("ItemsV2Client")),"_G.SOPItemCard = {",1,true)~=nil
+  v.hold = string.find(src(SCS:FindFirstChild("BackpackUI")),"local HOLD_T = 0.35",1,true)~=nil
+  v.lock = string.find(src(SPS:FindFirstChild("SOPActionHUD")),"ShiftLockButton",1,true)~=nil
+  local okC, Core = pcall(function() return require(RS.SOPActionHUDCore) end)
+  if okC then
+    local L = Core.layout(Vector2.new(1024,768), {Left=0,Top=0,Right=0,Bottom=20}, Vector2.new(854,538), Vector2.new(120,120), nil)
+    v.coreFits = L.fits and L.shiftlock~=nil and math.abs(L.gapPx-18)<0.01
+  end
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv254_Removed"); v.backup = bk~=nil and #bk:GetChildren()==5
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v254=v
+end)
+
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui")
+  local function src(p) return p and p.Source or "" end
+  local kh=src(SSS:FindFirstChild("KitHandler"))
+  v.noEpicPity = string.find(kh,"EPIC_PITY_THRESHOLD",1,true)==nil and string.find(kh,'SetAttribute("EpicPityCounter"',1,true)==nil
+  v.pityExact = string.find(kh,"local LEGENDARY_PITY_THRESHOLD = 100",1,true)~=nil and string.find(kh,"local MYTHIC_PITY_THRESHOLD = 250",1,true)~=nil and string.find(kh,"RARITY_RANK[k.rarity] == rank",1,true)~=nil
+  v.odds = string.find(kh,'{name = "Seraph", rarity = "CELESTIAL", weight = 0.05}',1,true)~=nil and string.find(kh,'{name = "Kangaroo", rarity = "COMMON", weight = 20}',1,true)~=nil
+  local ru=SG:FindFirstChild("RollUI"); local rv=src(ru and ru:FindFirstChild("RollView"))
+  v.rollUI = string.find(rv,'attr = "EpicPityCounter"',1,true)==nil and string.find(rv,"Mythical at 250. Celestial: luck only.",1,true)~=nil
+  v.potion = string.find(src(SSS:FindFirstChild("PotionManager")),"guaranteed MYTHICAL.",1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv255_Removed"); v.backup = bk~=nil and #bk:GetChildren()==11
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v255=v
+end)
+
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui")
+  local ru=SG:FindFirstChild("RollUI"); local rv=(ru and ru:FindFirstChild("RollView")) and ru.RollView.Source or ""
+  v.footer = string.find(rv,'"Pity: Legendary at 100 rolls, Mythical at 250."',1,true)~=nil
+  v.noLuckOnly = string.find(rv,"Celestial: luck only.",1,true)==nil and string.find(rv,"Celestial is pure luck.",1,true)==nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv256_Removed"); v.backup = bk~=nil and #bk:GetChildren()==1
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v256=v
+end)
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui"); local SP=game:GetService("StarterPlayer"); local RS=game:GetService("ReplicatedStorage")
+  local hud=SP:FindFirstChild("StarterPlayerScripts") and SP.StarterPlayerScripts:FindFirstChild("SOPActionHUD"); local hs=hud and hud.Source or ""
+  v.padlockImage = string.find(hs,"rbxassetid://79371348434073",1,true)~=nil and string.find(hs,"rbxassetid://92909842768347",1,true)~=nil
+  v.beforeCamera = string.find(hs,"RenderPriority.Camera.Value - 1",1,true)~=nil
+  v.anyTouch = string.find(hs,"UIS.KeyboardEnabled",1,true)==nil
+  local core=RS:FindFirstChild("SOPActionHUDCore"); local cs=core and core.Source or ""
+  v.gaps = string.find(cs,"GapTablet = 26, GapPhone = 20",1,true)~=nil
+  local okC, C = pcall(require, core); v.coreLoads = okC and type(C)=="table" and type(C.layout)=="function"
+  if v.coreLoads then
+    local o=C.layout(Vector2.new(1080,810),{Left=0,Top=0,Right=0,Bottom=20},Vector2.new(910,580),Vector2.new(120,120),nil)
+    v.ipadMinGap = math.floor((o.minGap or 0)*10)/10; v.ipadFits = o.fits
+    local p=C.layout(Vector2.new(852,393),{Left=59,Top=0,Right=59,Bottom=21},Vector2.new(852-95-59,393-90-21),Vector2.new(70,70),nil)
+    v.phoneMinGap = math.floor((p.minGap or 0)*10)/10; v.phoneFits = p.fits
+  end
+  local qg=SG:FindFirstChild("QuestsGUI"); local qv=qg and qg:FindFirstChild("QuestsView"); local qs=qv and qv.Source or ""
+  v.questsRoundHide = string.find(qs,"RoundHidden",1,true)~=nil and string.find(qs,'GetAttributeChangedSignal("InRound")',1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv257_Removed"); v.backup = bk~=nil and #bk:GetChildren()==3
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v257=v
+end)
+
+pcall(function()
+  local v={}; local SP=game:GetService("StarterPlayer"); local RS=game:GetService("ReplicatedStorage")
+  local okS, S = pcall(require, RS:FindFirstChild("SOPSprint")); v.sprintLobbyOff = okS and S.Config.AllowInLobby == false
+  local hud=SP.StarterPlayerScripts:FindFirstChild("SOPActionHUD"); local hs=hud and hud.Source or ""
+  v.hudLobbyShiftOff = string.find(hs,"lobbyShiftOff",1,true)~=nil
+  local sc=SP.StarterPlayerScripts:FindFirstChild("SprintClient"); local ss=sc and sc.Source or ""
+  v.clientLobbyGuard = string.find(ss,"if on and inLobby() then return end",1,true)~=nil and string.find(ss,"DevEnableMouseLock",1,true)~=nil
+  v.mouseLockOption = SP.EnableMouseLockOption
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv258_Removed"); v.backup = bk~=nil and #bk:GetChildren()==3
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v258=v
+end)
+
+pcall(function()
+  local v={}; local rv=game:GetService("StarterGui"):FindFirstChild("RollUI") and game:GetService("StarterGui").RollUI:FindFirstChild("RollView"); local rs=rv and rv.Source or ""
+  v.stageOff = string.find(rs,"local STAGE_OFF = true",1,true)~=nil and string.find(rs,"stage.BackgroundTransparency = 1",1,true)~=nil
+  v.rollViewEnabled = rv~=nil and not rv.Disabled
+  local Lg=game:GetService("Lighting"); local nb=0; for _,e in Lg:GetChildren() do if (e.ClassName=="BlurEffect" or e.ClassName=="DepthOfFieldEffect") and e.Enabled then nb+=1 end end; v.enabledBlur=nb
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv259_Removed"); v.backup = bk~=nil and #bk:GetChildren()==1
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v259=v
+end)
+
+pcall(function()
+  local v={}; local rv=game:GetService("StarterGui"):FindFirstChild("RollUI") and game:GetService("StarterGui").RollUI:FindFirstChild("RollView"); local rs=rv and rv.Source or ""
+  v.panelClear = string.find(rs,"panel.BackgroundTransparency = 1",1,true)~=nil and string.find(rs,'d.Name == "Pattern"',1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv260_Removed"); v.backup = bk~=nil and #bk:GetChildren()==1
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v260=v
+end)
+pcall(function()
+  local v={}; local rv=game:GetService("StarterGui"):FindFirstChild("RollUI") and game:GetService("StarterGui").RollUI:FindFirstChild("RollView"); local rs=rv and rv.Source or ""
+  v.shopBox = string.find(rs,"v261: REVERTED",1,true)~=nil and string.find(rs,"panel.BackgroundTransparency = 1",1,true)==nil and string.find(rs,"Buy | Fast | Roll! | Auto",1,true)~=nil and rv.Enabled
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv261_Removed"); v.backup = bk~=nil and #bk:GetChildren()==1
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v261=v
+end)
+
+pcall(function()
+  local v={}; local rv=game:GetService("StarterGui"):FindFirstChild("RollUI") and game:GetService("StarterGui").RollUI:FindFirstChild("RollView"); local rs=rv and rv.Source or ""
+  local su=game:GetService("ReplicatedStorage"):FindFirstChild("SopUI"); local ss=su and su.Source or ""
+  v.hero = string.find(rs,"v262: Roll! dead centre",1,true)~=nil and string.find(rs,'name = "BuyPlus"',1,true)~=nil and string.find(rs,"buyP.btn.Activated",1,true)~=nil and rv.Enabled
+  v.sopuiOptIn = string.find(ss,"if opts.pattern then",1,true)~=nil
+  local sh=game:GetService("StarterGui"):FindFirstChild("ShopGui"); v.shopPattern = sh and sh:FindFirstChild("ShopView") and string.find(sh.ShopView.Source,'Name = "Pattern"',1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv262_Removed"); v.backup = bk~=nil and #bk:GetChildren()==2
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v262=v
+end)
+
+pcall(function()
+  local v={}; local rv=game:GetService("StarterGui"):FindFirstChild("RollUI") and game:GetService("StarterGui").RollUI:FindFirstChild("RollView"); local rs=rv and rv.Source or ""
+  local su=game:GetService("ReplicatedStorage"):FindFirstChild("SopUI"); local ss=su and su.Source or ""
+  v.respaced = string.find(rs,"v263 (Nguyen 10:49 PM",1,true)~=nil and string.find(rs,"ctx.fillHeight(PHONE0 and 380 or 756",1,true)~=nil and rv.Enabled
+  v.fillHeight = string.find(ss,"function ctx.fillHeight(minH, maxH)",1,true)~=nil and string.find(ss,"if opts.pattern then",1,true)~=nil
+  local sh=game:GetService("StarterGui"):FindFirstChild("ShopGui"); v.shopPattern = sh and sh:FindFirstChild("ShopView") and string.find(sh.ShopView.Source,'Name = "Pattern"',1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv263_Removed"); v.backup = bk~=nil and #bk:GetChildren()==2
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v263=v
+end)
+
+pcall(function()
+  local v={}; local SG=game:GetService("StarterGui")
+  local function src(p) return p and p.Source or "" end
+  local ws=src(game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("WinScreenV2"))
+  local st=src(SG:FindFirstChild("SettingsGUI") and SG.SettingsGUI:FindFirstChild("SettingsView"))
+  local dv=src(SG:FindFirstChild("DailyRewardsGUI") and SG.DailyRewardsGUI:FindFirstChild("DailyView"))
+  local bv=src(SG:FindFirstChild("BlessingsGUI") and SG.BlessingsGUI:FindFirstChild("BlessingsView"))
+  v.win = string.find(ws,"v264",1,true)~=nil
+  v.settings = string.find(st,"v264 (lane A",1,true)~=nil
+  v.daily = string.find(dv,"v264",1,true)~=nil
+  v.blessings = string.find(bv,"narrower so it clears the rarity pill",1,true)~=nil
+  local bk=game:GetService("ServerStorage"):FindFirstChild("SOPv264_Removed"); v.backup = bk~=nil and #bk:GetChildren()==4
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v264=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SP=game:GetService("StarterPlayer")
+  local items=SS:FindFirstChild("Items"); local n=0
+  for _,nm in {"Thunder Bat","Frost Axe","Shadow Knife","Magma Wrench","Wind Sword","Cyclone Machete"} do local t=items and items:FindFirstChild(nm); if t and t:GetAttribute("LabItem")==true then n+=1 end end
+  v.labTools=n
+  v.labServer=game:GetService("ServerScriptService"):FindFirstChild("LabItemsServer")~=nil
+  v.labClient=SP.StarterPlayerScripts:FindFirstChild("LabItemsClient")~=nil
+  local rs=game:GetService("ReplicatedStorage"); v.labFX=rs:FindFirstChild("LabItemsFX")~=nil and rs.ItemSystem:FindFirstChild("LabFX")~=nil
+  local fit=SP.StarterPlayerScripts:FindFirstChild("FirstItemTip"); v.firstTipOff = (fit==nil) or fit.Disabled==true
+  local bp=SP:FindFirstChild("StarterCharacterScripts") and SP.StarterCharacterScripts:FindFirstChild("BackpackUI"); local bs=bp and bp.Source or ""
+  v.noNewItemFlash = string.find(bs,"v265 (Nguyen: getting an item shows NOTHING)",1,true)~=nil and string.find(bs,"popFull and -100 or now",1,true)==nil
+  v.defsBlock = string.find(rs.ItemSystem.ItemDefs.Source,"[ItemsLab]",1,true)~=nil
+  local bk=SS:FindFirstChild("SOPv265_Removed"); v.backup = bk~=nil and #bk:GetChildren()>=4
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v265=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SP=game:GetService("StarterPlayer"); local rs=game:GetService("ReplicatedStorage")
+  local sg=game:GetService("StarterGui"):FindFirstChild("SettingsGUI")
+  local vs=sg and sg:FindFirstChild("SettingsView",true); local cs=sg and sg:FindFirstChild("SettingsController",true)
+  v.view4tabs = vs~=nil and string.find(vs.Source,'Controls = pages[3]',1,true)~=nil and string.find(vs.Source,'"ShowStats"',1,true)~=nil
+  v.controller = cs~=nil and string.find(cs.Source,'SOPStats',1,true)~=nil and string.find(cs.Source,'"ShiftLockButton" } -- v266',1,true)~=nil
+  local dm=game:GetService("ServerScriptService"):FindFirstChild("DataManager"); v.dmKeys = dm~=nil and string.find(dm.Source,'SFXVolume = { "number", 0, 1 }',1,true)~=nil
+  local core=rs:FindFirstChild("SOPActionHUDCore"); v.core = core~=nil and string.find(core.Source,'v266: Big tries',1,true)~=nil
+  local sm=rs:FindFirstChild("SoundManager"); v.soundMgr = sm~=nil and string.find(sm.Source,'v266',1,true)~=nil
+  local dl=SP.StarterPlayerScripts:FindFirstChild("DeviceLayout"); v.deviceLayout = dl~=nil and string.find(dl.Source,'HotbarSize',1,true)~=nil
+  local bk=SS:FindFirstChild("SOPv266_Removed"); v.backup = bk~=nil and #bk:GetChildren()==7
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v266=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SP=game:GetService("StarterPlayer"); local rs=game:GetService("ReplicatedStorage")
+  local sps=SP:FindFirstChild("StarterPlayerScripts"); local fx=sps and sps:FindFirstChild("RevampFX"); v.revampFX = fx~=nil and fx:IsA("LocalScript")
+  local isys=rs:FindFirstChild("ItemSystem"); local defs=isys and isys:FindFirstChild("ItemDefs")
+  v.defsBlock = defs~=nil and string.find(defs.Source,"[ItemRevamp]",1,true)~=nil and string.find(defs.Source,"[/ItemRevamp]",1,true)~=nil
+  local okD,D=pcall(require,defs); v.defsRequire = okD and type(D)=="table"
+  local glow=0; for _,d in game:GetDescendants() do if d.Name=="RevampGlow" and not (SS:FindFirstChild("SOPv267_Removed") and d:IsDescendantOf(SS.SOPv267_Removed)) then glow+=1 end end; v.glowCount=glow; v.glowOk = glow>=5
+  local bk=SS:FindFirstChild("SOPv267_Removed"); v.backup = bk~=nil and bk:FindFirstChild("RevampOriginals")~=nil and #bk.RevampOriginals:GetChildren()>=5
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v267=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SP=game:GetService("StarterPlayer"); local rs=game:GetService("ReplicatedStorage")
+  local sps=SP:FindFirstChild("StarterPlayerScripts"); local fx=sps and sps:FindFirstChild("RevampFX"); v.revampFX = fx~=nil and fx:IsA("LocalScript")
+  local isys=rs:FindFirstChild("ItemSystem"); local defs=isys and isys:FindFirstChild("ItemDefs")
+  v.defsBlock = defs~=nil and string.find(defs.Source,"[ItemRevamp]",1,true)~=nil and string.find(defs.Source,"[/ItemRevamp]",1,true)~=nil
+  local okD,D=pcall(require,defs); v.defsRequire = okD and type(D)=="table"
+  local glow=0; for _,d in game:GetDescendants() do if d.Name=="RevampGlow" and not (SS:FindFirstChild("SOPv268_Removed") and d:IsDescendantOf(SS.SOPv268_Removed)) then glow+=1 end end; v.glowCount=glow; v.glowOk = glow>=14
+  local bk=SS:FindFirstChild("SOPv268_Removed"); v.backup = bk~=nil and bk:FindFirstChild("RevampOriginals")~=nil and #bk.RevampOriginals:GetChildren()>=14
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v268=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SP=game:GetService("StarterPlayer")
+  local sg=game:GetService("StarterGui"); local set=sg:FindFirstChild("SettingsGUI"); local cs=set and set:FindFirstChild("SettingsController",true)
+  v.settingsFix = cs~=nil and string.find(cs.Source,"v268 (bug sweep): the place's own GlobalShadows",1,true)~=nil and string.find(cs.Source,"v268 (bug sweep): Low Detail and Visual Effects Off",1,true)~=nil
+  local ic=SP.StarterPlayerScripts:FindFirstChild("ItemsV2Client"); v.itemsFix = ic~=nil and string.find(ic.Source,"v268 (bug sweep): a new life starts clean",1,true)~=nil
+  local sc=sg:FindFirstChild("SOPClientScripts"); local sh=sc and sc:FindFirstChild("CameraShake"); v.shakeFix = sh~=nil and string.find(sh.Source,"v268 (bug sweep): exact name",1,true)~=nil
+  local bk=SS:FindFirstChild("SOPv269_Removed"); v.backup = bk~=nil and #bk:GetChildren()==3
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v269=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SP=game:GetService("StarterPlayer")
+  local w=SP.StarterPlayerScripts:FindFirstChild("WaterSurfaceFX"); v.waterFX = w~=nil and w:IsA("LocalScript") and #w.Source>1000
+  v.waterFXDisabled = w and w.Disabled or false
+  v.backup = SS:FindFirstChild("SOPv270_Removed")~=nil
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v270=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SP=game:GetService("StarterPlayer"); local RS=game:GetService("ReplicatedStorage"); local sg=game:GetService("StarterGui")
+  local sm=RS:FindFirstChild("SoundManager"); v.sound = sm~=nil and string.find(sm.Source,"reapLater",1,true)~=nil and string.find(sm.Source,"pendingMusicId",1,true)~=nil
+  local k=SP.StarterPlayerScripts:FindFirstChild("KnockoffFX"); local sc=SP.StarterPlayerScripts:FindFirstChild("SprintClient")
+  v.fov = k~=nil and sc~=nil and string.find(k.Source,"SOPSprintFovKick",1,true)~=nil and string.find(sc.Source,"SOPSprintFovKick",1,true)~=nil
+  local sp=sg:FindFirstChild("SpectateGUI"); local spc=sp and sp:FindFirstChild("SpectateController",true); v.spectate = spc~=nil and string.find(spc.Source,"v271: the panel may have been closed",1,true)~=nil
+  local bk=SS:FindFirstChild("SOPv271_Removed"); v.backup = bk~=nil and #bk:GetChildren()==4
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v271=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SP=game:GetService("StarterPlayer")
+  local bp=SP.StarterCharacterScripts:FindFirstChild("BackpackUI"); v.hotbar = bp~=nil and string.find(bp.Source,"EquipRing",1,true)~=nil and string.find(bp.Source,"SweepR",1,true)~=nil
+  local dl=SP.StarterPlayerScripts:FindFirstChild("DeviceLayout"); v.layout = dl~=nil and string.find(dl.Source,"v272: +8",1,true)~=nil
+  local bk=SS:FindFirstChild("SOPv272_Removed"); v.backup = bk~=nil and #bk:GetChildren()==2
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v272=v
+end)
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SP=game:GetService("StarterPlayer"); local sg=game:GetService("StarterGui")
+  local bp=SP.StarterCharacterScripts:FindFirstChild("BackpackUI"); v.hotbar = bp~=nil and string.find(bp.Source,"v274 (bug sweep)",1,true)~=nil
+  local ws=SP.StarterPlayerScripts:FindFirstChild("WaterSurfaceFX"); v.water = ws~=nil and string.find(ws.Source,"v274 (bug sweep)",1,true)~=nil
+  local s=sg:FindFirstChild("SettingsGUI"); local sc=s and s:FindFirstChild("SettingsController",true); v.settings = sc~=nil and string.find(sc.Source,"v274 (bug sweep)",1,true)~=nil
+  local bk=SS:FindFirstChild("SOPv273_Removed"); v.backup = bk~=nil and #bk:GetChildren()==3
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v273=v
+end)
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local sg=game:GetService("StarterGui")
+  local s=sg:FindFirstChild("SettingsGUI"); local sc=s and s:FindFirstChild("SettingsController",true)
+  v.settings = sc~=nil and string.find(sc.Source,"forget it, so the next cycle",1,true)~=nil and string.find(sc.Source,"SoundService.Volume = v",1,true)==nil
+  local bk=SS:FindFirstChild("SOPv275_Removed"); v.backup = bk~=nil and #bk:GetChildren()==1
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v275=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local sg=game:GetService("StarterGui"); local SP=game:GetService("StarterPlayer"); local SSS=game:GetService("ServerScriptService")
+  local function has(inst) return inst~=nil and string.find(inst.Source,"v276",1,true)~=nil end
+  v.daily = has(SSS:FindFirstChild("DailyRewardManager"))
+  local d=sg:FindFirstChild("DailyRewardsGUI"); v.dailyView = has(d and d:FindFirstChild("DailyView"))
+  local b=sg:FindFirstChild("BlessingsGUI"); v.blessings = has(b and b:FindFirstChild("BlessingsView"))
+  v.flight = has(SP.StarterCharacterScripts:FindFirstChild("Flight"))
+  local i=sg:FindFirstChild("InventoryGUI"); v.potions = has(i and i:FindFirstChild("PotionsClient"))
+  local bk=SS:FindFirstChild("SOPv276_Removed"); v.backup = bk~=nil and #bk:GetChildren()==5
+  local LS=game:GetService("LogService"); local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v276=v
+end)
+
+return HttpService:JSONEncode(out)

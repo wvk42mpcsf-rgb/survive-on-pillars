@@ -1,0 +1,12 @@
+COMPLETE None {"results": ["done"]}
+OUTPUT PlaceVersion 29 JobId set
+OUTPUT cancelled UpdateAsync returns nil 
+OUTPUT 1 new key: new nil
+OUTPUT 2 save: true nil stored coins 4321 lock job is A true
+OUTPUT 3 load own: ok 4321 Phoenix
+OUTPUT 4 fresh foreign lock: ok coins 5 (lock taken over) after 6.2 s
+OUTPUT 5 other server's late save: false locked by another server stored coins still 5
+OUTPUT 6 release: true coins 4400 lock nil
+OUTPUT 7 legacy record: ok 777 3 true lock stamped true
+OUTPUT 8 stale lock: ok coins 9 after 0.1 s
+OUTPUT cleanup: T1..T4 removed true

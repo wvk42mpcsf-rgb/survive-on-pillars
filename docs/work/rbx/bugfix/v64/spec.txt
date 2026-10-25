@@ -1,0 +1,4 @@
+REPLACE ServerScriptService.BotAI bugfix/v64/src/ServerScriptService.BotAI.lua bugfix/v64/old/ServerScriptService.BotAI.lua
+REPLACE ServerScriptService.RoundSystem bugfix/v64/src/ServerScriptService.RoundSystem.lua bugfix/v64/old/ServerScriptService.RoundSystem.lua
+NEW ServerScriptService BotChat ModuleScript bugfix/v64/src/ServerScriptService.BotChat.lua
+NEW StarterPlayer.StarterPlayerScripts BotChatClient LocalScript bugfix/v64/src/StarterPlayer.StarterPlayerScripts.BotChatClient.lua

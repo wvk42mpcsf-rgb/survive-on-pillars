@@ -1,0 +1,5 @@
+COMPLETE None {"results": [15]}
+OUTPUT PlaceVersion 15
+OUTPUT PanelHud require true function
+OUTPUT ShopConfig true true true
+OUTPUT ShopView src has v15: true LobbyHUD fix: true

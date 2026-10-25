@@ -1,0 +1,1 @@
+REPLACE StarterGui.QuestsGUI.QuestsView /home/user/tab/work/rbx/bugfix/v54/src/QuestsView.lua /home/user/tab/work/rbx/bugfix/v54/QuestsView.old.lua

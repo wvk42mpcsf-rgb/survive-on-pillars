@@ -1,0 +1,59 @@
+-- v96 live smoke (item overhaul): items + modules + anims load + held-item geometry + a real bow shot / sword swing between two dummies.
+local RS=game:GetService("ReplicatedStorage"); local SS=game:GetService("ServerStorage"); local SSS=game:GetService("ServerScriptService")
+local Players=game:GetService("Players"); local LS=game:GetService("LogService"); local HttpService=game:GetService("HttpService")
+local out={}
+local IS=RS:FindFirstChild("ItemSystem")
+local Defs=IS and require(IS.ItemDefs)
+local items=SS:FindFirstChild("Items")
+local names={}
+for _,t in items:GetChildren() do table.insert(names, t.Name.."("..tostring(t:GetAttribute("ItemId"))..","..tostring(t:GetAttribute("Uses"))..","..#t:GetChildren()..")") end
+table.sort(names)
+out.items=table.concat(names," ")
+out.previewsGone = RS:FindFirstChild("ItemPreviews")==nil
+out.arrowAsset = IS and IS:FindFirstChild("Assets") and IS.Assets:FindFirstChild("Arrow")~=nil
+-- every animation loads in this place
+local function rig(kind)
+  local d=Instance.new("HumanoidDescription")
+  local m=Players:CreateHumanoidModelFromDescription(d, kind)
+  m.Parent=workspace
+  return m
+end
+local animOk, animBad = 0, {}
+local geo={}
+for _,kind in {Enum.HumanoidRigType.R15, Enum.HumanoidRigType.R6} do
+  local okR, m = pcall(rig, kind)
+  if not okR then out["rig"..tostring(kind)]=tostring(m) continue end
+  local rk = kind==Enum.HumanoidRigType.R6 and "R6" or "R15"
+  m:PivotTo(CFrame.new(0, 600, 0))
+  m.HumanoidRootPart.Anchored=true
+  local hum=m:FindFirstChildOfClass("Humanoid"); local an=hum:FindFirstChildOfClass("Animator") or Instance.new("Animator",hum)
+  local tracks={}
+  for name,id in Defs.Anims[rk] do
+    local a=Instance.new("Animation"); a.AnimationId=id
+    local ok,tr=pcall(function() return an:LoadAnimation(a) end)
+    if ok and tr then
+      local t0=os.clock(); while tr.Length==0 and os.clock()-t0<3 do task.wait(0.05) end
+      if tr.Length>0 then animOk+=1 tracks[name]=tr else table.insert(animBad, rk..":"..name) end
+    else table.insert(animBad, rk..":"..name.."!") end
+  end
+  local j={}
+  for _,d in m:GetDescendants() do
+    if d:IsA("Motor6D") then j[d.Name]={p0=d.Part0.Name,p1=d.Part1.Name,c0={d.C0:GetComponents()},c1={d.C1:GetComponents()}} end
+    if d:IsA("Attachment") and d.Name=="RightGripAttachment" then j.RightGripAttachment={parent=d.Parent.Name,cf={d.CFrame:GetComponents()}} end
+  end
+  local sizes={} for _,p in m:GetChildren() do if p:IsA("BasePart") then sizes[p.Name]={p.Size.X,p.Size.Y,p.Size.Z} end end
+  geo[rk]={joints=j,sizes=sizes}
+  m:Destroy()
+end
+out.anims=animOk; out.animBad=table.concat(animBad," ")
+local mods, bad = 0, 0
+for _,d in ipairs(SSS:GetDescendants()) do
+  if d:IsA("ModuleScript") then mods+=1 local ok,e=pcall(require,d) if not ok then bad+=1 print("REQFAIL",d:GetFullName(),tostring(e)) end end
+end
+for _,n in {"ItemDefs","Ballistics","ItemAnims"} do local d=IS:FindFirstChild(n) if d then mods+=1 local ok,e=pcall(require,d) if not ok then bad+=1 print("REQFAIL",d:GetFullName(),tostring(e)) end end end
+out.mods=mods; out.reqFails=bad
+local errs = 0
+for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 print("ERR",m.message) end end
+out.logErrors=errs
+out.geo=geo
+return HttpService:JSONEncode(out)

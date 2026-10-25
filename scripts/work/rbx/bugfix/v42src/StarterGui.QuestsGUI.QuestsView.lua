@@ -1,0 +1,184 @@
+-- QuestsView (Tab, Oct 10 2026, SOP Test v25): the Daily Quests side drawer in the shop's look (SopUI primitives).
+-- LOOK-ONLY restyle of QuestsGUI.Builder (kept beside it as BuilderLegacy, disabled): same drawer behaviour (a tab on the right
+-- edge slides the panel in/out; the ToggleQuests attribute toggles it), same root frame name "Container" (LobbyHUDVisibility and
+-- PanelHud hide QuestsGUI.Container), same data (DailyQuestUpdate list: id, name, desc, goal, progress, claimed, rewardCash/XP/Rolls),
+-- same claim remote (ClaimDailyQuest:FireServer(id) when a finished quest is tapped), same DeviceProfile fit.
+-- ROLLBACK: QuestsGUI.QuestsView.Disabled = true and QuestsGUI.BuilderLegacy.Disabled = false.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local K = require(RS:WaitForChild("SopUI"))
+local DP = require(RS:WaitForChild("DeviceProfile"))
+local player = Players.LocalPlayer
+local gui = script.Parent
+if not gui:IsA("ScreenGui") then return end
+gui.Enabled = true
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.DisplayOrder = 20
+for _, c in ipairs(gui:GetChildren()) do
+	if not (c:IsA("LocalScript") or c:IsA("Script") or c:IsA("ModuleScript")) then c:Destroy() end
+end
+local ART = K.Art
+local hex, WHITE, INK, NAVY, GOLD = K.hex, K.WHITE, K.INK, K.NAVY, K.GOLD
+local otext, frame, corner, stroke, img, new = K.otext, K.frame, K.corner, K.stroke, K.img, K.new
+local tween = K.tween
+
+local PANEL_W, PANEL_H, TAB_W, TAB_H = 380, 500, 46, 112
+local HIDDEN_X, SHOWN_X = PANEL_W, 0
+local container = frame(gui, { Name = "Container", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, HIDDEN_X, 0.5, 0),
+	Size = UDim2.new(0, PANEL_W + TAB_W, 0, PANEL_H), ZIndex = 2 })
+local qScale = new("UIScale", { Name = "DeviceScale", Scale = 1 }, container)
+local isOpen = false
+local function qFit()
+	local avail = DP.Viewport.Y - DP.TopInset - DP.Safe.Bottom - 2 * DP.Margin
+	local ph = PANEL_H
+	if DP.IsPhone then ph = math.floor(math.clamp(avail / DP.HudScale, 300, PANEL_H)) end
+	container.Size = UDim2.new(0, PANEL_W + TAB_W, 0, ph)
+	local s = math.min(DP.HudScale, avail / ph)
+	qScale.Scale = s
+	return s, ph
+end
+local function qPos(state)
+	local s, ph = qFit()
+	return UDim2.new(1, state and SHOWN_X or (HIDDEN_X * s + DP.Safe.Right + 8), 0.5, DP.panelOffsetY(ph, s, gui))
+end
+container.Position = qPos(false)
+DP.Changed:Connect(function() container.Position = qPos(isOpen) end)
+
+-- ===== the tab (glossy purple, quest scroll icon, chevron) =====
+local tabWrap = frame(container, { Name = "TabWrap", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 4, 0.5, 0), Size = UDim2.fromOffset(TAB_W, TAB_H), ZIndex = 3 })
+local tabDrop = frame(tabWrap, { Name = "Drop", Position = UDim2.fromOffset(0, 5), Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(10, 10, 25), BackgroundTransparency = 0.5, ZIndex = 3 })
+corner(tabDrop, 14)
+local tabFace = frame(tabWrap, { Name = "TabFace", Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE, ZIndex = 4 })
+corner(tabFace, 14) stroke(tabFace, 4)
+K.grad(tabFace, "purple")
+K.gloss(tabFace, TAB_H, 14, 4)
+local tab = new("TextButton", { Name = "Tab", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, AutoButtonColor = false, Text = "", ZIndex = 4 }, tabWrap)
+img(tab, ART.ic_quests or "", { Name = "TabIcon", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 8), Size = UDim2.fromOffset(40, 40), ZIndex = 6 })
+local chev, setChev = otext(tab, { name = "Chevron", text = "<", x = 0, y = 54, w = TAB_W, h = 44, size = 36, sw = 9, sh = 3, z = 6 })
+local tabScale = new("UIScale", { Scale = 1 }, tabWrap)
+
+-- ===== the panel =====
+local outer = frame(container, { Name = "Outer", Position = UDim2.new(0, TAB_W + 6, 0, 0), Size = UDim2.new(0, PANEL_W - 6, 1, 0), ZIndex = 2 })
+local pdrop = frame(outer, { Name = "PanelDrop", Position = UDim2.fromOffset(0, 6), Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(10, 10, 25), BackgroundTransparency = 0.45, ZIndex = 2 })
+corner(pdrop, 26)
+local pnl = frame(outer, { Name = "Panel", Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE, ClipsDescendants = true, ZIndex = 3 })
+corner(pnl, 24) stroke(pnl, 5)
+img(pnl, ART.pattern, { Name = "Pattern", Size = UDim2.fromScale(1, 1), ScaleType = Enum.ScaleType.Tile, TileSize = UDim2.fromOffset(150, 150), ZIndex = 3 })
+-- title band
+local band = frame(pnl, { Name = "TitleBand", Position = UDim2.fromOffset(10, 10), Size = UDim2.new(1, -20, 0, 70), BackgroundColor3 = WHITE, ZIndex = 4 })
+corner(band, 18) stroke(band, 4)
+K.grad(band, "purple")
+K.gloss(band, 70, 18, 4)
+img(band, ART.ic_quests or "", { Name = "TitleIcon", Position = UDim2.fromOffset(6, -6), Size = UDim2.fromOffset(74, 74), Rotation = -8, ZIndex = 7 })
+otext(band, { name = "Title", text = "Quests!", x = 84, y = 0, w = 200, h = 50, size = 40, sw = 11, sh = 4, z = 6, alignX = Enum.TextXAlignment.Left })
+otext(band, { name = "Sub", text = "New quests every day", x = 86, y = 42, w = 240, h = 20, size = 16, sw = 5, sh = 2, z = 6, alignX = Enum.TextXAlignment.Left })
+local scroll = new("ScrollingFrame", { Name = "Scroll", Position = UDim2.fromOffset(8, 90), Size = UDim2.new(1, -16, 1, -98), BackgroundTransparency = 1,
+	BorderSizePixel = 0, ScrollBarThickness = 6, ScrollBarImageColor3 = hex("C9CCD6"), CanvasSize = UDim2.new(),
+	ZIndex = 4, Selectable = false }, pnl)
+
+local CW = PANEL_W - 6 - 16 - 10 - 6
+local function chip(parent, x, icon, text)
+	local w = 22 + K.textW(text, 17) + 10
+	local f = frame(parent, { Name = "Chip", Position = UDim2.fromOffset(x, 0), Size = UDim2.fromOffset(w + (icon and 18 or 0), 26), BackgroundColor3 = WHITE, ZIndex = 9 })
+	corner(f, 13) stroke(f, 3)
+	if icon then img(f, icon, { Name = "ChipIcon", Position = UDim2.fromOffset(2, -3), Size = UDim2.fromOffset(30, 30), ZIndex = 10 }) end
+	K.ptext(f, { name = "ChipText", text = text, x = icon and 30 or 8, y = 0, w = w, h = 26, size = 17, color = NAVY, z = 10, alignX = Enum.TextXAlignment.Left })
+	return f, f.Size.X.Offset
+end
+local function buildQuests(data)
+	for _, c in ipairs(scroll:GetChildren()) do if c:IsA("GuiObject") then c:Destroy() end end
+	if not data or #data == 0 then
+		scroll.CanvasSize = UDim2.new()
+		local f = frame(scroll, { Name = "Empty", Size = UDim2.new(1, 0, 0, 60), ZIndex = 5 })
+		K.ptext(f, { name = "EmptyText", text = "No quests right now!", x = 0, y = 0, w = CW, h = 60, size = 22, color = NAVY, z = 6 })
+		return
+	end
+	for i, q in ipairs(data) do
+		local claimed = q.claimed == true
+		local prog = math.min(q.progress or 0, q.goal or 1)
+		local done = prog >= (q.goal or 1)
+		local pal = claimed and "grey" or (done and "green" or "blue")
+		local CH = 124
+		local slot = frame(scroll, { Name = "Quest_" .. tostring(q.id), Position = UDim2.fromOffset(4, 4 + (i - 1) * (CH + 16)), Size = UDim2.new(1, -10, 0, CH + 6), ZIndex = 5 })
+		scroll.CanvasSize = UDim2.fromOffset(0, 4 + i * (CH + 16) + 4)
+		local hov = frame(slot, { Name = "Hov", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ZIndex = 5 })
+		local hs = new("UIScale", { Scale = 1 }, hov)
+		local d = frame(hov, { Name = "Drop", Position = UDim2.fromOffset(0, 5), Size = UDim2.new(1, 0, 0, CH), BackgroundColor3 = Color3.fromRGB(10, 10, 25), BackgroundTransparency = 0.65, ZIndex = 5 })
+		corner(d, 18)
+		local face = frame(hov, { Name = "Face", Size = UDim2.new(1, 0, 0, CH), BackgroundColor3 = WHITE, ClipsDescendants = true, ZIndex = 6 })
+		corner(face, 18) stroke(face, 4)
+		K.grad(face, pal)
+		K.gloss(face, CH, 18, 6)
+		local title = q.name or "Quest"
+		otext(face, { name = "QuestName", text = title .. "!", x = 12, y = 6, w = CW - 24, h = 30, size = 24, sw = 8, sh = 3, z = 8, alignX = Enum.TextXAlignment.Left })
+		local desc = (q.desc and #q.desc > 0) and q.desc or ""
+		otext(face, { name = "QuestDesc", text = desc, x = 12, y = 36, w = CW - 24, h = 22, size = 17, sw = 5, sh = 2, z = 8, alignX = Enum.TextXAlignment.Left })
+		-- progress bar
+		local trW = CW - 24
+		local tr = frame(face, { Name = "Bar", Position = UDim2.fromOffset(12, 62), Size = UDim2.fromOffset(trW, 24), BackgroundColor3 = hex("2A2747"), ZIndex = 8 })
+		corner(tr, 12) stroke(tr, 3)
+		local frac = math.clamp(prog / math.max(q.goal or 1, 1), 0, 1)
+		if frac > 0 then
+			local fill = frame(tr, { Name = "Fill", Size = UDim2.fromScale(math.max(frac, 24 / trW), 1), BackgroundColor3 = WHITE, ZIndex = 9 })
+			corner(fill, 12)
+			K.grad(fill, done and "gold" or "lime")
+		end
+		otext(tr, { name = "BarText", text = claimed and "Done!" or (prog .. "/" .. tostring(q.goal)), x = 0, y = -1, w = trW, h = 24, size = 17, sw = 5, sh = 2, z = 11 })
+		-- rewards
+		local row = frame(face, { Name = "Rewards", Position = UDim2.fromOffset(12, 92), Size = UDim2.fromOffset(trW, 26), ZIndex = 9 })
+		local x = 0
+		local _, w1 = chip(row, x, ART.cash2 or K.Icon.cash, K.format(q.rewardCash or 0)) x += w1 + 6
+		local _, w2 = chip(row, x, nil, tostring(q.rewardXP or 0) .. " XP") x += w2 + 6
+		chip(row, x, ART.roll2 or K.Icon.roll, tostring(q.rewardRolls or 0))
+		if claimed then
+			local dim = frame(face, { Name = "Dim", Size = UDim2.fromScale(1, 1), BackgroundColor3 = hex("15131F"), BackgroundTransparency = 0.55, ZIndex = 20 })
+			corner(dim, 18)
+			img(face, ART.ic_check or "", { Name = "Check", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 4), Size = UDim2.fromOffset(50, 50), ZIndex = 22 })
+		elseif done then
+			local tag = frame(slot, { Name = "ClaimTag", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 6), Size = UDim2.fromOffset(104, 38), BackgroundColor3 = WHITE, ZIndex = 30 })
+			corner(tag, 19) stroke(tag, 4)
+			K.grad(tag, "lime")
+			K.gloss(tag, 38, 19, 30)
+			otext(tag, { name = "ClaimText", text = "Claim!", x = 0, y = -1, w = 104, h = 38, size = 22, sw = 7, sh = 2, z = 31 })
+			local ts = new("UIScale", { Scale = 1 }, tag)
+			if not K.reduced() then
+				task.spawn(function()
+					while tag.Parent do
+						tween(ts, 0.45, { Scale = 1.08 }, Enum.EasingStyle.Sine) task.wait(0.5)
+						tween(ts, 0.45, { Scale = 1 }, Enum.EasingStyle.Sine) task.wait(0.5)
+					end
+				end)
+			end
+			local btn = new("TextButton", { Name = "Button", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Text = "", ZIndex = 40 }, slot)
+			btn.MouseButton1Down:Connect(function() tween(hs, 0.08, { Scale = 0.96 }) end)
+			btn.MouseButton1Up:Connect(function() tween(hs, 0.3, { Scale = 1 }, Enum.EasingStyle.Back) end)
+			btn.MouseButton1Click:Connect(function()
+				tween(hs, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+				K.sfx("Claim", 0.5)
+				local ev = RS:FindFirstChild("ClaimDailyQuest")
+				if ev then ev:FireServer(q.id) end
+			end)
+		end
+	end
+end
+
+local function setOpen(state)
+	isOpen = state
+	setChev(state and ">" or "<")
+	TweenService:Create(container, TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), { Position = qPos(state) }):Play()
+end
+tab.MouseButton1Click:Connect(function() K.sfx("Click", 0.4) setOpen(not isOpen) end)
+tab.MouseEnter:Connect(function() tween(tabScale, 0.15, { Scale = 1.06 }) end)
+tab.MouseLeave:Connect(function() tween(tabScale, 0.15, { Scale = 1 }) end)
+gui:SetAttribute("ToggleQuests", 0)
+gui:GetAttributeChangedSignal("ToggleQuests"):Connect(function() setOpen(not isOpen) end)
+
+local updateEvent = RS:WaitForChild("DailyQuestUpdate", 5)
+if updateEvent then
+	updateEvent.OnClientEvent:Connect(function(data) buildQuests(data) end)
+end
+buildQuests(nil)

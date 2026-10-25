@@ -1,0 +1,5 @@
+COMPLETE None {"results": [41]}
+OUTPUT PlaceVersion 41
+OUTPUT v41 resetdata lock true true
+OUTPUT DataSaveCore present true legendaryPityCounter x3 true
+OUTPUT v40 kept true

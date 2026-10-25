@@ -1,0 +1,4 @@
+COMPLETE None {"results": ["ok"]}
+OUTPUT PlaceVersion 30
+OUTPUT DataManager uses core true same store true
+OUTPUT published core: new true ok 30 true released true

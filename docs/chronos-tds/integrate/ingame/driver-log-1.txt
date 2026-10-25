@@ -1,0 +1,193 @@
+    0.0 04:53:26 start
+   55.4 04:54:22 dismiss click
+   60.9 04:54:27 dismiss click
+   66.3 04:54:33 dismiss click
+   72.2 04:54:39 zoom out 2
+   72.4 04:54:39 cycle 1: face camera (S tap)
+   73.8 04:54:40 cycle 1: Q CAST
+   81.4 04:54:48 back view (W tap)
+   82.2 04:54:49 jump
+   84.6 04:54:51 turn left
+   86.1 04:54:53 walk W 0.2
+   87.5 04:54:54 walk S 0.2
+   89.6 04:54:56 sprint tap
+   91.1 04:54:58 sprint tap back
+   92.3 04:54:59 jump
+   94.6 04:55:01 turn right
+  100.0 04:55:06 cycle 2: face camera (S tap)
+  101.4 04:55:08 cycle 2: Q CAST
+  109.0 04:55:15 back view (W tap)
+  109.8 04:55:16 jump
+  112.2 04:55:19 turn left
+  113.7 04:55:20 walk W 0.2
+  115.2 04:55:22 walk S 0.2
+  117.2 04:55:24 sprint tap
+  118.7 04:55:25 sprint tap back
+  120.0 04:55:26 jump
+  122.2 04:55:29 turn right
+  127.6 04:55:34 cycle 3: face camera (S tap)
+  129.1 04:55:36 cycle 3: Q CAST
+  136.7 04:55:43 back view (W tap)
+  137.5 04:55:44 jump
+  139.9 04:55:46 turn left
+  141.4 04:55:48 walk W 0.2
+  142.8 04:55:49 walk S 0.2
+  144.7 04:55:51 sprint tap
+  146.4 04:55:53 sprint tap back
+  147.6 04:55:54 jump
+  149.8 04:55:56 turn right
+  155.2 04:56:02 cycle 4: face camera (S tap)
+  156.6 04:56:03 cycle 4: Q CAST
+  164.2 04:56:11 back view (W tap)
+  165.1 04:56:12 jump
+  167.5 04:56:14 turn left
+  169.0 04:56:15 walk W 0.2
+  170.4 04:56:17 walk S 0.2
+  172.3 04:56:19 sprint tap
+  173.9 04:56:20 sprint tap back
+  175.1 04:56:22 jump
+  177.5 04:56:24 turn right
+  182.9 04:56:29 cycle 5: face camera (S tap)
+  184.3 04:56:31 cycle 5: Q CAST
+  191.9 04:56:38 back view (W tap)
+  192.8 04:56:39 jump
+  195.2 04:56:42 turn left
+  196.6 04:56:43 walk W 0.2
+  198.1 04:56:45 walk S 0.2
+  200.2 04:56:47 sprint tap
+  201.6 04:56:48 sprint tap back
+  202.9 04:56:49 jump
+  205.3 04:56:52 turn right
+  210.5 04:56:57 cycle 6: face camera (S tap)
+  211.9 04:56:58 cycle 6: Q CAST
+  219.5 04:57:06 back view (W tap)
+  220.3 04:57:07 jump
+  222.7 04:57:09 turn left
+  224.1 04:57:11 walk W 0.2
+  225.6 04:57:12 walk S 0.2
+  227.7 04:57:14 sprint tap
+  229.2 04:57:16 sprint tap back
+  230.4 04:57:17 jump
+  232.8 04:57:19 turn right
+  238.0 04:57:24 cycle 7: face camera (S tap)
+  239.5 04:57:26 cycle 7: Q CAST
+  247.1 04:57:34 back view (W tap)
+  247.9 04:57:34 jump
+  250.3 04:57:37 turn left
+  251.8 04:57:38 walk W 0.2
+  253.2 04:57:40 walk S 0.2
+  255.1 04:57:42 sprint tap
+  256.8 04:57:43 sprint tap back
+  258.0 04:57:44 jump
+  260.2 04:57:47 turn right
+  265.6 04:57:52 cycle 8: face camera (S tap)
+  267.1 04:57:54 cycle 8: Q CAST
+  274.7 04:58:01 back view (W tap)
+  275.5 04:58:02 jump
+  277.9 04:58:04 turn left
+  279.4 04:58:06 walk W 0.2
+  280.8 04:58:07 walk S 0.2
+  282.9 04:58:09 sprint tap
+  284.4 04:58:11 sprint tap back
+  285.6 04:58:12 jump
+  288.0 04:58:14 turn right
+  293.2 04:58:20 cycle 9: face camera (S tap)
+  294.7 04:58:21 cycle 9: Q CAST
+  302.3 04:58:29 back view (W tap)
+  303.1 04:58:30 jump
+  305.5 04:58:32 turn left
+  306.9 04:58:33 walk W 0.2
+  308.4 04:58:35 walk S 0.2
+  310.5 04:58:37 sprint tap
+  312.0 04:58:38 sprint tap back
+  313.2 04:58:40 jump
+  315.6 04:58:42 turn right
+  320.8 04:58:47 cycle 10: face camera (S tap)
+  322.2 04:58:49 cycle 10: Q CAST
+  329.8 04:58:56 back view (W tap)
+  330.7 04:58:57 jump
+  333.1 04:59:00 turn left
+  334.5 04:59:01 walk W 0.2
+  336.0 04:59:02 walk S 0.2
+  338.0 04:59:04 sprint tap
+  339.5 04:59:06 sprint tap back
+  340.8 04:59:07 jump
+  343.2 04:59:10 turn right
+  348.4 04:59:15 cycle 11: face camera (S tap)
+  349.8 04:59:16 cycle 11: Q CAST
+  357.5 04:59:24 back view (W tap)
+  358.3 04:59:25 jump
+  360.7 04:59:27 turn left
+  362.0 04:59:28 walk W 0.2
+  363.6 04:59:30 walk S 0.2
+  365.5 04:59:32 sprint tap
+  367.1 04:59:34 sprint tap back
+  368.4 04:59:35 jump
+  370.6 04:59:37 turn right
+  376.0 04:59:42 cycle 12: face camera (S tap)
+  377.4 04:59:44 cycle 12: Q CAST
+  385.0 04:59:51 back view (W tap)
+  385.8 04:59:52 jump
+  388.3 04:59:55 turn left
+  389.7 04:59:56 walk W 0.2
+  391.2 04:59:58 walk S 0.2
+  393.1 05:00:00 sprint tap
+  394.6 05:00:01 sprint tap back
+  396.0 05:00:02 jump
+  398.2 05:00:05 turn right
+  403.6 05:00:10 cycle 13: face camera (S tap)
+  405.1 05:00:12 cycle 13: Q CAST
+  412.7 05:00:19 back view (W tap)
+  413.5 05:00:20 jump
+  415.9 05:00:22 turn left
+  417.4 05:00:24 walk W 0.2
+  418.8 05:00:25 walk S 0.2
+  420.9 05:00:27 sprint tap
+  422.4 05:00:29 sprint tap back
+  423.6 05:00:30 jump
+  426.1 05:00:33 turn right
+  431.3 05:00:38 cycle 14: face camera (S tap)
+  432.7 05:00:39 cycle 14: Q CAST
+  440.3 05:00:47 back view (W tap)
+  441.2 05:00:48 jump
+  443.6 05:00:50 turn left
+  445.0 05:00:51 walk W 0.2
+  446.5 05:00:53 walk S 0.2
+  448.4 05:00:55 sprint tap
+  449.9 05:00:56 sprint tap back
+  451.1 05:00:58 jump
+  453.5 05:01:00 turn right
+  458.9 05:01:05 cycle 15: face camera (S tap)
+  460.4 05:01:07 cycle 15: Q CAST
+  468.0 05:01:14 back view (W tap)
+  468.8 05:01:15 jump
+  471.2 05:01:18 turn left
+  472.6 05:01:19 walk W 0.2
+  474.1 05:01:21 walk S 0.2
+  476.2 05:01:23 sprint tap
+  477.7 05:01:24 sprint tap back
+  478.9 05:01:25 jump
+  481.3 05:01:28 turn right
+  486.5 05:01:33 cycle 16: face camera (S tap)
+  488.0 05:01:34 cycle 16: Q CAST
+  495.6 05:01:42 back view (W tap)
+  496.4 05:01:43 jump
+  498.8 05:01:45 turn left
+  500.1 05:01:47 walk W 0.2
+  501.8 05:01:48 walk S 0.2
+  503.7 05:01:50 sprint tap
+  505.1 05:01:52 sprint tap back
+  506.4 05:01:53 jump
+  508.8 05:01:55 turn right
+  514.2 05:02:01 cycle 17: face camera (S tap)
+  515.6 05:02:02 cycle 17: Q CAST
+  520.2 05:02:07 back view (W tap)
+  520.3 05:02:07 jump
+  520.7 05:02:07 turn left
+  520.9 05:02:07 walk W 0.2
+  521.2 05:02:08 walk S 0.2
+  521.4 05:02:08 sprint tap
+  521.7 05:02:08 sprint tap back
+  521.7 05:02:08 jump
+  522.1 05:02:09 turn right
+  522.1 05:02:09 end

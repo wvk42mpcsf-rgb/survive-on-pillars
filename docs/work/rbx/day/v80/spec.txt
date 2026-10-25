@@ -1,0 +1,6 @@
+REPLACE StarterGui.WaterRisingEffects day/v80/new/WaterRisingEffects.lua day/v80/old/WaterRisingEffects.lua
+REPLACE StarterGui.ItemUsedEffects day/v80/new/ItemUsedEffects.lua day/v80/old/ItemUsedEffects.lua
+REPLACE StarterGui.RoundUILocalScript day/v80/new/RoundUILocalScript.lua day/v80/old/RoundUILocalScript.lua
+REPLACE StarterPlayer.StarterPlayerScripts.RoundPopupSkin day/v80/new/RoundPopupSkin.lua day/v80/old/RoundPopupSkin.lua
+REPLACE StarterPlayer.StarterPlayerScripts.KitAbilityUI day/v80/new/KitAbilityUI.lua day/v80/old/KitAbilityUI.lua
+REPLACE StarterGui.SpectateGUI.SpectateController day/v80/new/SpectateController.lua day/v80/old/SpectateController.lua

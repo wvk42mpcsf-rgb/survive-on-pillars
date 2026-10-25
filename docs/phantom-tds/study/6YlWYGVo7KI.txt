@@ -1,0 +1,163 @@
+[00:00:00] so you hop over to the Tower Defense
+[00:00:02] simulator Discord server you know check
+[00:00:04] out skin submissions and you're just so
+[00:00:07] sad because you can't make any of this
+[00:00:08] yourself because Studio building sucks
+[00:00:12] but what if there was another program
+[00:00:14] you could do your 3D modeling in one
+[00:00:17] that was free in open source and was
+[00:00:20] better than Maya oh yeah I'm talking
+[00:00:23] about blender in a fresh Google tab go
+[00:00:26] to blender.org and install the correct
+[00:00:28] version for your operating system we're
+[00:00:29] actually going to be starting off in
+[00:00:31] studio because there's a couple assets
+[00:00:32] that we have to grab from it go to the
+[00:00:34] Avatar panel at the top of your screen
+[00:00:35] and put in an R6 block rig now to set
+[00:00:38] your move distance to one stud because
+[00:00:40] it just makes your life so much easier
+[00:00:42] now for that rig delete everything
+[00:00:44] except for the Torso and the limbs uh uh
+[00:00:48] wow now it's perfect isn't it uh no take
+[00:00:53] the head of an R15 rig and put it onto
+[00:00:55] our old rig yeah that looks better
+[00:00:58] all right we have our rig no annihilate
+[00:01:00] the base plate and set the position of
+[00:01:02] the rig to zero zero zero this will just
+[00:01:04] once again make your life easier uh
+[00:01:06] under file choose Advanced and Export as
+[00:01:09] an obj this just turns the whole studio
+[00:01:12] Place into one file recap so we
+[00:01:15] basically just made a riggin studio uh
+[00:01:17] then we turned it into an object file
+[00:01:19] now we're going to trace that in blender
+[00:01:22] and make our character as I said we're
+[00:01:24] going to be tracing the model rather
+[00:01:25] than actually using it because trust me
+[00:01:27] when I say you don't want to use the
+[00:01:29] original model the faces get kind of
+[00:01:32] messed up and tracing it is just easier
+[00:01:33] the entire tracing process can be done
+[00:01:35] on your keyboard which is really nice so
+[00:01:38] I'll just say all the keys that you have
+[00:01:39] to press in order press numpad 1 to go
+[00:01:42] into a 2d View and add a cube then
+[00:01:44] pressing gz and one to move it up one
+[00:01:46] and then Sy 0.5 to make it less thick
+[00:01:49] then GX negative 0.5 shift d gx1 shift d
+[00:01:55] gz2 sx2 GX it is 0.5 shift d gz2 gx1
+[00:02:01] shift d GX negative three and there you
+[00:02:05] go this process may require an aspirin
+[00:02:07] or two now add a cylinder scale it to
+[00:02:10] fit the head then a tab into edit mode
+[00:02:11] and just extrude and scale until it
+[00:02:13] lines up with the original head to make
+[00:02:15] it look nicer you can right click to
+[00:02:17] shade smooth and then enable auto smooth
+[00:02:18] in the object data panel now with the
+[00:02:20] whole body selected in edit mode press
+[00:02:22] Ctrl B to Bevel it you can manually move
+[00:02:24] around a couple of these edges later if
+[00:02:26] you want just to make it a little more
+[00:02:27] clean your creation is beautiful no
+[00:02:29] matter what the turbo squid admins say
+[00:02:31] while modeling we only want to work with
+[00:02:33] one component at a time so on an object
+[00:02:36] you can press h to hide it and in that
+[00:02:38] little menu up there you can press the
+[00:02:40] little curve button to make it visible
+[00:02:41] again nice
+[00:02:43] now every character has four components
+[00:02:46] the Torso the legs the arms and the head
+[00:02:48] I usually start with the arms but you
+[00:02:50] can do whatever you want hide all the
+[00:02:51] components that you're not working with
+[00:02:52] and delete one of the arms then set the
+[00:02:55] origin to the 3D cursor and under the
+[00:02:57] modifier tab add a mirror modifier to it
+[00:03:00] that's pretty cool click on the little
+[00:03:02] Loop cut icon and add a couple Loop cuts
+[00:03:04] to your mesh this just subdivides the
+[00:03:06] faces so that we have more faces to work
+[00:03:08] with now select any group of faces right
+[00:03:10] click and hit extrude along normals now
+[00:03:13] you can use the little move handlebars
+[00:03:15] to move those extruded faces around it's
+[00:03:17] really useful the three basic functions
+[00:03:19] that you can use on faces are scaling
+[00:03:21] movement and rotation basically the same
+[00:03:23] as Roblox studio just with these
+[00:03:25] functions you can create a lot of really
+[00:03:27] cool shapes and a lot of really cool
+[00:03:28] geometry on your arms another really
+[00:03:30] useful tool is the bevel it's what we
+[00:03:32] used earlier on our character and it
+[00:03:34] just turns edges into faces so it's
+[00:03:36] really good for rounding things off and
+[00:03:38] just making things look more natural and
+[00:03:39] smooth if you press I on a selected face
+[00:03:42] it'll inset it which is really handy for
+[00:03:44] creating things like window panes or
+[00:03:46] holes in the middle of an object
+[00:03:48] the last tool we're going to go over is
+[00:03:50] the knife tool which is good for
+[00:03:51] creating really weird shapes on your
+[00:03:53] faces you activate it by pressing K
+[00:03:55] tracing a shape pressing e and then
+[00:03:58] enter you can do the exact same process
+[00:04:00] on the legs so really the only two
+[00:04:01] things that are left are the Torso in
+[00:04:03] the head for the Torso just cut it in
+[00:04:05] half and then do the same process as
+[00:04:06] before to add a mirror modifier to it
+[00:04:08] you also want to enable clipping in the
+[00:04:10] mirror modifier settings to be sure that
+[00:04:12] the Torso doesn't get all messed up now
+[00:04:14] you can use all the same tools on the
+[00:04:16] Torso that you used on the arm the only
+[00:04:18] difference is that the mirroring is a
+[00:04:19] little bit different to work with but
+[00:04:21] it's pretty easy to figure out ah and
+[00:04:23] finally we have the head to mirror this
+[00:04:25] one you're going to want to add a knife
+[00:04:26] cut across the top and bottom circles so
+[00:04:28] that way you can cut them in half
+[00:04:30] now modeling the head is going to be a
+[00:04:32] little bit different than the other
+[00:04:33] components because if you try to use the
+[00:04:35] same tools that we used earlier you will
+[00:04:37] find that they kind of look like crap I
+[00:04:40] prefer modeling with a plane press
+[00:04:42] numpad 7 on your keyboard to go to a top
+[00:04:44] 2D View and then just kind of trace the
+[00:04:45] head and edit mode after you finish
+[00:04:47] tracing it you can mirror it to the
+[00:04:49] other side of the head after applying
+[00:04:50] the mirror modifier you can fix broken
+[00:04:52] edges by selecting both of the adjacent
+[00:04:54] ones and then hitting F on your keyboard
+[00:04:56] to fill them after that you can just
+[00:04:57] extrude the mask up scaling every once
+[00:04:59] in a while and then pressing F on the
+[00:05:01] final face to fill it for eye holes you
+[00:05:03] can delete a couple faces and then
+[00:05:05] select all the vertices around them then
+[00:05:07] press Ctrl shift B on your keyboard to
+[00:05:09] Bevel the vertices you can enable
+[00:05:11] proportional editing at the top of your
+[00:05:13] screen to fix any flipping bits or any
+[00:05:15] bits of the mask that you just don't
+[00:05:16] like lastly add a solidify modifier to
+[00:05:19] the mask to make it a little bit more
+[00:05:20] thick and yeah those are all the things
+[00:05:22] you need to know to make a cool Roblox
+[00:05:23] character as I said for the legs you can
+[00:05:26] just copy what you did for the arms this
+[00:05:28] is the process that I use to make my
+[00:05:29] characters and I'd highly recommend it
+[00:05:31] to anyone let me know if you guys want
+[00:05:32] to see tutorials on coloring objects or
+[00:05:35] marketing these objects online because
+[00:05:37] I'd love to do them sometime till then
+[00:05:39] uh yeah happy modeling

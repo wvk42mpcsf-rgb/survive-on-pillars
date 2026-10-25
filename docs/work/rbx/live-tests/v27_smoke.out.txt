@@ -1,0 +1,8 @@
+COMPLETE None {"results": [27]}
+OUTPUT PlaceVersion 27
+OUTPUT LocalScript SpectateController enabled
+OUTPUT Frame Main 
+OUTPUT LocalScript ButtonAnimator enabled
+OUTPUT LocalScript SpectateSkin enabled
+OUTPUT RollView len 21547 true
+OUTPUT require SopUI true 

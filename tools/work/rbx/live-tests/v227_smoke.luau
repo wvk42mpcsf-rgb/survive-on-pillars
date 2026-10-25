@@ -1,0 +1,628 @@
+-- v227 live smoke (built on the v224 smoke)
+-- v224 live smoke (v223 base): shop owned state, like reward off, Free Rolls 2 steps, FirstItemTip, dead intermission id, SS junk.
+-- v223 live smoke (v222 base): all generated scenery out of Workspace (SOPv222_Scenery -> ServerStorage.SOPv223_RemovedScenery).
+-- v221 live smoke (v220 base): SOPv221_Scenery = 14 custom generated MeshParts (Persistent, non-collidable, outside the arena); v218+v214 scenery moved to ServerStorage.SOPv221_OldScenery.
+-- v218 live smoke (v217 base): tone-down (Brightness 2, Exp -.2, Bloom .08/18/2.4, CC 0/.15/.3), water 10,126,150 R.4, SOPv221_Scenery ring (Persistent, non-collidable, outside the arena).
+-- v217 live smoke (v216 base): BedWars look: no Atmosphere/DOF, ShadowMap shadows on (softness .2), Brightness 2.6, Exp 0, CC .02/.1/.3 white, Bloom .15/18/2.2, SunRays .03/.25, Sky unchanged (72835926026092).
+-- v213 live smoke (v212 base): scene look pass: Sky SunnyTropicalIsles (72835926026092 faces), Atmosphere .22/.2/.6/.2, Clouds .45/.3, SunRays .08, 23 non-collidable distant scenery parts; originals in SOPv213_Original.
+-- v212 live smoke (v211 base): glare pass: exposure -.25, bloom .3/24/1.8, CC 0/.16/.32, atmosphere .22/.1, water R .65; pillars v210; rise code untouched.
+-- v211 live smoke (v210 base): water only: 14,140,170 T.27 R.85 wave .4/12, underwater v211 colours; pillars/lighting v210; rise code untouched.
+-- v210 live smoke (v209 base): Shop-GUI vibe: water 28,190,215, CC/Bloom/Atmosphere/ambient retune, 48 pillar parts recoloured (originals in SOPv210_Original); rise code untouched.
+-- v209 live smoke (v208 base): bright Caribbean water 12,166,190 + Atmosphere Decay/Haze tweak, underwater v209 colours; WaterFX v208 unchanged; rise code untouched.
+-- v208 live smoke (v207 base): realistic water (terrain deep teal, WaterFX v208 whitewater/white spray, underwater v208 colours; rise code untouched).
+-- v207 live smoke (v206 base): + water port (terrain look, WaterFX client script, splash stub, v19 colours; rise code untouched).
+-- v206 live smoke (v205 base): Kangaroo leg meshes (back slit welded) + all 7 Kangaroo textures (joey cheeks, belly bottom, leg seam, despeckle, gutter fill).
+-- v205 live smoke (v204 base): Skin_Joey now welded to Skin_Torso (was Torso -> rotated 180 onto the back); joey orientation check added.
+-- v204 live smoke (v203 base): Kangaroo Head/Legs textures, Torso mesh+texture, NEW Skin_Joey (own mesh+texture, welded to Torso).
+-- v203 live smoke (v202 base): Kangaroo Torso skin swapped for the tail fix (new mesh 86349088757250 + texture 135980743914031).
+-- v202 live smoke (v201 base): + Kangaroo/Tank kit skins: new mesh/texture ids, matte SurfaceAppearance, Precise fidelity, welds follow.
+-- v201 live smoke (v200 base): + TNT fuse 5 s + countdown billboard tree + beep asset.
+-- v200 live smoke (v199 base): + self-affect flags/helpers (CombatUtil.selfEx etc.), BotAI hazard avoidance.
+-- v199 live smoke (v198 base): + StarterGui client scripts in SOPClientScripts (run once), rising water core 480 + ring.
+-- v198 live smoke (v197 base): + perf pass (item mesh hulls dropped, barrier guis emptied, underwater 10 Hz).
+-- v197 live smoke (v196 base): + the 15 new items (AH2+AI).
+-- v196 live smoke (v195 base): + touch aim (AimInput) + client error log.
+-- v194 live smoke (v193 base) (v119 base) (item overhaul): items + modules + anims load + held-item geometry + a real bow shot / sword swing between two dummies.
+local RS=game:GetService("ReplicatedStorage"); local SS=game:GetService("ServerStorage"); local SSS=game:GetService("ServerScriptService")
+local Players=game:GetService("Players"); local LS=game:GetService("LogService"); local HttpService=game:GetService("HttpService")
+local out={}
+local IS=RS:FindFirstChild("ItemSystem")
+local Defs=IS and require(IS.ItemDefs)
+local items=SS:FindFirstChild("Items")
+local names={}
+for _,t in items:GetChildren() do table.insert(names, t.Name.."("..tostring(t:GetAttribute("ItemId"))..","..tostring(t:GetAttribute("Uses"))..","..#t:GetChildren()..")") end
+table.sort(names)
+out.items=table.concat(names," ")
+out.previewsGone = RS:FindFirstChild("ItemPreviews")==nil
+out.dropOff = (function() for _,t in items:GetChildren() do if t.CanBeDropped then return false end end return true end)()
+out.ctrl = string.find(game:GetService("StarterGui").SOPClientScripts.ControlSystem.Source, "_G.SOPItemInput", 1, true) ~= nil
+out.arrowAsset = IS and IS:FindFirstChild("Assets") and IS.Assets:FindFirstChild("Arrow")~=nil
+out.shortN = (function() local n=0 for _ in (Defs and Defs.ShortDesc or {}) do n+=1 end return n end)() -- v192 tooltip short lines
+out.tipW = string.find(game:GetService("StarterPlayer").StarterCharacterScripts.BackpackUI.Source, "local TIP_W = 156", 1, true) ~= nil
+-- v193 next-item timer: server sets SOPNextItemAt per give cycle (paced loop), BackpackUI pill reads it
+do
+  local rsSrc = SSS.RoundSystem.Source
+  local bpSrc = game:GetService("StarterPlayer").StarterCharacterScripts.BackpackUI.Source
+  out.niServer = string.find(rsSrc, "setNextItemAt(aliveParticipants, nextAt)", 1, true) ~= nil and string.find(rsSrc, "clearNextItemAt() -- v193: round over", 1, true) ~= nil and string.find(rsSrc, "local ITEM_INTERVAL = 10", 1, true) ~= nil
+  out.niClient = string.find(bpSrc, 'Name = "NextItemTimer"', 1, true) ~= nil and string.find(bpSrc, 'local NI_ATTR = "SOPNextItemAt"', 1, true) ~= nil
+  local f = Instance.new("Folder")
+  local t = workspace:GetServerTimeNow() + 10
+  local ok = pcall(function() f:SetAttribute("SOPNextItemAt", t) end)
+  out.niAttr = ok and math.abs((f:GetAttribute("SOPNextItemAt") or 0) - t) < 1e-3
+  f:SetAttribute("SOPNextItemAt", nil)
+  out.niAttrClear = f:GetAttribute("SOPNextItemAt") == nil
+  out.serverTime = workspace:GetServerTimeNow()
+  f:Destroy()
+end
+-- every animation loads in this place
+local function rig(kind)
+  local d=Instance.new("HumanoidDescription")
+  local m=Players:CreateHumanoidModelFromDescription(d, kind)
+  m.Parent=workspace
+  return m
+end
+local animOk, animBad = 0, {}
+local geo={}
+for _,kind in {Enum.HumanoidRigType.R15, Enum.HumanoidRigType.R6} do
+  local okR, m = pcall(rig, kind)
+  if not okR then out["rig"..tostring(kind)]=tostring(m) continue end
+  local rk = kind==Enum.HumanoidRigType.R6 and "R6" or "R15"
+  m:PivotTo(CFrame.new(0, 600, 0))
+  m.HumanoidRootPart.Anchored=true
+  local hum=m:FindFirstChildOfClass("Humanoid"); local an=hum:FindFirstChildOfClass("Animator") or Instance.new("Animator",hum)
+  local tracks={}
+  for name,id in Defs.Anims[rk] do
+    local a=Instance.new("Animation"); a.AnimationId=id
+    local ok,tr=pcall(function() return an:LoadAnimation(a) end)
+    if ok and tr then
+      local t0=os.clock(); while tr.Length==0 and os.clock()-t0<3 do task.wait(0.05) end
+      if tr.Length>0 then animOk+=1 tracks[name]=tr else table.insert(animBad, rk..":"..name) end
+    else table.insert(animBad, rk..":"..name.."!") end
+  end
+  local j={}
+  for _,d in m:GetDescendants() do
+    if d:IsA("Motor6D") then j[d.Name]={p0=d.Part0.Name,p1=d.Part1.Name,c0={d.C0:GetComponents()},c1={d.C1:GetComponents()}} end
+    if d:IsA("Attachment") and d.Name=="RightGripAttachment" then j.RightGripAttachment={parent=d.Parent.Name,cf={d.CFrame:GetComponents()}} end
+  end
+  local sizes={} for _,p in m:GetChildren() do if p:IsA("BasePart") then sizes[p.Name]={p.Size.X,p.Size.Y,p.Size.Z} end end
+  geo[rk]={joints=j,sizes=sizes}
+  m:Destroy()
+end
+out.anims=animOk; out.animBad=table.concat(animBad," ")
+
+-- v101: left-hand bow geometry in the real engine (scripts don't run in this session, so the weld is made here the same way ItemHandler does)
+local lh={}
+for _,kind in {Enum.HumanoidRigType.R15, Enum.HumanoidRigType.R6} do
+  local rk = kind==Enum.HumanoidRigType.R6 and "R6" or "R15"
+  local okR, m = pcall(rig, kind)
+  if not okR then lh[rk]=tostring(m) continue end
+  m:PivotTo(CFrame.new(0, 600, 0)); m.HumanoidRootPart.Anchored=true
+  local hum=m:FindFirstChildOfClass("Humanoid"); local an=hum:FindFirstChildOfClass("Animator") or Instance.new("Animator",hum)
+  local res={}
+  for _,pair in {{"Bow","LBowDraw"},{"Slingshot","LSlingDraw"}} do
+    local tool=items:FindFirstChild(pair[1]):Clone()
+    local root=tool:FindFirstChild("HoldRoot"); local hw=root and root:FindFirstChild("HandleHold")
+    res[pair[1].."_parts"]= (root and hw and root:FindFirstChild("Nock") and root:FindFirstChild("String1") and tool:GetAttribute("LeftHold")) and true or false
+    tool.Parent=m
+    local hand=m:FindFirstChild("LeftHand") or m:FindFirstChild("Left Arm")
+    local att=hand:FindFirstChild("LeftGripAttachment")
+    local d=Defs.Items[pair[1]]
+    local lw=Instance.new("Weld"); lw.Name="LeftHold"; lw.Part0=hand; lw.Part1=root
+    lw.C0=CFrame.new(att and att.Position or Vector3.new(0,-1,0))*CFrame.Angles(-math.pi/2,0,0)*CFrame.Angles(0,0,math.rad(d.leftHold.cant)); lw.Parent=root
+    hw.Enabled=false
+    local a=Instance.new("Animation"); a.AnimationId=Defs.Anims[rk][pair[2]]
+    local tr=an:LoadAnimation(a); tr:Play(0)
+    task.wait(1.0)
+    local rel=m.HumanoidRootPart.CFrame:PointToObjectSpace(root.Position)
+    local rh=(m:FindFirstChild("RightHand") or m:FindFirstChild("Right Arm"))
+    local rga=rh:FindFirstChild("RightGripAttachment")
+    local relH=m.HumanoidRootPart.CFrame:PointToObjectSpace(rga and rga.WorldPosition or rh.Position)
+    local fr=m.HumanoidRootPart.CFrame:VectorToObjectSpace(root.CFrame.LookVector)
+    res[pair[1]]=string.format("grip %.2f %.2f %.2f | rhand %.2f %.2f %.2f | front %.2f %.2f %.2f | playing %s t=%.2f", rel.X,rel.Y,rel.Z, relH.X,relH.Y,relH.Z, fr.X,fr.Y,fr.Z, tostring(tr.IsPlaying), tr.TimePosition)
+    tr:Stop(0); tool:Destroy()
+  end
+  lh[rk]=res
+  m:Destroy()
+end
+out.leftHold=lh
+
+-- v107: projectile visual pivots (must sit on the item origin / balance point, not studs away)
+local piv={}
+for _,mdl in IS.Assets:GetChildren() do
+  if mdl:IsA("Model") and mdl.PrimaryPart then
+    local d=(mdl:GetPivot().Position - mdl.PrimaryPart.Position).Magnitude
+    piv[mdl.Name]=math.floor(d*100)/100
+  end
+end
+out.pivots=piv
+-- v107 sounds
+local CP=game:GetService("ContentProvider")
+local snd={}
+for _,n in {"Squeak","Boing","Reel","Chain","Bubbles","BubblePop","Wind","GravHum","Zap","Thunder","Whip","Splat","Shrink","Drum"} do
+  local s=Instance.new("Sound"); s.SoundId=Defs.Sounds[n].id; s.Parent=workspace
+  local st="?"
+  CP:PreloadAsync({s}, function(_,status) st=tostring(status) end)
+  snd[n]=st.." "..string.format("%.2f", s.TimeLength)
+  s:Destroy()
+end
+out.sounds107=snd
+out.v111 = {}
+for _,tn in {"Grappling Hook","Gravity Bomb","Bubble Wand","Wind Fan","Magnet","Portal Pads","Lightning Staff","Mirror Shield","Lasso","Shrink Ray","Glue Bomb","Thunder Drum","Balloons","Decoy","Cannon","Trampoline","Freeze Ray","Honey Pot","Cloud Jar","Hourglass","Wrecking Ball","Pogo Stick","Rocket Boots","Pinata","Bee Hive","Anvil","Jack-in-the-Box","Slippery Potion","Magic Carpet","Tornado","Megaphone","Kite","Ink Bottle","Ghost Potion","Bowling Ball","Hot Potato","Jetpack","Umbrella","Snow Globe","Bubblegum","Yo-Yo","Gravity Remote","Mystery Box","Boombox","Caltrops","Sticky Hand","Teleport Remote","Super Mushroom","Whistle","Lantern","Buzzsaw","Spring Shoes","Bolas","Drill","Cream Pie","Leaf Blower"} do
+  local t=SS.Items:FindFirstChild(tn)
+  out.v111[tn]= t and (tostring(t:GetAttribute("ItemId")).."/"..tostring(t:GetAttribute("Uses")).."/"..#t:GetChildren()) or "MISSING"
+end
+out.v111.grappleTip = SS.Items:FindFirstChild("Grappling Hook") and SS.Items["Grappling Hook"].Handle:FindFirstChild("RodTip") ~= nil
+out.v111.spinWeld = SS.Items:FindFirstChild("Wind Fan") and SS.Items["Wind Fan"]:FindFirstChild("SpinWeld", true) ~= nil
+out.v111.assets = (IS.Assets:FindFirstChild("GrappleClaw") and IS.Assets:FindFirstChild("GravityBomb") and IS.Assets:FindFirstChild("Bubble") and IS.Assets:FindFirstChild("PortalPad") and IS.Assets:FindFirstChild("LassoLoop") and IS.Assets:FindFirstChild("GlueBomb") and IS.Assets:FindFirstChild("GluePuddle") and IS.Assets:FindFirstChild("CannonBall") and IS.Assets:FindFirstChild("HoneyBlob") and IS.Assets:FindFirstChild("CloudPlatform") and IS.Assets:FindFirstChild("InkBlob") and IS.Assets:FindFirstChild("HotPotato") and IS.Assets:FindFirstChild("BowlingBall") and IS.Assets:FindFirstChild("SnowGlobe") and IS.Assets:FindFirstChild("GumBubble") and IS.Assets:FindFirstChild("Jetpack") and IS.Assets:FindFirstChild("YoYo") and IS.Assets:FindFirstChild("Caltrop") and IS.Assets:FindFirstChild("StickyHandTip") and IS.Assets:FindFirstChild("BeaconPad") and IS.Assets:FindFirstChild("SawBlade") and IS.Assets:FindFirstChild("Bolas") and IS.Assets:FindFirstChild("PieSplat")) ~= nil
+out.rodTip = SS.Items:FindFirstChild("Fishing Rod") and SS.Items["Fishing Rod"].Handle:FindFirstChild("RodTip") ~= nil
+local B=require(IS.Ballistics)
+out.boomBack=(B.boomerangPos(Vector3.new(0,10,0), Vector3.new(0,0,-54), 6, B.boomerangTime(54)) - Vector3.new(0,10,0)).Magnitude
+
+local mods, bad = 0, 0
+for _,d in ipairs(SSS:GetDescendants()) do
+  if d:IsA("ModuleScript") then mods+=1 local ok,e=pcall(require,d) if not ok then bad+=1 print("REQFAIL",d:GetFullName(),tostring(e)) end end
+end
+for _,n in {"ItemDefs","Ballistics","ItemAnims"} do local d=IS:FindFirstChild(n) if d then mods+=1 local ok,e=pcall(require,d) if not ok then bad+=1 print("REQFAIL",d:GetFullName(),tostring(e)) end end end
+out.mods=mods; out.reqFails=bad
+local errs = 0
+for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 print("ERR",m.message) end end
+out.logErrors=errs
+out.geo=geo
+-- v194 aim overhaul
+pcall(function()
+  local B=require(IS.Ballistics)
+  local n=0 for _ in (Defs.Ballistics or {}) do n+=1 end
+  out.balN=n
+  local bp=Defs.Items.Bow.proj
+  out.bowG=bp.gravity; out.bowAssist=bp.assist; out.rocketG=Defs.Items.RocketLauncher.proj.gravity
+  local o,tgt=Vector3.new(0,10,0),Vector3.new(0,10,-60)
+  local sp=B.speedFor(bp,0.12); local dir=B.aimDir(bp,o,tgt,sp)
+  local best=math.huge for i=0,1200 do local p=B.position(o,dir*sp,bp.gravity,i/400) best=math.min(best,(p-tgt).Magnitude) end
+  out.bowTapMiss=best
+  local g0=B.solve(o,tgt,100,0); out.solveG0=g0 and g0.Z==g0.Z
+  out.aimSrc=string.find(IS.AimController.Source,"Ballistics.aimDir(def.proj, origin, target, speed",1,true)~=nil
+  local ic=game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source
+  out.noReticle=string.find(ic,"dot.Visible = false",1,true)~=nil and string.find(ic,"setMouseIcon(not centred)",1,true)==nil
+  out.crosshairUIOff=game:GetService("StarterGui").CrosshairUI:GetAttribute("CrosshairEnabled")==false
+  out.botDir=string.find(SSS.BotAI.Source,"Ballistics.botDir(def.proj",1,true)~=nil
+end)
+-- v196 touch aim + client error log
+pcall(function()
+  out.aimInput = IS:FindFirstChild("AimInput")~=nil and (pcall(require, IS.AimInput))
+  local ic=game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source
+  out.touchWired = string.find(ic,"aimInput = AimInput.new({",1,true)~=nil and string.find(ic,"if not touchOwned() then onDown() end",1,true)~=nil
+  out.acOverride = string.find(IS.AimController.Source,"function AimController.setOverride",1,true)~=nil
+  out.reporter = game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("ClientErrorReporter")~=nil and RS:FindFirstChild("ClientErrorReport")~=nil
+  local L = require(SSS.ClientErrorLog)
+  local fake = { UserId = -196, Name = "SmokeTest" }
+  local kept = 0
+  for i=1,25 do if L.add(fake, "smoke error "..i..string.rep("x",400), "trace", "Smoke", "touch") then kept += 1 end end
+  out.errLogKept = kept
+  local last = L.recent(1)[1]
+  out.errLogTrunc = last and #last.msg == 300
+  out.errLogN = #L.buffer
+  out.errGlobal = _G.SOPClientErrors ~= nil
+end)
+do -- v197: the 15 new items are in the pool with defs, short lines, ballistics for the 2 throws
+  local miss = {}
+  for _,id in {"Quill","Mitten","Sprinkler","Stapler","Frog","Tent","Corn","Shark","Ukulele","Tumbleweed","Lunchbox","Hairbrush","Panda","Radio","Owl"} do
+    local t = items:FindFirstChild(id)
+    if not t or not (Defs and Defs.Items[id]) or not Defs.ShortDesc[id] then table.insert(miss, id) end
+  end
+  out.v197miss = table.concat(miss, ",")
+  out.v197ball = Defs and Defs.Ballistics.Stapler ~= nil and Defs.Ballistics.Corn ~= nil and Defs.Items.Stapler.proj.gravity == 0 and Defs.Items.Corn.proj.gravity == 65
+  out.itemN = #items:GetChildren()
+  out.v197assets = IS.Assets:FindFirstChild("Owl") ~= nil and IS.Assets:FindFirstChild("Corn") ~= nil
+end
+do -- v198 perf checks (live)
+  local boxN, other, pcd = 0, 0, 0
+  for _,root in {IS.Assets, items} do
+    for _,d in root:GetDescendants() do
+      if d:IsA("MeshPart") then
+        if d.CollisionFidelity == Enum.CollisionFidelity.Box then boxN += 1 else other += 1 end
+      end
+    end
+  end
+  out.v198box = boxN out.v198notBox = other
+  -- a cloned asset still renders (has its mesh) and scales
+  local a = IS.Assets:FindFirstChild("Owl")
+  local okC, info = pcall(function()
+    local m = a:Clone() m.Parent = workspace m:ScaleTo(5)
+    local mp = m:FindFirstChildWhichIsA("MeshPart", true)
+    local r = tostring(mp.MeshContent.Uri or mp.MeshId) .. " size " .. tostring(mp.Size)
+    m:Destroy() return r
+  end)
+  out.v198clone = okC and info or ("ERR " .. tostring(info))
+  local signs, kids = 0, 0
+  for _,d in workspace.Arena:GetDescendants() do if d:IsA("SurfaceGui") and (d.Name == "BarrierSigns" or d.Name == "BarrierFlash") then signs += 1 kids += #d:GetChildren() if d.Enabled then kids += 1000 end end end
+  out.v198signs = signs .. " guis, " .. kids .. " children/enabled"
+  out.v198under = string.find(game:GetService("StarterGui").SOPClientScripts.UnderwaterEffect.Source, "RunService.Heartbeat:Connect", 1, true) ~= nil
+  out.wsDesc = #workspace:GetDescendants()
+end
+-- v199: respawn layout + rising water on a real server
+do
+  local SGs = game:GetService("StarterGui")
+  local loose = 0 for _,c in SGs:GetChildren() do if c:IsA("LuaSourceContainer") then loose += 1 end end
+  local box = SGs:FindFirstChild("SOPClientScripts")
+  local en, dis = 0, 0
+  if box then for _,s in box:GetChildren() do if s:IsA("LocalScript") then if s.Disabled then dis += 1 else en += 1 end end end end
+  out.v199layout = ("loose %d, box %s RoS=%s keep=%s, %d enabled + %d disabled, PlayerCard RoS=%s"):format(loose, tostring(box ~= nil),
+    tostring(box and box.ResetOnSpawn), tostring(box and box:GetAttribute("PanelHudKeep")), en, dis, tostring(SGs.PlayerCard.ResetOnSpawn))
+  local rsSrc = SSS.RoundSystem.Source
+  out.v199roundSrc = string.find(rsSrc, "local RISE_CORE = 480", 1, true) ~= nil and string.find(rsSrc, "Vector3.new(RISE_CORE, 4, RISE_CORE), Enum.Material.Water", 1, true) ~= nil and string.find(rsSrc, "local ITEM_INTERVAL = 10", 1, true) ~= nil
+  -- time real terrain writes on this server: one 4-stud layer, old 724 slab vs new 480 core (+ ring part move), 5 layers each, cleared after
+  local T = workspace.Terrain
+  local function timeFill(size, y0)
+    local t0 = os.clock()
+    for k = 0, 4 do T:FillBlock(CFrame.new(200, y0 + k * 4 + 2, 0), Vector3.new(size, 4, size), Enum.Material.Water) end
+    local dt = (os.clock() - t0) * 1000 / 5
+    local okR, mat = pcall(function() return T:ReadVoxels(Region3.new(Vector3.new(-40, y0, -240), Vector3.new(-36, y0 + 4, -236)):ExpandToGrid(4), 4) end)
+    local corner = okR and tostring(mat[1][1][1]) or "?"
+    local okR2, mat2 = pcall(function() return T:ReadVoxels(Region3.new(Vector3.new(500, y0, 300), Vector3.new(504, y0 + 4, 304)):ExpandToGrid(4), 4) end)
+    local outer = okR2 and tostring(mat2[1][1][1]) or "?"
+    T:FillBlock(CFrame.new(200, y0 + 10, 0), Vector3.new(size, 20, size), Enum.Material.Air)
+    return dt, corner, outer
+  end
+  local okW, a, ac, ao = pcall(timeFill, 724, 300)
+  local okW2, b, bc, bo = pcall(timeFill, 480, 340)
+  out.v199water = okW and okW2 and ("per layer: 724 slab %.2f ms (core corner %s, outer %s) vs 480 core %.2f ms (core corner %s, outer %s)"):format(a, ac, ao, b, bc, bo) or ("ERR " .. tostring(a) .. tostring(b))
+end
+
+-- v200: SELF-AFFECT (items catch their owner: placed traps after 1 s grace + step-out-once, chasers' boom, blasts away from you)
+do
+  local cnt = { grace = 0, hunter = 0, blast = 0 }
+  local onItems = 0
+  for id, v in pairs(Defs.SelfAffect or {}) do cnt[v] = (cnt[v] or 0) + 1 if Defs.Items[id] and Defs.Items[id].selfAffect == v then onItems += 1 end end
+  local nItems = 0 for _ in pairs(Defs.Items) do nItems += 1 end
+  out.v200flags = ("items %d, grace %d, hunter %d, blast %d, copied onto items %d, E Ukulele=%s Hammer=%s PaintBucket=%s, Bow=%s"):format(nItems, cnt.grace, cnt.hunter, cnt.blast, onItems,
+    tostring(Defs.Items.Ukulele.selfAffect), tostring(Defs.Items.Hammer.selfAffect), tostring(Defs.Items.PaintBucket.selfAffect), tostring(Defs.Items.Bow.selfAffect))
+  local CU = require(SSS.CombatUtil)
+  local okT, res = pcall(function()
+    local m = Instance.new("Model") m.Name = "SelfTestOwner"
+    local r = Instance.new("Part") r.Name = "HumanoidRootPart" r.Anchored = true r.CanCollide = false r.Position = Vector3.new(0, 700, 0) r.Parent = m
+    m.Parent = workspace
+    local e = { owner = m, def = Defs.Items.BearTrap, t0 = os.clock(), pos = Vector3.new(0, 697, 0) }
+    local a = CU.selfEx(e) == m                      -- in the grace
+    e.t0 = os.clock() - 2
+    local b = CU.selfEx(e) == m                      -- grace over, never stepped out
+    r.Position = Vector3.new(20, 700, 0)
+    local c = CU.selfEx(e) == nil                    -- stepped out = armed for the owner
+    r.Position = Vector3.new(0, 700, 0)
+    local d = CU.selfEx(e) == nil                    -- stays armed when they come back
+    local u = { owner = m, def = Defs.Items.Ukulele, t0 = 0, pos = Vector3.zero }
+    local f = CU.selfEx(u) == m                      -- an unflagged item: owner always left out (as before)
+    local g = CU.blastEx({ def = Defs.Items.Fireball, shooter = m, t0 = os.clock() - 1 }) == nil and CU.blastEx({ def = Defs.Items.Bow, shooter = m, t0 = 0 }) == m
+    local h = CU.selfBlast(Defs.Items.Dynamite, m) == nil and CU.selfBlast(Defs.Items.Hammer, m) == m
+    local k = CU.isSelfKnock(m, m) == true and CU.isSelfKnock(m, nil) == false
+    -- (ownHazards is added to CombatUtil by the ItemHandler script; this execution context has its own require cache, so check the source)
+    local hz = string.find(SSS.ItemHandler.Source, "function CombatUtil.ownHazards(model)", 1, true) ~= nil
+    m:Destroy()
+    return table.concat({ tostring(a), tostring(b), tostring(c), tostring(d), tostring(f), tostring(g), tostring(h), tostring(k), tostring(hz) }, ",")
+  end)
+  out.v200selfEx = okT and res or ("ERR " .. tostring(res))
+  local okB, BotAI = pcall(require, SSS.BotAI)
+  out.v200bot = okB and (type(BotAI.avoidPath) == "function" and type(BotAI.escapeOwn) == "function" and BotAI.makePersonality().clumsy ~= nil
+    and BotAI.ITEMS["Gravity Bomb"] and BotAI.ITEMS["Gravity Bomb"].min) or ("ERR " .. tostring(BotAI))
+  out.v200src = string.find(SSS.ItemHandler.Source, "CombatUtil.selfEx(e)", 1, true) ~= nil and string.find(SSS.ItemHandler.Source, "no credit, no tag", 1, true) ~= nil
+    and string.find(game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source, "model ~= player.Character then -- v200", 1, true) ~= nil
+end
+
+-- v201: TNT fuse 5 s + server-made 5-4-3-2-1 billboard (white, red on 3-2-1), client pop + the game's Beep
+do
+  local p = Defs.Items.TNT.place
+  out.v201fuse = ("TNT fuse %s, radius %s, max %s, min %s; ClockBomb %s Radio %s Pinata %s"):format(tostring(p.fuse), tostring(p.blastRadius), tostring(p.blastMax), tostring(p.blastMin),
+    tostring(Defs.Items.ClockBomb.place.fuse), tostring(Defs.Items.Radio.place and Defs.Items.Radio.place.build or Defs.Items.Radio.place and Defs.Items.Radio.place.fuse), tostring(Defs.Items.Pinata.place.fuse))
+  out.v201desc = Defs.Items.TNT.desc
+  local ih = SSS.ItemHandler.Source
+  local ic = game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source
+  out.v201src = string.find(ih, "function ItemHandler.tntCountdown(m, spot, fuse)", 1, true) ~= nil and string.find(ih, "ItemHandler.tntCountdownSet(bb, left)", 1, true) ~= nil
+    and string.find(ic, 'if itemId == "TNT" and model then -- v201', 1, true) ~= nil
+  local okB, res = pcall(function() -- the same instance tree the server builds, made here to prove every property/enum exists live
+    local host = Instance.new("Part") host.Name = "SOPFuseCountdownHost" host.Size = Vector3.new(0.2, 0.2, 0.2) host.Transparency = 1
+    host.Anchored = true host.CanCollide = false host.CanQuery = false host.CanTouch = false host.CastShadow = false host.Massless = true
+    host.CFrame = CFrame.new(0, 720, 0) host.Parent = workspace
+    local bb = Instance.new("BillboardGui") bb.Name = "SOPFuseCountdown" bb.Adornee = host bb.AlwaysOnTop = true bb.LightInfluence = 0 bb.ResetOnSpawn = false
+    bb.MaxDistance = 160 bb.Size = UDim2.new(3.2, 46, 3.2, 46) bb.ClipsDescendants = false
+    local lbl = Instance.new("TextLabel") lbl.Name = "Num" lbl.BackgroundTransparency = 1 lbl.AnchorPoint = Vector2.new(0.5, 0.5) lbl.Position = UDim2.fromScale(0.5, 0.5)
+    lbl.Size = UDim2.fromScale(1, 1) lbl.Font = Enum.Font.FredokaOne lbl.TextScaled = true lbl.TextStrokeTransparency = 1 lbl.Parent = bb
+    local st = Instance.new("UIStroke") st.Color = Color3.fromRGB(28, 16, 12) st.Thickness = 4 st.LineJoinMode = Enum.LineJoinMode.Round st.Parent = lbl
+    local sc = Instance.new("UIScale") sc.Name = "Pop" sc.Parent = lbl
+    bb.Parent = host
+    lbl.Text = "3" lbl.TextColor3 = Color3.fromRGB(255, 52, 52) bb:SetAttribute("Left", 3)
+    local ok = host:FindFirstChild("SOPFuseCountdown") == bb and bb.AlwaysOnTop and lbl.Text == "3" and bb:GetAttribute("Left") == 3
+    host:Destroy()
+    return ok and not bb:IsDescendantOf(game)
+  end)
+  out.v201billboard = okB and res or ("ERR " .. tostring(res))
+  local okP, info = pcall(function() return game:GetService("MarketplaceService"):GetProductInfo(7743999789) end)
+  out.v201beep = okP and (tostring(info.AssetTypeId) .. " " .. tostring(info.Name)) or ("ERR " .. tostring(info))
+end
+
+-- v202: Kangaroo/Tank kit avatar polish: new meshes/textures + matte SurfaceAppearance + RenderFidelity Precise
+do
+  local KR = SS:FindFirstChild("KitRigs")
+  local expect = {Kangaroo={["Head"]={"92641075267132","88218493692793"},["Torso"]={"72165425182952","101048914930351"},["Joey"]={"109682079670070","121558523625536"},["Left Arm"]={"113946246476859","128312107140824"},["Right Arm"]={"91697903888721","112921486665598"},["Left Leg"]={"87174332351977","124437100578208"},["Right Leg"]={"131372372749169","88700424035357"}},Tank={["Head"]={"70582121973318","102087536816683"},["Torso"]={"92245174067486","116885372833615"},["Left Arm"]={"114460106729554","106683681918123"},["Right Arm"]={"95189025423857","111757629392819"},["Left Leg"]={"112151886951701","91245573965645"},["Right Leg"]={"75104398587032","72011260786444"}}}
+  local res = {}
+  local okAll = true
+  for rigName, parts in expect do
+    local rig = KR and KR:FindFirstChild(rigName)
+    for pname, e in parts do
+      local p = rig and rig:FindFirstChild("Skin_" .. pname)
+      local r = {}
+      if not p then r.missing = true okAll = false else
+        r.mesh = p.MeshId == "rbxassetid://" .. e[1]
+        r.tex = p.TextureID == "rbxassetid://" .. e[2]
+        local sa = p:FindFirstChildOfClass("SurfaceAppearance")
+        r.sa = sa ~= nil
+        r.fid = p.RenderFidelity == Enum.RenderFidelity.Precise
+        r.mat = p.Material == Enum.Material.Plastic
+        local w = p:FindFirstChildOfClass("WeldConstraint")
+        r.weld = w ~= nil and w.Part0 == p and w.Part1 == rig:FindFirstChild(pname == "Joey" and "Skin_Torso" or pname)
+        for k, v in r do if v ~= true then okAll = false end end
+      end
+      res[rigName .. "." .. pname] = r
+    end
+  end
+  out.v202parts = okAll
+  if not okAll then out.v202detail = res end
+  -- clone each rig, move it, and check every skin follows its R6 part (weld offsets intact)
+  local okC, cres = pcall(function()
+    local s = {}
+    for _, rigName in {"Kangaroo", "Tank"} do
+      local c = KR[rigName]:Clone()
+      c.Parent = workspace
+      c:PivotTo(CFrame.new(40, 760, 40) * CFrame.Angles(0, 1.1, 0))
+      task.wait(0.2)
+      local maxd = 0
+      for _, pn in {"Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg"} do
+        local d = (c["Skin_" .. pn].Position - c[pn].Position).Magnitude
+        if d > maxd then maxd = d end
+      end
+      if c:FindFirstChild("Skin_Joey") then
+        local d = (c.Skin_Joey.Position - c.Torso.Position).Magnitude
+        if d > maxd then maxd = d end
+        local rel = c.Skin_Torso.CFrame:ToObjectSpace(c.Skin_Joey.CFrame)
+        s.joeyRelRotErr = math.floor((1 - rel.LookVector:Dot(Vector3.new(0,0,-1))) * 1000 + 0.5) / 1000
+        s.joeyFrontOfTorso = c.Torso.CFrame:PointToObjectSpace(c.Skin_Joey.CFrame:PointToWorldSpace(Vector3.new(0.035, 0.286, 1.057))).Z < -0.5 -- joey mesh centroid (mesh-local, measured from the mesh asset) must sit on the Torso's front (-Z)
+      end
+      s[rigName] = math.floor(maxd * 1000 + 0.5) / 1000
+      c:Destroy()
+    end
+    return s
+  end)
+  out.v202follow = okC and cres or ("ERR " .. tostring(cres))
+end
+-- v207 water port: water look + client WaterFX present; rising-water code, kill plane, drown check unchanged
+pcall(function()
+  local T = workspace.Terrain
+  local w = {}
+  w.color = tostring(T.WaterColor); w.tr = T.WaterTransparency; w.refl = T.WaterReflectance; w.wave = T.WaterWaveSize; w.speed = T.WaterWaveSpeed
+  w.lookOK = T.WaterColor == Color3.fromRGB(14,140,170) and math.abs(T.WaterTransparency-0.27)<1e-3 and math.abs(T.WaterReflectance-0.55)<1e-3 and math.abs(T.WaterWaveSize-0.4)<1e-3 and T.WaterWaveSpeed == 12
+  local bx211 = game:GetService("StarterGui").SOPClientScripts; w.v211cols = string.find(bx211.UnderwaterEffect.Source, "80, 182, 208", 1, true) ~= nil and string.find(bx211.UnderwaterBubbles.Source, "215, 240, 248", 1, true) ~= nil; w.v211record = game:GetService("ServerStorage"):FindFirstChild("SOPv211_WaterV210") ~= nil
+  local r = Region3.new(Vector3.new(192, -160, -8), Vector3.new(208, 260, 8)):ExpandToGrid(4)
+  local mat = T:ReadVoxels(r, 4)
+  local sz = mat.Size; local cx = math.floor(sz.X/2)+1; local cz = math.floor(sz.Z/2)+1; local top = -160
+  for y = 1, sz.Y do if mat[cx][y][cz] == Enum.Material.Water then top = -160 + y*4 end end
+  w.seaTop = top
+  local kp = workspace.Arena.WaterController.KillPlane
+  w.killPlane = tostring(kp.Position) .. " " .. tostring(kp.Size) .. " cc=" .. tostring(kp.CanCollide)
+  local rs = SSS.RoundSystem.Source
+  w.riseCode = string.find(rs, "local riseDuration = 120", 1, true) ~= nil and string.find(rs, "local maxWaterY = 195", 1, true) ~= nil and string.find(rs, "local progress = rawProgress * rawProgress * (3 - 2 * rawProgress)", 1, true) ~= nil and string.find(rs, 'roundEvent:FireAllClients("WaterRising", "WATER IS RISING!")', 1, true) ~= nil
+  w.rsLen = #rs; w.wdLen = #SSS.WaterDeath.Source
+  local fx = game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("WaterFX")
+  w.waterFX = fx ~= nil and fx:IsA("LocalScript") and not fx.Disabled and string.find(fx.Source, "87004824439030", 1, true) ~= nil and string.find(fx.Source, "SOP Test v208", 1, true) ~= nil and string.find(fx.Source, "77383191380333", 1, true) == nil
+  local box = game:GetService("StarterGui").SOPClientScripts
+  w.splashStub = string.find(box.WaterSplashEffect.Source, "SOP Test v207", 1, true) ~= nil
+  w.v208cols = string.find(box.UnderwaterEffect.Source, "105, 200, 205", 1, true) ~= nil and string.find(box.UnderwaterEffect.Source, "tint.TintColor = Color3.fromRGB(110, 165, 180)", 1, true) == nil and string.find(box.UnderwaterBubbles.Source, "220, 245, 245", 1, true) ~= nil
+  local nsh = 0 for _, m in workspace.Arena:GetChildren() do if m:IsA("Model") and m:FindFirstChild("shaft_geom", true) then nsh += 1 end end
+  w.pillars = nsh
+  w.v207record = game:GetService("ServerStorage"):FindFirstChild("SOPv208_WaterV207") ~= nil
+  w.v208record = game:GetService("ServerStorage"):FindFirstChild("SOPv209_WaterV208") ~= nil
+  local At = game:GetService("Lighting"):FindFirstChild("Atmosphere"); w.atmos = At ~= nil and At.Decay == Color3.fromRGB(100,165,222) and At.Color == Color3.fromRGB(165,208,245) and math.abs(At.Haze-0.3)<1e-3 and math.abs(At.Density-0.18)<1e-3 and math.abs(At.Offset-0.3)<1e-3 and math.abs(At.Glare-0.3)<1e-3; local Lz=game:GetService("Lighting"); local skz=Lz:FindFirstChildOfClass("Sky"); w.sky213 = skz~=nil and skz.Name=="SOPv213_SunnyTropicalIsles" and skz.SkyboxFt=="rbxassetid://18351376800" and #Lz:GetChildren()>0; local clz=workspace.Terrain:FindFirstChildOfClass("Clouds"); w.clouds213 = clz~=nil and math.abs(clz.Cover-0.45)<1e-3 and math.abs(clz.Density-0.3)<1e-3; local scz=workspace:FindFirstChild("SOPv214_Scenery"); local okz=scz~=nil and #scz:GetChildren()==65 and workspace:FindFirstChild("SOPv213_Scenery")==nil; local up=0; if scz then for _,p in scz:GetChildren() do if p.CanCollide or p.CanTouch or p.CanQuery or not p.Anchored then okz=false end; if p:IsA("Part") and p.Shape==Enum.PartType.Cylinder and math.abs(p.CFrame.RightVector.Y)>0.99 then up+=1 end; local d=Vector3.new(p.Position.X-200,0,p.Position.Z).Magnitude; if d<850 then okz=false end end end; w.scenery214=okz; w.uprightCyl=up; local o214=game:GetService("ServerStorage"):FindFirstChild("SOPv214_Original"); w.v214record = o214~=nil and o214:FindFirstChild("Atmosphere")~=nil and o214:FindFirstChild("Props")~=nil and o214:FindFirstChild("SOPv213_Scenery")~=nil and #o214.SOPv213_Scenery:GetChildren()==23; local Lq=game:GetService("Lighting"); local dof=Lq:FindFirstChild("SOPv214_DistanceDOF"); w.dof214 = dof~=nil and dof:IsA("DepthOfFieldEffect") and math.abs(dof.FarIntensity-0.05)<1e-3 and dof.NearIntensity==0 and Lq.ColorShift_Top==Color3.fromRGB(255,234,204) and Lq.OutdoorAmbient==Color3.fromRGB(166,178,196); w.polishOff = game:GetService("ServerScriptService").VisualPolish.Enabled==false and workspace:FindFirstChild("PolishClouds")==nil; local o213=game:GetService("ServerStorage"):FindFirstChild("SOPv213_Original"); w.v213record = o213~=nil and o213:FindFirstChild("SunlessBlueSky")~=nil and o213:FindFirstChild("Atmosphere")~=nil and o213:FindFirstChild("Clouds")~=nil and game:GetService("ServerStorage"):FindFirstChild("SOPv213_Looks")~=nil and #game:GetService("ServerStorage").SOPv213_Looks:GetChildren()==3; local CCx=game:GetService("Lighting"):FindFirstChild("MainColor"); w.cc212 = CCx~=nil and math.abs(CCx.Saturation-0.32)<1e-3 and math.abs(CCx.Contrast-0.16)<1e-3 and math.abs(CCx.Brightness)<1e-3; local Lx=game:GetService("Lighting"); local Bx=Lx:FindFirstChild("Bloom"); w.light212 = math.abs(Lx.ExposureCompensation+0.25)<1e-3 and Bx~=nil and math.abs(Bx.Intensity-0.3)<1e-3 and math.abs(Bx.Threshold-1.8)<1e-3 and Bx.Size==24; w.v212record = game:GetService("ServerStorage"):FindFirstChild("SOPv212_LightingV211") ~= nil; local o210=game:GetService("ServerStorage"):FindFirstChild("SOPv210_Original"); w.v210record = o210~=nil and #o210.PillarColors:GetChildren()==48; local p1=workspace.Arena.Outer1.shaft.shaft_geom; w.pillar210 = p1.Color==Color3.fromRGB(242,66,60)
+  out.v208water = w
+end)
+local EXP={["MiddlePillar.PlatformCover"]={"SmoothPlastic","FFFFFF",0.10000000149011612},
+["MiddlePillar.abacus.abacus_geom"]={"SmoothPlastic","FFFFFF",0.10000000149011612},
+["MiddlePillar.capital.capital_geom"]={"SmoothPlastic","FFFFFF",0.10000000149011612},
+["MiddlePillar.shaft.shaft_geom"]={"SmoothPlastic","FFFFFF",0.10000000149011612},
+["Outer1.PlatformCover"]={"SmoothPlastic","F2423C",0},
+["Outer1.abacus.abacus_geom"]={"SmoothPlastic","F2423C",0},
+["Outer1.capital.capital_geom"]={"SmoothPlastic","F2423C",0},
+["Outer1.shaft.shaft_geom"]={"SmoothPlastic","F2423C",0},
+["Outer10.PlatformCover"]={"SmoothPlastic","2196F3",0},
+["Outer10.abacus.abacus_geom"]={"SmoothPlastic","2196F3",0},
+["Outer10.capital.capital_geom"]={"SmoothPlastic","2196F3",0},
+["Outer10.shaft.shaft_geom"]={"SmoothPlastic","2196F3",0},
+["Outer11.PlatformCover"]={"SmoothPlastic","AC54F0",0},
+["Outer11.abacus.abacus_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer11.capital.capital_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer11.shaft.shaft_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer12.PlatformCover"]={"SmoothPlastic","FF48B2",0},
+["Outer12.abacus.abacus_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer12.capital.capital_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer12.shaft.shaft_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer2.PlatformCover"]={"SmoothPlastic","FFBE1E",0},
+["Outer2.abacus.abacus_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer2.capital.capital_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer2.shaft.shaft_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer3.PlatformCover"]={"SmoothPlastic","16D48A",0},
+["Outer3.abacus.abacus_geom"]={"SmoothPlastic","16D48A",0},
+["Outer3.capital.capital_geom"]={"SmoothPlastic","16D48A",0},
+["Outer3.shaft.shaft_geom"]={"SmoothPlastic","16D48A",0},
+["Outer4.PlatformCover"]={"SmoothPlastic","2196F3",0},
+["Outer4.abacus.abacus_geom"]={"SmoothPlastic","2196F3",0},
+["Outer4.capital.capital_geom"]={"SmoothPlastic","2196F3",0},
+["Outer4.shaft.shaft_geom"]={"SmoothPlastic","2196F3",0},
+["Outer5.PlatformCover"]={"SmoothPlastic","AC54F0",0},
+["Outer5.abacus.abacus_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer5.capital.capital_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer5.shaft.shaft_geom"]={"SmoothPlastic","AC54F0",0},
+["Outer6.PlatformCover"]={"SmoothPlastic","FF48B2",0},
+["Outer6.abacus.abacus_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer6.capital.capital_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer6.shaft.shaft_geom"]={"SmoothPlastic","FF48B2",0},
+["Outer7.PlatformCover"]={"SmoothPlastic","F2423C",0},
+["Outer7.abacus.abacus_geom"]={"SmoothPlastic","F2423C",0},
+["Outer7.capital.capital_geom"]={"SmoothPlastic","F2423C",0},
+["Outer7.shaft.shaft_geom"]={"SmoothPlastic","F2423C",0},
+["Outer8.PlatformCover"]={"SmoothPlastic","FFBE1E",0},
+["Outer8.abacus.abacus_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer8.capital.capital_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer8.shaft.shaft_geom"]={"SmoothPlastic","FFBE1E",0},
+["Outer9.PlatformCover"]={"SmoothPlastic","16D48A",0},
+["Outer9.abacus.abacus_geom"]={"SmoothPlastic","16D48A",0},
+["Outer9.capital.capital_geom"]={"SmoothPlastic","16D48A",0},
+["Outer9.shaft.shaft_geom"]={"SmoothPlastic","16D48A",0},}
+pcall(function()
+  local v={}
+  local MS=game:GetService("MaterialService")
+  v.variantGone = MS:FindFirstChild("SOPv215_PolishedStone")==nil and #MS:GetChildren()==0
+  v.recordGone = game:GetService("ServerStorage"):FindFirstChild("SOPv215_Original")==nil
+  local n,bad,badList=0,0,{}
+  for _,pil in workspace.Arena:GetChildren() do
+    if string.match(pil.Name,"^Outer%d+$") or pil.Name=="MiddlePillar" then
+      for _,d in pil:GetDescendants() do
+        if (d:IsA("MeshPart") and string.match(d.Name,"_geom$")) or (d:IsA("Part") and d.Name=="PlatformCover") then
+          n+=1
+          local rel=string.gsub(d:GetFullName(),"^Workspace%.Arena%.","")
+          local e=EXP[rel]
+          if e==nil or d.MaterialVariant~="" or d.Material.Name~=e[1] or string.upper(d.Color:ToHex())~=e[2] or math.abs(d.Reflectance-e[3])>1e-6 then bad+=1; table.insert(badList,rel) end
+        end
+      end
+    end
+  end
+  v.pillarParts=n; v.pillarBad=bad; v.badList=badList
+  local pp=workspace.Arena.Outer1.PlatformCover.CurrentPhysicalProperties; v.phys={pp.Density,pp.Friction,pp.Elasticity}
+  local ls=game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("SOPv215_AmbientAudio"); v.audioScript = ls~=nil and ls:IsA("LocalScript") and ls.Enabled
+  out.v216=v
+end)
+pcall(function()
+  local v={}; local L=game:GetService("Lighting"); local SS=game:GetService("ServerStorage")
+  v.noAtmos = L:FindFirstChildOfClass("Atmosphere")==nil
+  v.noDOF = L:FindFirstChildOfClass("DepthOfFieldEffect")==nil
+  v.shadows=L.GlobalShadows; v.soft=L.ShadowSoftness; v.bright=L.Brightness; v.exp=L.ExposureCompensation
+  v.oa = L.OutdoorAmbient:ToHex(); v.cst = L.ColorShift_Top:ToHex()
+  local cc=L:FindFirstChild("MainColor"); v.cc = cc and {cc.Brightness,cc.Contrast,cc.Saturation,cc.TintColor:ToHex()}
+  local b=L:FindFirstChild("Bloom"); v.bloom = b and {b.Intensity,b.Size,b.Threshold}
+  local r=L:FindFirstChild("SunRays"); v.rays = r and {r.Intensity,r.Spread}
+  local sky=L:FindFirstChildOfClass("Sky"); v.sky = sky and sky.Name.." "..sky.SkyboxFt
+  local o=SS:FindFirstChild("SOPv217_LightingOriginal"); v.record = o~=nil and o:FindFirstChildOfClass("Atmosphere")~=nil and o:FindFirstChildOfClass("DepthOfFieldEffect")~=nil and o:FindFirstChild("Props")~=nil
+  local CP=game:GetService("ContentProvider"); local st={}; local insts={}
+  for _,k in {"Bk","Dn","Ft","Lf","Rt","Up"} do local d=Instance.new("Decal"); d.Texture=sky["Skybox"..k]; table.insert(insts,d) end
+  CP:PreloadAsync(insts,function(c,s) if s~=Enum.AssetFetchStatus.Success then table.insert(st,c..":"..tostring(s)) end end)
+  v.skyFail = #st; v.skyFailList=st
+  local ls=game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("SOPv215_AmbientAudio"); v.audioScript = ls~=nil and ls.Enabled
+  v.scenery = workspace:FindFirstChild("SOPv214_Scenery") and #workspace.SOPv214_Scenery:GetChildren()
+  out.v217=v
+end)
+pcall(function()
+  local v={}; local L=game:GetService("Lighting"); local SS=game:GetService("ServerStorage"); local T=workspace.Terrain
+  v.bright=L.Brightness; v.exp=L.ExposureCompensation; v.shadows=L.GlobalShadows; v.oa=L.OutdoorAmbient:ToHex()
+  local cc=L:FindFirstChild("MainColor"); v.cc = cc and {cc.Brightness,cc.Contrast,cc.Saturation,cc.TintColor:ToHex()}
+  local b=L:FindFirstChild("Bloom"); v.bloom = b and {b.Intensity,b.Size,b.Threshold}
+  v.noAtmos = L:FindFirstChildOfClass("Atmosphere")==nil; v.noDOF = L:FindFirstChildOfClass("DepthOfFieldEffect")==nil
+  v.water = {T.WaterColor:ToHex(), T.WaterReflectance, T.WaterTransparency, T.WaterWaveSize, T.WaterWaveSpeed}
+  local o=SS:FindFirstChild("SOPv218_LightingV217"); v.record = o~=nil and o:FindFirstChild("Props")~=nil and o.Props:GetAttribute("Brightness")
+  local M=workspace:FindFirstChild("SOPv222_Scenery")
+  v.scenery = M~=nil; v.persistent = M and tostring(M.ModelStreamingMode)
+  local n,bad,minSep,maxTop=0,0,1e9,-1e9
+  local barrier=workspace.Arena.ArenaBarrier
+  if M then for _,d in M:GetDescendants() do if d:IsA("BasePart") then n+=1
+    if d.CanCollide or d.CanQuery or d.CanTouch or not d.Anchored then bad+=1 end
+    local p=d.Position; local r=d.Size.Magnitude/2
+    minSep=math.min(minSep, math.max(math.abs(p.X-200),math.abs(p.Z-0))-r); maxTop=math.max(maxTop,p.Y+r)
+  end end end
+  v.parts=n; v.collidableOrQueryable=bad; v.minClearanceFromCentre=minSep; v.maxTop=maxTop
+  -- a downward ray onto every pillar top and the arena centre must not hit scenery (CanQuery false) and the barrier box stays clear
+  local rp=RaycastParams.new(); local hits=0
+  for x=-200,600,50 do for z=-400,400,50 do local r=workspace:Raycast(Vector3.new(x,400,z),Vector3.new(0,-500,0),rp); if r and M and r.Instance:IsDescendantOf(M) then hits+=1 end end end
+  v.rayHitsScenery=hits
+  local bmin,bmax
+  for _,w in barrier:GetDescendants() do if w:IsA("BasePart") then local p,h=w.Position,w.Size/2
+    bmin = bmin and Vector3.new(math.min(bmin.X,p.X-h.X),0,math.min(bmin.Z,p.Z-h.Z)) or Vector3.new(p.X-h.X,0,p.Z-h.Z)
+    bmax = bmax and Vector3.new(math.max(bmax.X,p.X+h.X),0,math.max(bmax.Z,p.Z+h.Z)) or Vector3.new(p.X+h.X,0,p.Z+h.Z) end end
+  local inside=0
+  if M and bmin then for _,d in M:GetDescendants() do if d:IsA("BasePart") then local p=d.Position; local r=d.Size.Magnitude/2
+    if p.X+r>bmin.X and p.X-r<bmax.X and p.Z+r>bmin.Z and p.Z-r<bmax.Z then inside+=1 end end end end
+  v.barrierBox = bmin and {bmin.X,bmin.Z,bmax.X,bmax.Z}; v.partsOverlappingBarrierBox=inside
+  v.v214Scenery = workspace:FindFirstChild("SOPv214_Scenery") and #workspace.SOPv214_Scenery:GetChildren()
+  out.v218=v
+end)
+
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage")
+  local left={}
+  for _,c in workspace:GetChildren() do if string.find(c.Name,"Scenery") then table.insert(left,c.Name) end end
+  v.sceneryInWorkspace=left
+  local mp=0; for _,d in workspace:GetDescendants() do if d:IsA("MeshPart") and d:GetAttribute("SOP222_tris") then mp+=1 end end
+  v.generatedMeshPartsInWorkspace=mp
+  local r=SS:FindFirstChild("SOPv223_RemovedScenery"); v.stored = r and r:FindFirstChild("SOPv222_Scenery") and #r.SOPv222_Scenery:GetChildren()
+  local r2=SS:FindFirstChild("SOPv222_Removed"); v.v221Stored = r2 and r2:FindFirstChild("SOPv221_Scenery") and #r2.SOPv221_Scenery:GetChildren()
+  local sig={}; local nb=0
+  for _,w in workspace.Arena.ArenaBarrier:GetDescendants() do nb+=1
+    if w:IsA("BasePart") then table.insert(sig, string.format("%s|%s|%s|%.3f|%s|%s|%s|%s", w:GetFullName(), tostring(w.Position), tostring(w.Size), w.Transparency, tostring(w.CanCollide), tostring(w.CanTouch), tostring(w.CanQuery), w.Color:ToHex()))
+    else table.insert(sig, w:GetFullName().."|"..w.ClassName) end end
+  table.sort(sig); v.barrierDesc=nb
+  local h=0; local s=table.concat(sig,"\n"); for k=1,#s do h=(h*31+string.byte(s,k))%2147483647 end; v.barrierHash=h
+  v.lobbyKids = workspace:FindFirstChild("LobbyHub") and #workspace.LobbyHub:GetDescendants()
+  v.arenaKids = #workspace.Arena:GetDescendants()
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v223=v
+end)
+
+pcall(function()
+  local v={}; local SS=game:GetService("ServerStorage"); local SPS=game:GetService("StarterPlayer").StarterPlayerScripts
+  local okc,cfg=pcall(function() return require(RS.ShopConfig) end); v.previewIgnoreOwnership = okc and cfg.PreviewIgnoreOwnership
+  local ls=SSS:FindFirstChild("LikeForRewardServer"); local lc=SPS:FindFirstChild("LikeForRewardClient")
+  v.likeServerEnabled = ls and ls.Enabled; v.likeClientEnabled = lc and lc.Enabled; v.likeRemotes = RS:FindFirstChild("LikeRewardRemotes")~=nil
+  local ir=SSS:FindFirstChild("InviteRewards"); v.inviteNoLike = ir and ir.Enabled and not string.find(ir.Source,'like = "InviteStep_Like"',1,true)
+  local rv=game:GetService("StarterGui").BrainrotUI:FindFirstChild("RewardsView"); v.rewardsNoLike = rv and not string.find(rv.Source,"steps.like",1,true) and string.find(rv.Source,"(FULLW - GAP) / 2",1,true)~=nil
+  v.inviteRemote = RS:FindFirstChild("InviteRewards")~=nil
+  local tip=SPS:FindFirstChild("FirstItemTip"); v.tip = tip~=nil and tip.Enabled and #tip.Source
+  local okm,SM=pcall(function() return require(RS.SoundManager) end)
+  v.tracks = okm and SM.Tracks and {SM.Tracks.Lobby, SM.Tracks.Battle, SM.Tracks.Victory, tostring(SM.Tracks.Intermission)}
+  -- does each audio the round actually plays load here? (music + the win sounds)
+  local CP=game:GetService("ContentProvider"); local res={}
+  local list={ {"Lobby",okm and SM.Tracks.Lobby}, {"Battle",okm and SM.Tracks.Battle}, {"VictoryTrack",okm and SM.Tracks.Victory}, {"VictorySFX",okm and SM.SFX.Victory},
+    {"WinnerFanfare", SS:FindFirstChild("WinnerFanfare") and SS.WinnerFanfare.SoundId}, {"DeadIntermission","rbxassetid://132319769870114"} }
+  for _,e in list do
+    local snd=Instance.new("Sound"); snd.SoundId=e[2] or ""; snd.Parent=workspace
+    local st="?"; pcall(function() CP:PreloadAsync({snd},function(_,s) st=tostring(s) end) end)
+    local t0=os.clock(); while not snd.IsLoaded and os.clock()-t0<4 do task.wait(0.1) end
+    res[e[1]]={e[2], st, snd.IsLoaded, math.floor(snd.TimeLength*10)/10}
+    snd:Destroy()
+  end
+  v.audio=res
+  local junk={}; for _,n in {"RollUI_Builder_Backup_Manual_20260801_171619","RollButton_Backup","SuperSword","KangarooV6","KangarooR6v5","KangarooNew","TankV1"} do if SS:FindFirstChild(n) then table.insert(junk,n) end end
+  v.junkLeft=junk; v.ssKids=#SS:GetChildren(); v.keptRollbacks = SS:FindFirstChild("SOPv221_OldScenery")~=nil and SS:FindFirstChild("SOPv222_Removed")~=nil and SS:FindFirstChild("SOPv223_RemovedScenery")~=nil
+  v.kitRigs = SS:FindFirstChild("KitRigs") and #SS.KitRigs:GetChildren()
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  local likeReady=false; for _,m in LS:GetLogHistory() do if string.find(m.message,"[LikeReward] Server ready",1,true) then likeReady=true end end; v.likeServerRan=likeReady
+  out.v224=v
+end)
+
+
+pcall(function()
+  local v={}; local SPS=game:GetService("StarterPlayer").StarterPlayerScripts
+  local k=SPS:FindFirstChild("KnockoffFX"); v.knockFX = k~=nil and k:IsA("LocalScript") and k.Enabled and #k.Source
+  v.killCam = SPS:FindFirstChild("KillCam")~=nil and SPS.KillCam.Enabled
+  v.waterFX = SPS:FindFirstChild("WaterFX")~=nil and string.find(SPS.WaterFX.Source,"_G.SOPWaterSplash = splash",1,true)~=nil
+  local wc=workspace:FindFirstChild("Arena") and workspace.Arena:FindFirstChild("WaterController"); v.killPlanePath = wc~=nil and wc:FindFirstChild("KillPlane")~=nil
+  local ctl=game:GetService("StarterGui").SOPClientScripts:FindFirstChild("ControlSystem")
+  v.helpGone = ctl~=nil and ctl.Enabled and string.find(ctl.Source,"HelpButton",1,true)==nil and string.find(ctl.Source,"KeyCode.F1",1,true)==nil
+  v.itemButtonKept = ctl~=nil and string.find(ctl.Source,"TouchItemButton",1,true)~=nil
+  local rm=game:GetService("ServerStorage"):FindFirstChild("SOPv227_Removed"); v.helpKept = rm~=nil and rm:FindFirstChild("ControlSystem_v226")~=nil and rm.ControlSystem_v226.Disabled
+  local CP=game:GetService("ContentProvider"); local res={}
+  for _,e in {{"Splash","rbxassetid://126105529228330"},{"Whoosh","rbxassetid://9126229255"},{"KO","rbxassetid://79476956608476"}} do
+    local snd=Instance.new("Sound"); snd.SoundId=e[2]; snd.Parent=workspace
+    pcall(function() CP:PreloadAsync({snd}) end)
+    local t0=os.clock(); while not snd.IsLoaded and os.clock()-t0<4 do task.wait(0.1) end
+    res[e[1]]={snd.IsLoaded, math.floor(snd.TimeLength*10)/10}; snd:Destroy()
+  end
+  v.sfx=res
+  local errs=0; local el={}; for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 table.insert(el,string.sub(m.message,1,200)) end end; v.logErrors=errs; v.errList=el
+  out.v227=v
+end)
+
+return HttpService:JSONEncode(out)

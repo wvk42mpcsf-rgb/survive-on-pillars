@@ -1,0 +1,6 @@
+REPLACE ServerScriptService.KitHandler /home/user/tab/work/rbx/bugfix/v45/KitHandler.lua /home/user/tab/work/rbx/bugfix/v43/KitHandler.lua
+REPLACE ServerScriptService.PassiveKits /home/user/tab/work/rbx/bugfix/v45/PassiveKits.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.PassiveKits.lua
+REPLACE ServerScriptService.WaterDeath /home/user/tab/work/rbx/bugfix/v45/WaterDeath.lua /home/user/tab/work/rbx/bugfix/v44/WaterDeath.lua
+REPLACE ServerScriptService.RoundSystem /home/user/tab/work/rbx/bugfix/v45/RoundSystem.lua /home/user/tab/work/rbx/bugfix/v43/RoundSystem.lua
+REPLACE ServerScriptService.WinnerCrown /home/user/tab/work/rbx/bugfix/v45/WinnerCrown.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.WinnerCrown.lua
+REPLACE ServerScriptService.Necromancer /home/user/tab/work/rbx/bugfix/v45/Necromancer.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.Necromancer.lua

@@ -1,0 +1,4 @@
+state=COMPLETE error=None results={"results": [[1791606130350, 1791606130550, 1791609730]]}
+[OUTPUT] 2026-10-10T04:21:58.334Z SERVER B JobId 344b6068-8129-40ad-b1f8-ce3d02965630
+[OUTPUT] 2026-10-10T04:22:10.55Z SERVER B bought: newEnd 1791609730 already false write+publish started ms 1791606130350 returned ms 1791606130550
+[OUTPUT] 2026-10-10T04:22:25.666Z SERVER B cleanup: XTEST key now nil REAL key nil nil

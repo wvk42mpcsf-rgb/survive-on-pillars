@@ -1,0 +1,7 @@
+COMPLETE None {"results": [43]}
+OUTPUT PlaceVersion 43
+OUTPUT CombatUtil require true 0
+OUTPUT items mapped 11 missing 0
+OUTPUT v43 round draw true kit lock 2
+OUTPUT v42 kept true v41 kept true v40 kept true
+OUTPUT TEST_MODE kept true

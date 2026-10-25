@@ -1,0 +1,1 @@
+REPLACE ServerScriptService.CenterLootSpawner night/v76/new/CenterLootSpawner.lua night/v76/old/CenterLootSpawner.lua

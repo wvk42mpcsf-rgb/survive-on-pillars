@@ -1,0 +1,2 @@
+416
+SOP Test v416 (PRIVATE), published 2026-10-23 04:09Z by task 44571ef6, md5 a14e5c0bd0446abdede7e5819f74aeea, downloaded back byte-identical, live check 0 errors, real-client check done 04:16Z. Base for the next publish = files/game/surviveonpillars-TEST.rbxl (= v416).

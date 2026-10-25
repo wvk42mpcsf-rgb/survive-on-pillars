@@ -1,0 +1,57 @@
+    0.0 05:10:46 start
+    0.8 05:10:46 zoom out 2
+    1.0 05:10:47 cycle 1: focus click in view (900,300)
+    1.6 05:10:47 S tap (face camera)
+    2.3 05:10:48 cycle 1: Q CAST
+    9.9 05:10:56 jump
+   12.2 05:10:58 walk W/S 0.15
+   14.9 05:11:01 run (sprint on) W/S 0.15, sprint off
+   16.8 05:11:02 jump
+   20.3 05:11:06 turn left
+   24.3 05:11:10 turn right
+   28.8 05:11:15 cycle 2: focus click in view (900,300)
+   29.4 05:11:15 S tap (face camera)
+   30.1 05:11:16 cycle 2: Q CAST
+   37.7 05:11:23 jump
+   40.0 05:11:26 walk W/S 0.15
+   42.7 05:11:28 run (sprint on) W/S 0.15, sprint off
+   44.7 05:11:30 jump
+   48.1 05:11:34 turn left
+   52.1 05:11:38 turn right
+   56.7 05:11:42 cycle 3: focus click in view (900,300)
+   57.2 05:11:43 S tap (face camera)
+   58.0 05:11:44 cycle 3: Q CAST
+   65.5 05:11:51 jump
+   67.9 05:11:54 walk W/S 0.15
+   70.5 05:11:56 run (sprint on) W/S 0.15, sprint off
+   72.5 05:11:58 jump
+   75.9 05:12:02 turn left
+   79.9 05:12:06 turn right
+   84.6 05:12:10 cycle 4: focus click in view (900,300)
+   85.1 05:12:11 S tap (face camera)
+   85.9 05:12:12 cycle 4: Q CAST
+   93.4 05:12:19 jump
+   95.8 05:12:21 walk W/S 0.15
+   98.4 05:12:24 run (sprint on) W/S 0.15, sprint off
+  100.4 05:12:26 jump
+  103.9 05:12:30 turn left
+  107.8 05:12:34 turn right
+  112.4 05:12:38 cycle 5: focus click in view (900,300)
+  113.0 05:12:39 S tap (face camera)
+  113.7 05:12:39 cycle 5: Q CAST
+  121.3 05:12:47 jump
+  123.6 05:12:49 walk W/S 0.15
+  126.2 05:12:52 run (sprint on) W/S 0.15, sprint off
+  128.3 05:12:54 jump
+  131.7 05:12:57 turn left
+  135.6 05:13:01 turn right
+  140.3 05:13:06 cycle 6: focus click in view (900,300)
+  140.9 05:13:07 S tap (face camera)
+  141.6 05:13:07 cycle 6: Q CAST
+  149.1 05:13:15 jump
+  151.5 05:13:17 walk W/S 0.15
+  154.1 05:13:20 run (sprint on) W/S 0.15, sprint off
+  156.1 05:13:22 jump
+  159.6 05:13:25 turn left
+  160.5 05:13:26 turn right
+  160.5 05:13:26 end

@@ -1,0 +1,8 @@
+COMPLETE None {"results": [47]}
+OUTPUT PlaceVersion 47
+OUTPUT afk order true skip recount true nil guard true
+OUTPUT settings field true store name kept true v41 lock true
+OUTPUT PurchaseHandler disabled true
+OUTPUT client save true
+OUTPUT core intact true killstreak gone true TEST_MODE true
+OUTPUT DataSaveCore loads true

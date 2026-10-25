@@ -1,0 +1,16 @@
+state=COMPLETE error=None results={"results": []}
+[OUTPUT] 2026-10-10T04:20:56.463Z REAL key before: true nil
+[OUTPUT] 2026-10-10T04:20:56.464Z loaded test copy true  config restored: GlobalLuckEnd GlobalLuck
+[OUTPUT] 2026-10-10T04:20:58.413Z buy #1 (tabtest-A): newEnd=1791609658 already=false  newEnd-now=3600 (expect ~3600)
+[OUTPUT] 2026-10-10T04:20:58.729Z buy #2 (tabtest-B): newEnd=1791613258 already=false  newEnd-now=7200 (expect ~7200)
+[OUTPUT] 2026-10-10T04:20:58.846Z dup  (tabtest-A again): newEnd=1791613258 already=true  added=0 (expect 0)
+[OUTPUT] 2026-10-10T04:20:58.963Z read back TEST key: true endsAt=1791613258 ids=tabtest-A-1791606058,tabtest-B-1791606058
+[OUTPUT] 2026-10-10T04:20:58.963Z service state: S.endsAt 1791613258 active true remaining 7200
+[OUTPUT] 2026-10-10T04:20:58.963Z PASS stacking true PASS dup true PASS readback true
+[OUTPUT] 2026-10-10T04:21:01.979Z broadcasts received on test topic: 2
+[OUTPUT] 2026-10-10T04:21:01.979Z   msg 1 endsAt 1791609658 by 
+[OUTPUT] 2026-10-10T04:21:01.979Z   msg 2 endsAt 1791613258 by 
+[OUTPUT] 2026-10-10T04:21:02.096Z new-server poll: S2.endsAt 1791613258 matches true
+[OUTPUT] 2026-10-10T04:21:02.329Z TEST key removed: true now: nil
+[OUTPUT] 2026-10-10T04:21:02.446Z REAL key after: true nil
+[OUTPUT] 2026-10-10T04:21:02.446Z workspace GlobalLuck2x after cleanup: false config key: GlobalLuckEnd topic: GlobalLuck

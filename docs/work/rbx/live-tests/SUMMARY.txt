@@ -1,0 +1,7 @@
+SOP Test live server tests (Luau Execution API), 2026-10-10 ~04:19-04:23Z, task 5ca83eda-e30b-48f8-89b6-e3df497d9b83
+All runs pinned to place version 13 (.../versions/13/luau-execution-session-tasks). Key worked as-is (no new scopes).
+Files: t*_*.luau (script), t*_*.out.txt / .out.json (task result + logs).
+Key finding: execution-session servers do NOT run the place's Scripts (RunService:IsRunning()=false, log history only
+'Configuring as custom script execution server!', cloned Scripts don't start, RunContext not writable, no loadstring).
+So tests exercised modules directly. Startup-error check = require of all 59 server/replicated ModuleScripts:
+58 ok, 1 error = ReplicatedStorage.ShopService:95 (client-only module, LocalPlayer nil on server; no server script requires it).

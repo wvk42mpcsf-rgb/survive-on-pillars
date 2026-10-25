@@ -1,0 +1,10 @@
+state=COMPLETE error=None results={"results": []}
+[OUTPUT] 2026-10-10T04:21:37.961Z can read MarketplaceService.ProcessReceipt? false ProcessReceipt is a callback member of MarketplaceService; you can only set the callback value, get is not available
+[OUTPUT] 2026-10-10T04:21:37.961Z real first step: GetPlayerByUserId(681077373) = nil -> the real handler would return NotProcessedYet here (no player in a headless server)
+[OUTPUT] 2026-10-10T04:21:38.601Z receipt tabtest-1791606097 -> Enum.ProductPurchaseDecision.PurchaseGranted newEnd-now 3600
+[OUTPUT] 2026-10-10T04:21:38.718Z same receipt retried -> Enum.ProductPurchaseDecision.PurchaseGranted newEnd unchanged: true
+[ERROR] 2026-10-10T04:21:38.816Z MemoryStoreService: InvalidParameter: The provided key is not valid. API: SortedMap.Update, Data Structure: GlobalLuck.
+[WARNING] 2026-10-10T04:21:38.816Z [Shop] Global 2x Luck could not be extended: ServerScriptService.GL_TABTEST_F:119: GlobalLuck write failed: InvalidParameter: The provided key is not valid. RequestId: 00-fa55ab72697a3c4c7117cc735ecd2faf-463c1e1eaacb7118-00
+[OUTPUT] 2026-10-10T04:21:38.816Z forced store failure -> Enum.ProductPurchaseDecision.NotProcessedYet error: ServerScriptService.GL_TABTEST_F:119: GlobalLuck write failed: InvalidParameter: The provided key is not valid. RequestId: 00-fa55ab72697a3c4c7117cc735ecd2faf-463c1e1eaacb7118-00
+[OUTPUT] 2026-10-10T04:21:38.816Z PASS granted true PASS retry true PASS failure true
+[OUTPUT] 2026-10-10T04:21:39.135Z TEST key after cleanup: nil REAL key: nil GlobalLuck2x: false

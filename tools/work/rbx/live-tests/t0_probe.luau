@@ -1,0 +1,15 @@
+
+local SSS=game:GetService("ServerScriptService")
+local t0=os.clock(); task.wait(0.5); print("task.wait ok", os.clock()-t0)
+local okS, src = pcall(function() return SSS.GlobalLuck.Source end)
+print("Source readable", okS, okS and #src or src)
+print("LoadStringEnabled", pcall(function() return SSS.LoadStringEnabled end))
+print("loadstring", pcall(function() return loadstring("return 1+1")() end))
+local MSS=game:GetService("MemoryStoreService")
+local ok,m=pcall(function() return MSS:GetSortedMap("GlobalLuck") end)
+print("GetSortedMap", ok, tostring(m))
+local okg,v=pcall(function() return m:GetAsync("GlobalLuckEnd") end)
+print("REAL key GetAsync (read-only)", okg, typeof(v), type(v)=="table" and ("endsAt="..tostring(v.endsAt).." ids="..tostring(v.ids and #v.ids)) or tostring(v))
+local okr,items=pcall(function() return m:GetRangeAsync(Enum.SortDirection.Ascending, 50) end)
+print("GetRangeAsync", okr, okr and #items or items)
+if okr then for _,it in ipairs(items) do print("  item", it.key, typeof(it.value), type(it.value)=="table" and tostring(it.value.endsAt) or tostring(it.value)) end end

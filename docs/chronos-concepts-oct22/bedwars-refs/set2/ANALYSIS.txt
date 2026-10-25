@@ -1,0 +1,10 @@
+BEDWARS KIT STYLE ANALYSIS (Tab, Oct 22 10:48 PM, from 16 kit renders Nguyen sent; files in bedwars-refs/set2/):
+1 Body: classic R6 underneath, but forearms/fists and boots blown up into oversized blocks; shoulders+fists are the widest point (top-heavy).
+2 Shapes: low-poly, hard flat facets, bevelled edges; no noise or fine detail; every piece readable at thumbnail size.
+3 Texture: FLAT solid colors (near-unlit painted look) + soft render light; detail comes from separate geometry (trim strips, plates, straps), not painted noise. Thin gold/white trim lines outline panels.
+4 Palette: 1 dark base + 1 light + 1 metal accent (usually gold) + 1 glow color (emissive w/ bloom) used on eyes + 1-2 spots only.
+5 Face: tiny and simple (dot/line or glowing eyes) or covered (mask/hood/helmet). Hair: big chunky low-poly clumps, often white/silver.
+6 Head piece sells identity (crown, jester hat, antlers, horns, hat, halo) + one iconic prop (sword, scythe, hammer, bird pet).
+7 Asymmetry: one arm/shoulder different (bigger gauntlet, one pauldron, prop in one hand).
+8 Render: 3/4 view, action pose, rim light, white bg.
+=> Clay look in our 3D = noisy AI texture + soft blobby mesh. Target = clean flat color blocks, sharp facets, trim as geometry, real emissive glow.

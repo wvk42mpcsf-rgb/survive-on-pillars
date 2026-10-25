@@ -1,0 +1,221 @@
+-- v198 live smoke (v197 base): + perf pass (item mesh hulls dropped, barrier guis emptied, underwater 10 Hz).
+-- v197 live smoke (v196 base): + the 15 new items (AH2+AI).
+-- v196 live smoke (v195 base): + touch aim (AimInput) + client error log.
+-- v194 live smoke (v193 base) (v119 base) (item overhaul): items + modules + anims load + held-item geometry + a real bow shot / sword swing between two dummies.
+local RS=game:GetService("ReplicatedStorage"); local SS=game:GetService("ServerStorage"); local SSS=game:GetService("ServerScriptService")
+local Players=game:GetService("Players"); local LS=game:GetService("LogService"); local HttpService=game:GetService("HttpService")
+local out={}
+local IS=RS:FindFirstChild("ItemSystem")
+local Defs=IS and require(IS.ItemDefs)
+local items=SS:FindFirstChild("Items")
+local names={}
+for _,t in items:GetChildren() do table.insert(names, t.Name.."("..tostring(t:GetAttribute("ItemId"))..","..tostring(t:GetAttribute("Uses"))..","..#t:GetChildren()..")") end
+table.sort(names)
+out.items=table.concat(names," ")
+out.previewsGone = RS:FindFirstChild("ItemPreviews")==nil
+out.dropOff = (function() for _,t in items:GetChildren() do if t.CanBeDropped then return false end end return true end)()
+out.ctrl = string.find(game:GetService("StarterGui").ControlSystem.Source, "_G.SOPItemInput", 1, true) ~= nil
+out.arrowAsset = IS and IS:FindFirstChild("Assets") and IS.Assets:FindFirstChild("Arrow")~=nil
+out.shortN = (function() local n=0 for _ in (Defs and Defs.ShortDesc or {}) do n+=1 end return n end)() -- v192 tooltip short lines
+out.tipW = string.find(game:GetService("StarterPlayer").StarterCharacterScripts.BackpackUI.Source, "local TIP_W = 156", 1, true) ~= nil
+-- v193 next-item timer: server sets SOPNextItemAt per give cycle (paced loop), BackpackUI pill reads it
+do
+  local rsSrc = SSS.RoundSystem.Source
+  local bpSrc = game:GetService("StarterPlayer").StarterCharacterScripts.BackpackUI.Source
+  out.niServer = string.find(rsSrc, "setNextItemAt(aliveParticipants, nextAt)", 1, true) ~= nil and string.find(rsSrc, "clearNextItemAt() -- v193: round over", 1, true) ~= nil and string.find(rsSrc, "local ITEM_INTERVAL = 10", 1, true) ~= nil
+  out.niClient = string.find(bpSrc, 'Name = "NextItemTimer"', 1, true) ~= nil and string.find(bpSrc, 'local NI_ATTR = "SOPNextItemAt"', 1, true) ~= nil
+  local f = Instance.new("Folder")
+  local t = workspace:GetServerTimeNow() + 10
+  local ok = pcall(function() f:SetAttribute("SOPNextItemAt", t) end)
+  out.niAttr = ok and math.abs((f:GetAttribute("SOPNextItemAt") or 0) - t) < 1e-3
+  f:SetAttribute("SOPNextItemAt", nil)
+  out.niAttrClear = f:GetAttribute("SOPNextItemAt") == nil
+  out.serverTime = workspace:GetServerTimeNow()
+  f:Destroy()
+end
+-- every animation loads in this place
+local function rig(kind)
+  local d=Instance.new("HumanoidDescription")
+  local m=Players:CreateHumanoidModelFromDescription(d, kind)
+  m.Parent=workspace
+  return m
+end
+local animOk, animBad = 0, {}
+local geo={}
+for _,kind in {Enum.HumanoidRigType.R15, Enum.HumanoidRigType.R6} do
+  local okR, m = pcall(rig, kind)
+  if not okR then out["rig"..tostring(kind)]=tostring(m) continue end
+  local rk = kind==Enum.HumanoidRigType.R6 and "R6" or "R15"
+  m:PivotTo(CFrame.new(0, 600, 0))
+  m.HumanoidRootPart.Anchored=true
+  local hum=m:FindFirstChildOfClass("Humanoid"); local an=hum:FindFirstChildOfClass("Animator") or Instance.new("Animator",hum)
+  local tracks={}
+  for name,id in Defs.Anims[rk] do
+    local a=Instance.new("Animation"); a.AnimationId=id
+    local ok,tr=pcall(function() return an:LoadAnimation(a) end)
+    if ok and tr then
+      local t0=os.clock(); while tr.Length==0 and os.clock()-t0<3 do task.wait(0.05) end
+      if tr.Length>0 then animOk+=1 tracks[name]=tr else table.insert(animBad, rk..":"..name) end
+    else table.insert(animBad, rk..":"..name.."!") end
+  end
+  local j={}
+  for _,d in m:GetDescendants() do
+    if d:IsA("Motor6D") then j[d.Name]={p0=d.Part0.Name,p1=d.Part1.Name,c0={d.C0:GetComponents()},c1={d.C1:GetComponents()}} end
+    if d:IsA("Attachment") and d.Name=="RightGripAttachment" then j.RightGripAttachment={parent=d.Parent.Name,cf={d.CFrame:GetComponents()}} end
+  end
+  local sizes={} for _,p in m:GetChildren() do if p:IsA("BasePart") then sizes[p.Name]={p.Size.X,p.Size.Y,p.Size.Z} end end
+  geo[rk]={joints=j,sizes=sizes}
+  m:Destroy()
+end
+out.anims=animOk; out.animBad=table.concat(animBad," ")
+
+-- v101: left-hand bow geometry in the real engine (scripts don't run in this session, so the weld is made here the same way ItemHandler does)
+local lh={}
+for _,kind in {Enum.HumanoidRigType.R15, Enum.HumanoidRigType.R6} do
+  local rk = kind==Enum.HumanoidRigType.R6 and "R6" or "R15"
+  local okR, m = pcall(rig, kind)
+  if not okR then lh[rk]=tostring(m) continue end
+  m:PivotTo(CFrame.new(0, 600, 0)); m.HumanoidRootPart.Anchored=true
+  local hum=m:FindFirstChildOfClass("Humanoid"); local an=hum:FindFirstChildOfClass("Animator") or Instance.new("Animator",hum)
+  local res={}
+  for _,pair in {{"Bow","LBowDraw"},{"Slingshot","LSlingDraw"}} do
+    local tool=items:FindFirstChild(pair[1]):Clone()
+    local root=tool:FindFirstChild("HoldRoot"); local hw=root and root:FindFirstChild("HandleHold")
+    res[pair[1].."_parts"]= (root and hw and root:FindFirstChild("Nock") and root:FindFirstChild("String1") and tool:GetAttribute("LeftHold")) and true or false
+    tool.Parent=m
+    local hand=m:FindFirstChild("LeftHand") or m:FindFirstChild("Left Arm")
+    local att=hand:FindFirstChild("LeftGripAttachment")
+    local d=Defs.Items[pair[1]]
+    local lw=Instance.new("Weld"); lw.Name="LeftHold"; lw.Part0=hand; lw.Part1=root
+    lw.C0=CFrame.new(att and att.Position or Vector3.new(0,-1,0))*CFrame.Angles(-math.pi/2,0,0)*CFrame.Angles(0,0,math.rad(d.leftHold.cant)); lw.Parent=root
+    hw.Enabled=false
+    local a=Instance.new("Animation"); a.AnimationId=Defs.Anims[rk][pair[2]]
+    local tr=an:LoadAnimation(a); tr:Play(0)
+    task.wait(1.0)
+    local rel=m.HumanoidRootPart.CFrame:PointToObjectSpace(root.Position)
+    local rh=(m:FindFirstChild("RightHand") or m:FindFirstChild("Right Arm"))
+    local rga=rh:FindFirstChild("RightGripAttachment")
+    local relH=m.HumanoidRootPart.CFrame:PointToObjectSpace(rga and rga.WorldPosition or rh.Position)
+    local fr=m.HumanoidRootPart.CFrame:VectorToObjectSpace(root.CFrame.LookVector)
+    res[pair[1]]=string.format("grip %.2f %.2f %.2f | rhand %.2f %.2f %.2f | front %.2f %.2f %.2f | playing %s t=%.2f", rel.X,rel.Y,rel.Z, relH.X,relH.Y,relH.Z, fr.X,fr.Y,fr.Z, tostring(tr.IsPlaying), tr.TimePosition)
+    tr:Stop(0); tool:Destroy()
+  end
+  lh[rk]=res
+  m:Destroy()
+end
+out.leftHold=lh
+
+-- v107: projectile visual pivots (must sit on the item origin / balance point, not studs away)
+local piv={}
+for _,mdl in IS.Assets:GetChildren() do
+  if mdl:IsA("Model") and mdl.PrimaryPart then
+    local d=(mdl:GetPivot().Position - mdl.PrimaryPart.Position).Magnitude
+    piv[mdl.Name]=math.floor(d*100)/100
+  end
+end
+out.pivots=piv
+-- v107 sounds
+local CP=game:GetService("ContentProvider")
+local snd={}
+for _,n in {"Squeak","Boing","Reel","Chain","Bubbles","BubblePop","Wind","GravHum","Zap","Thunder","Whip","Splat","Shrink","Drum"} do
+  local s=Instance.new("Sound"); s.SoundId=Defs.Sounds[n].id; s.Parent=workspace
+  local st="?"
+  CP:PreloadAsync({s}, function(_,status) st=tostring(status) end)
+  snd[n]=st.." "..string.format("%.2f", s.TimeLength)
+  s:Destroy()
+end
+out.sounds107=snd
+out.v111 = {}
+for _,tn in {"Grappling Hook","Gravity Bomb","Bubble Wand","Wind Fan","Magnet","Portal Pads","Lightning Staff","Mirror Shield","Lasso","Shrink Ray","Glue Bomb","Thunder Drum","Balloons","Decoy","Cannon","Trampoline","Freeze Ray","Honey Pot","Cloud Jar","Hourglass","Wrecking Ball","Pogo Stick","Rocket Boots","Pinata","Bee Hive","Anvil","Jack-in-the-Box","Slippery Potion","Magic Carpet","Tornado","Megaphone","Kite","Ink Bottle","Ghost Potion","Bowling Ball","Hot Potato","Jetpack","Umbrella","Snow Globe","Bubblegum","Yo-Yo","Gravity Remote","Mystery Box","Boombox","Caltrops","Sticky Hand","Teleport Remote","Super Mushroom","Whistle","Lantern","Buzzsaw","Spring Shoes","Bolas","Drill","Cream Pie","Leaf Blower"} do
+  local t=SS.Items:FindFirstChild(tn)
+  out.v111[tn]= t and (tostring(t:GetAttribute("ItemId")).."/"..tostring(t:GetAttribute("Uses")).."/"..#t:GetChildren()) or "MISSING"
+end
+out.v111.grappleTip = SS.Items:FindFirstChild("Grappling Hook") and SS.Items["Grappling Hook"].Handle:FindFirstChild("RodTip") ~= nil
+out.v111.spinWeld = SS.Items:FindFirstChild("Wind Fan") and SS.Items["Wind Fan"]:FindFirstChild("SpinWeld", true) ~= nil
+out.v111.assets = (IS.Assets:FindFirstChild("GrappleClaw") and IS.Assets:FindFirstChild("GravityBomb") and IS.Assets:FindFirstChild("Bubble") and IS.Assets:FindFirstChild("PortalPad") and IS.Assets:FindFirstChild("LassoLoop") and IS.Assets:FindFirstChild("GlueBomb") and IS.Assets:FindFirstChild("GluePuddle") and IS.Assets:FindFirstChild("CannonBall") and IS.Assets:FindFirstChild("HoneyBlob") and IS.Assets:FindFirstChild("CloudPlatform") and IS.Assets:FindFirstChild("InkBlob") and IS.Assets:FindFirstChild("HotPotato") and IS.Assets:FindFirstChild("BowlingBall") and IS.Assets:FindFirstChild("SnowGlobe") and IS.Assets:FindFirstChild("GumBubble") and IS.Assets:FindFirstChild("Jetpack") and IS.Assets:FindFirstChild("YoYo") and IS.Assets:FindFirstChild("Caltrop") and IS.Assets:FindFirstChild("StickyHandTip") and IS.Assets:FindFirstChild("BeaconPad") and IS.Assets:FindFirstChild("SawBlade") and IS.Assets:FindFirstChild("Bolas") and IS.Assets:FindFirstChild("PieSplat")) ~= nil
+out.rodTip = SS.Items:FindFirstChild("Fishing Rod") and SS.Items["Fishing Rod"].Handle:FindFirstChild("RodTip") ~= nil
+local B=require(IS.Ballistics)
+out.boomBack=(B.boomerangPos(Vector3.new(0,10,0), Vector3.new(0,0,-54), 6, B.boomerangTime(54)) - Vector3.new(0,10,0)).Magnitude
+
+local mods, bad = 0, 0
+for _,d in ipairs(SSS:GetDescendants()) do
+  if d:IsA("ModuleScript") then mods+=1 local ok,e=pcall(require,d) if not ok then bad+=1 print("REQFAIL",d:GetFullName(),tostring(e)) end end
+end
+for _,n in {"ItemDefs","Ballistics","ItemAnims"} do local d=IS:FindFirstChild(n) if d then mods+=1 local ok,e=pcall(require,d) if not ok then bad+=1 print("REQFAIL",d:GetFullName(),tostring(e)) end end end
+out.mods=mods; out.reqFails=bad
+local errs = 0
+for _,m in LS:GetLogHistory() do if m.messageType==Enum.MessageType.MessageError then errs+=1 print("ERR",m.message) end end
+out.logErrors=errs
+out.geo=geo
+-- v194 aim overhaul
+pcall(function()
+  local B=require(IS.Ballistics)
+  local n=0 for _ in (Defs.Ballistics or {}) do n+=1 end
+  out.balN=n
+  local bp=Defs.Items.Bow.proj
+  out.bowG=bp.gravity; out.bowAssist=bp.assist; out.rocketG=Defs.Items.RocketLauncher.proj.gravity
+  local o,tgt=Vector3.new(0,10,0),Vector3.new(0,10,-60)
+  local sp=B.speedFor(bp,0.12); local dir=B.aimDir(bp,o,tgt,sp)
+  local best=math.huge for i=0,1200 do local p=B.position(o,dir*sp,bp.gravity,i/400) best=math.min(best,(p-tgt).Magnitude) end
+  out.bowTapMiss=best
+  local g0=B.solve(o,tgt,100,0); out.solveG0=g0 and g0.Z==g0.Z
+  out.aimSrc=string.find(IS.AimController.Source,"Ballistics.aimDir(def.proj, origin, target, speed",1,true)~=nil
+  local ic=game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source
+  out.noReticle=string.find(ic,"dot.Visible = false",1,true)~=nil and string.find(ic,"setMouseIcon(not centred)",1,true)==nil
+  out.crosshairUIOff=game:GetService("StarterGui").CrosshairUI:GetAttribute("CrosshairEnabled")==false
+  out.botDir=string.find(SSS.BotAI.Source,"Ballistics.botDir(def.proj",1,true)~=nil
+end)
+-- v196 touch aim + client error log
+pcall(function()
+  out.aimInput = IS:FindFirstChild("AimInput")~=nil and (pcall(require, IS.AimInput))
+  local ic=game:GetService("StarterPlayer").StarterPlayerScripts.ItemClient.Source
+  out.touchWired = string.find(ic,"aimInput = AimInput.new({",1,true)~=nil and string.find(ic,"if not touchOwned() then onDown() end",1,true)~=nil
+  out.acOverride = string.find(IS.AimController.Source,"function AimController.setOverride",1,true)~=nil
+  out.reporter = game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("ClientErrorReporter")~=nil and RS:FindFirstChild("ClientErrorReport")~=nil
+  local L = require(SSS.ClientErrorLog)
+  local fake = { UserId = -196, Name = "SmokeTest" }
+  local kept = 0
+  for i=1,25 do if L.add(fake, "smoke error "..i..string.rep("x",400), "trace", "Smoke", "touch") then kept += 1 end end
+  out.errLogKept = kept
+  local last = L.recent(1)[1]
+  out.errLogTrunc = last and #last.msg == 300
+  out.errLogN = #L.buffer
+  out.errGlobal = _G.SOPClientErrors ~= nil
+end)
+do -- v197: the 15 new items are in the pool with defs, short lines, ballistics for the 2 throws
+  local miss = {}
+  for _,id in {"Quill","Mitten","Sprinkler","Stapler","Frog","Tent","Corn","Shark","Ukulele","Tumbleweed","Lunchbox","Hairbrush","Panda","Radio","Owl"} do
+    local t = items:FindFirstChild(id)
+    if not t or not (Defs and Defs.Items[id]) or not Defs.ShortDesc[id] then table.insert(miss, id) end
+  end
+  out.v197miss = table.concat(miss, ",")
+  out.v197ball = Defs and Defs.Ballistics.Stapler ~= nil and Defs.Ballistics.Corn ~= nil and Defs.Items.Stapler.proj.gravity == 0 and Defs.Items.Corn.proj.gravity == 65
+  out.itemN = #items:GetChildren()
+  out.v197assets = IS.Assets:FindFirstChild("Owl") ~= nil and IS.Assets:FindFirstChild("Corn") ~= nil
+end
+do -- v198 perf checks (live)
+  local boxN, other, pcd = 0, 0, 0
+  for _,root in {IS.Assets, items} do
+    for _,d in root:GetDescendants() do
+      if d:IsA("MeshPart") then
+        if d.CollisionFidelity == Enum.CollisionFidelity.Box then boxN += 1 else other += 1 end
+      end
+    end
+  end
+  out.v198box = boxN out.v198notBox = other
+  -- a cloned asset still renders (has its mesh) and scales
+  local a = IS.Assets:FindFirstChild("Owl")
+  local okC, info = pcall(function()
+    local m = a:Clone() m.Parent = workspace m:ScaleTo(5)
+    local mp = m:FindFirstChildWhichIsA("MeshPart", true)
+    local r = tostring(mp.MeshContent.Uri or mp.MeshId) .. " size " .. tostring(mp.Size)
+    m:Destroy() return r
+  end)
+  out.v198clone = okC and info or ("ERR " .. tostring(info))
+  local signs, kids = 0, 0
+  for _,d in workspace.Arena:GetDescendants() do if d:IsA("SurfaceGui") and (d.Name == "BarrierSigns" or d.Name == "BarrierFlash") then signs += 1 kids += #d:GetChildren() if d.Enabled then kids += 1000 end end end
+  out.v198signs = signs .. " guis, " .. kids .. " children/enabled"
+  out.v198under = string.find(game:GetService("StarterGui").UnderwaterEffect.Source, "RunService.Heartbeat:Connect", 1, true) ~= nil
+  out.wsDesc = #workspace:GetDescendants()
+end
+return HttpService:JSONEncode(out)

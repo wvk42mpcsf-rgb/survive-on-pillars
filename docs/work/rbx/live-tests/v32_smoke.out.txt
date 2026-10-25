@@ -1,0 +1,6 @@
+COMPLETE None {"results": [32]}
+OUTPUT PlaceVersion 32
+OUTPUT receipt guard true
+OUTPUT KitAbilitySkin 4125
+OUTPUT DataSaveCore require true
+OUTPUT require SopUI true

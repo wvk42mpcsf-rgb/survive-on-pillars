@@ -1,0 +1,5 @@
+NEW ServerScriptService CombatUtil ModuleScript /home/user/tab/work/rbx/bugfix/v43/CombatUtil.lua
+REPLACE ServerScriptService.ItemHandler /home/user/tab/work/rbx/bugfix/v43/ItemHandler.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.ItemHandler.lua
+REPLACE ServerScriptService.KitAbilityHandler /home/user/tab/work/rbx/bugfix/v43/KitAbilityHandler.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.KitAbilityHandler.lua
+REPLACE ServerScriptService.KitHandler /home/user/tab/work/rbx/bugfix/v43/KitHandler.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.KitHandler.lua
+REPLACE ServerScriptService.RoundSystem /home/user/tab/work/rbx/bugfix/v43/RoundSystem.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.RoundSystem.lua

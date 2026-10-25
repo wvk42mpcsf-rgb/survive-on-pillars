@@ -1,0 +1,6 @@
+REPLACE StarterGui.BrainrotUI.RewardsView /home/user/tab/work/rbx/bugfix/v46/RewardsView.lua /home/user/tab/work/rbx/bugfix/v42src/StarterGui.BrainrotUI.RewardsView.lua
+REPLACE StarterPlayer.StarterPlayerScripts.LikeForRewardClient /home/user/tab/work/rbx/bugfix/v46/LikeForRewardClient.lua /home/user/tab/work/rbx/bugfix/v42src/StarterPlayer.StarterPlayerScripts.LikeForRewardClient.lua
+REPLACE ServerScriptService.LikeForRewardServer /home/user/tab/work/rbx/bugfix/v46/LikeForRewardServer.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.LikeForRewardServer.lua
+REPLACE StarterGui.DailyRewardsGUI.DailyView /home/user/tab/work/rbx/bugfix/v46/DailyView.lua /home/user/tab/work/rbx/bugfix/v42src/StarterGui.DailyRewardsGUI.DailyView.lua
+REPLACE StarterGui.HUD.DailyRewards.DailyRewardHandler /home/user/tab/work/rbx/bugfix/v46/DailyRewardHandler.lua /home/user/tab/work/rbx/bugfix/v42src/StarterGui.HUD.DailyRewards.DailyRewardHandler.lua
+DELETE ServerScriptService.KillStreakSystem

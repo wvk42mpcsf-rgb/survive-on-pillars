@@ -1,0 +1,4 @@
+Nguyen's cutscene refs Oct 24 8:30 AM (favorites: Anime Card Dice [ZPLACvpHk], not_m1nh [ZPLAX2jnL], Blovica [ZPLAXjRoc]; 'IronClad pretty good' - likely a Sol's RNG one).
+Files: <code>.mp4 + .info.json + _grid.jpg. Others: ZPLAXjXx4 (Sol's RNG glitch), ZPLACKVao, ZPLAXNHEa (Sol's RNG best cutscene).
+Takeaways vs ours: 1) full-screen 2D anime illustration panels (Kurumi portrait, eye close-up w clock iris, red spiral); 2) fast cuts 0.5-1s, in-your-face camera; 3) ONE colour saturates whole screen w heavy bloom; 4) dense VFX - streaks, slashes, huge particle explosion (Blovica); 5) reveal = glowing trading card, big rarity banner (GALACTIC), '1 in N'; 6) real character w custom animation (ground slam, face close-ups, flash to silhouette).
+Pitch sent 8:32: prototype CHRONOS only in this style (red/gold, 2D art panel, clock-iris eye, spiral + clock hands, fast cuts, particle burst, card reveal CELESTIAL '1 in 1000'); waiting for go.

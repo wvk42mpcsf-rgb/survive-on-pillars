@@ -1,0 +1,4 @@
+[   1.7s] submit 200 {"status":"IN_QUEUE","request_id":"01a16001-a18d-7141-863d-a5fcbc41f23b","response_url":"https://queue.fal.run/fal-ai/trellis/requests/01a16001-a18d-7141-863d-a5fcbc41f23b","status_url":"https://queue.fal.run/fal-ai/trellis/requests/01a16001-a18d-7141-863d-a5fcbc41f23b/status","cancel_url":"https://queue.fal.run/fal-ai/trellis/requests/01a16001-a18d-7141-863d-a5fcbc41f23b/cancel","logs":null,"metrics":{},"queue_position":0,"user_queue_position":0,"user_queued_count":1}
+[  84.2s] result 200 {"model_mesh":{"url":"https://v3b.fal.media/files/b/0aaf4f1f/Pmmas8AVREviuT0IpGSFB_model.glb","content_type":"model/gltf-binary","file_name":"model.glb","file_size":2527056},"timings":{"prepare":1.956000050995499e-05,"generation":5.591318530998251,"export":29.388100226999086}}
+[  84.8s] saved /home/user/tab/files/game/chronos-tds/explore/gen3d/trellismulti_model_mesh.glb 2527056
+[  84.8s] END

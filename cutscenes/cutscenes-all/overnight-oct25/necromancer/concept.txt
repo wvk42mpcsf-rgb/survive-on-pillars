@@ -1,0 +1,49 @@
+NECROMANCER — "KILL FEED"   (mockup cutscene v1, 19.8 s, 1280x720 30 fps)
+Blessing: Necromancer (MYTHICAL). In-game: passive — every player death gives him a charge (max 8); active — raises skeletons that claw up out of the
+ground in a green summoning circle and BONE-LEAP across gaps to hunt enemies.
+
+PLOT (setup -> turn -> payoff)
+A still figure (the grey dummy, dark against the light) stands on a hill in front of a giant engraved moon. In the corner a Roblox-style kill feed ticks: "noob_master69 fell",
+"xX_Slayer_Xx fell"... Each name peels off the feed as green soul particles and flies into the orb in his raised hand; his 8 skull charges light up
+one by one (his real passive). "You let them fall." He slams the orb into the earth: a summoning circle burns open, bony hands claw out of the ground and
+EIGHT skeletons rise — each one wearing the name of a player from the kill feed. "I let them RISE." (the letters rise out of the ground too).
+Then they bone-leap straight at the camera one after another (his real ability). Payoff: NECROMANCER, the army behind him, eyes glowing in the dark.
+Only makes sense for Necromancer: the deaths of other players ARE his power — the kill feed literally becomes his army.
+
+PALETTE / LOOK
+Deep violet-black night, pale engraved moon + fog bands for value contrast (readable, not muddy), bone-ivory skeletons, ONE glow = soul green
+(80,255,140, the same green as the in-game ability). The moon slowly turns green after the slam.
+Fonts: Pirata One (the lines), New Rocker (RISE + title), Oswald (kill feed UI). All free/OFL.
+Voice: "You let them fall." / "I let them... rise." (synthesized voice, pitched down + reverb). Music/SFX synthesized: wind, drone, choir pad,
+ascending bells per soul (builds like Chronos' ticks), bone clacks, impacts.
+
+BEATS (timestamps)
+0.0  fade in: moon, stars, fog drifting, his silhouette against the moon (parallax: moon, far hills + dead trees, ground + graves, front fog);
+     the camera slowly pushes in on him through the whole kill-feed section (the UI stays fixed on top, like a real HUD)
+1.2-5.85  8 kill-feed entries slide in (each faster than the last) with a UI tick; ~0.4 s later each name dissolves into green particles that arc
+          into the orb in his hand; each arrival = a rising bell + a skull charge lights up; orb grows; he lifts it overhead
+7.35 "You let them fall." letters drop into place + voice; feed fades
+9.35 letters fall away; 9.4 wind-up; 9.78 SLAM: orb into the ground, the 8 charges are spent, green shock rings, camera snaps back out,
+     summoning circle draws itself (rings, star, runes)
+10.1-10.6 four bony hands burst up close to camera; 10.3-11.6 eight bone-white dummy skeletons rise out of the ground (green eyes), name tags fade in
+11.25 "I let them" rises out of the ground; 11.95 "RISE." huge, green, on the voice's word
+13.2 they crouch; 13.45-15.3 one after another they pounce at the camera (arms out, green outline + ghost trail)
+15.35 the last one hits the lens: bone burst + 2-frame green flash -> reveal
+15.4-19.8 the army flanks him in perspective, extra eyes blinking in the dark, circle burning; 15.85 NECROMANCER + 2 light sweeps; MYTHICAL pink tag; fade out
+
+HOW IT PORTS TO ROBLOX (ScreenGui, no new 3D)
+- Layers as ImageLabels with slow parallax offsets: sky gradient, moon line-art, far hills, ground + graves, 2 fog strips (scrolling textures).
+- Kill feed: real Frames/TextLabels (UICorner, accent bar, skull ImageLabel) — it's literally UI; souls = ~60 small ImageLabels tweened on a bezier.
+- Necromancer + skeletons: ViewportFrames with the R6 dummy (skeletons = the dummy recolored bone-white like the in-game skeletons, face decal with
+  green eyes); rising = a ViewportFrame inside a ClipsDescendants frame whose bottom edge is the ground line.
+- Summoning circle: one line-art image, squashed (Size Y 0.24), rotating; hands = 8-frame curl flipbook.
+- Text: TextLabels with the fonts above; "rise out of the ground" = TextLabel inside a ClipsDescendants frame.
+
+
+== v2 (Oct 25, 05:50Z) ==
+Rebuilt as a ScreenGui layer scene: the video is played back from port/layers.json, so what you see is what the game will draw.
+Fixes: opening has motion from frame 1 (crane-down + push-in, parallax pan, clouds crossing the moon, two fog layers at different
+speeds, drifting soul motes, souls streaking from the feed to his hand); kill feed ~1.5x bigger, names stay readable (they dim as
+the soul leaves); "You let them fall." 96 px, "I let them RISE." on one line (84/190 px) over a dark backing; 11-12 s decluttered
+(2 hands instead of 4, sink by 11.4 s, name tags gone before the line, circle dims); skeletons are new clean line-art R6 skeletons
+in 6 poses with depth (size, haze, parallax) and a clean close-up skeleton for the final pounce. Port pack: port/ (PORT-NOTES.md).

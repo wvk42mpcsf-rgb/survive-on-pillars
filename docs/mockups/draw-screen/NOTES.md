@@ -1,0 +1,7 @@
+# v333 DRAW screen — preview state (worker 6416dcfd, Oct 19 01:45Z). PREVIEW ONLY, nothing built into an rbxl.
+Draft scripts: /home/user/tab/work/v333draft/StarterPlayer.StarterPlayerScripts.RoundPodium.lua (+ WinScreenV2.lua, from worker 54a19786: skips its grey draw card).
+Changes by 6416dcfd on the draft: names always fit (shrink to >= ~8 px on screen, then cut with "..."), phones get a bigger box (scale 0.00205*vp.Y, 0.45..1.15),
+the box drops below Roblox's player list on narrow PC windows (800x600), 0 survivors = "EVERYONE WENT OUT TOGETHER" with no count line; scale is fitted before cards are built.
+Probe (dumps only): /home/user/tab/tasks/bf834b25-7b82-4c98-9e6a-a81fb39ba5da/w/v333/probe_draw6416.luau <place> <outdir> <draft> <devs pc,hd,phone,se,sq> <counts>. Render: /home/user/tab/tasks/6416dcfd-b65d-4eb8-8aac-577ec54421ab/w/rend.py (system python3, playwright).
+Fit check: 60/60 OK (FIT-CHECK.txt). Backdrops: real-client frames (alt SOP_Tester8): 800x600 = full frame with real HUD at 1:1; the 16:9/phone ones are a zoomed 3D-scene crop (no HUD) because the client window is 800x600.
+BUILD (v333, after grip v332 is live; base = surviveonpillars-TEST-v332backup.rbxl): replace RoundPodium + WinScreenV2 with the draft, tests: draw 0/1/2/8/12/24 survivors + non-draw podium unchanged + WinScreen non-draw unchanged; update old podium-draw tests ("last two share #1"). RoundSystem untouched.

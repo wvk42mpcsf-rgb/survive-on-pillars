@@ -1,0 +1,4 @@
+REPLACE ServerScriptService.BotManager bugfix/v63/src/ServerScriptService.BotManager.lua bugfix/v63/old/ServerScriptService.BotManager.lua
+REPLACE StarterGui.SpectateGUI.SpectateController bugfix/v63/src/StarterGui.SpectateGUI.SpectateController.lua bugfix/v63/old/StarterGui.SpectateGUI.SpectateController.lua
+NEW ServerScriptService BotNames ModuleScript bugfix/v63/src/ServerScriptService.BotNames.lua
+NEW ServerScriptService BotAvatars ModuleScript bugfix/v63/src/ServerScriptService.BotAvatars.lua

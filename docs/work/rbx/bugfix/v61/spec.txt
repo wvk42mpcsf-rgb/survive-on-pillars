@@ -1,0 +1,8 @@
+REPLACE ServerScriptService.BotAI bugfix/v61/src/ServerScriptService.BotAI.lua bugfix/v61/old/ServerScriptService.BotAI.lua
+REPLACE ServerScriptService.ItemHandler bugfix/v61/src/ServerScriptService.ItemHandler.lua bugfix/v61/old/ServerScriptService.ItemHandler.lua
+REPLACE ServerScriptService.KnockTag bugfix/v61/src/ServerScriptService.KnockTag.lua bugfix/v61/old/ServerScriptService.KnockTag.lua
+REPLACE ServerScriptService.ItemCap bugfix/v61/src/ServerScriptService.ItemCap.lua bugfix/v61/old/ServerScriptService.ItemCap.lua
+REPLACE ServerScriptService.RoundSystem bugfix/v61/src/ServerScriptService.RoundSystem.lua bugfix/v61/old/ServerScriptService.RoundSystem.lua
+REPLACE ServerScriptService.CenterLootSpawner bugfix/v61/src/ServerScriptService.CenterLootSpawner.lua bugfix/v61/old/ServerScriptService.CenterLootSpawner.lua
+REPLACE ServerScriptService.BotManager bugfix/v61/src/ServerScriptService.BotManager.lua bugfix/v61/old/ServerScriptService.BotManager.lua
+NEW ServerScriptService BotBackpack ModuleScript bugfix/v61/src/ServerScriptService.BotBackpack.lua

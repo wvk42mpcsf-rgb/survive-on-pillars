@@ -1,0 +1,6 @@
+COMPLETE None {"results": [26]}
+OUTPUT PlaceVersion 26
+OUTPUT LocalScript BuilderLegacy disabled 36977
+OUTPUT LocalScript RollView enabled 19865
+OUTPUT require SopUI true 
+OUTPUT ShopProducts true 2025806325 2026568299

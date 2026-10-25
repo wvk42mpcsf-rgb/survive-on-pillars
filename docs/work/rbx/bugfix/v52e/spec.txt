@@ -1,0 +1,1 @@
+REPLACE StarterGui.HUD.HudSkin /home/user/tab/work/rbx/bugfix/v52e/src/HudSkin.lua /home/user/tab/work/rbx/bugfix/v52e/HudSkin.old.lua

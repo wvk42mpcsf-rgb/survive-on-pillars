@@ -1,0 +1,43 @@
+state=COMPLETE error=None results={"results": [13]}
+[OUTPUT] 2026-10-10T04:20:12.681Z PlaceVersion 13 PlaceId 124238640493920 GameId 10770059892 JobId 279d874f-d941-41e5-b0f0-d2a852f0ec36
+[OUTPUT] 2026-10-10T04:20:12.681Z IsServer true IsStudio false IsRunning false
+[OUTPUT] 2026-10-10T04:20:12.681Z players 0
+[OUTPUT] 2026-10-10T04:20:12.682Z script GlobalLuckService ModuleScript @ ServerScriptService.GlobalLuckService 
+[OUTPUT] 2026-10-10T04:20:12.682Z script GlobalLuck Script @ ServerScriptService.GlobalLuck Enabled=true
+[OUTPUT] 2026-10-10T04:20:12.683Z script ShopService ModuleScript @ ReplicatedStorage.ShopService 
+[OUTPUT] 2026-10-10T04:20:12.683Z script ShopConfig ModuleScript @ ReplicatedStorage.ShopConfig 
+[OUTPUT] 2026-10-10T04:20:12.683Z script ShopProducts ModuleScript @ ReplicatedStorage.ShopProducts 
+[OUTPUT] 2026-10-10T04:20:12.684Z script KitHandler Script @ ServerScriptService.KitHandler Enabled=true
+[OUTPUT] 2026-10-10T04:20:12.684Z script RoundSystem Script @ ServerScriptService.RoundSystem Enabled=true
+[OUTPUT] 2026-10-10T04:20:12.684Z script LeaderboardManager Script @ ServerScriptService.LeaderboardManager Enabled=true
+[OUTPUT] 2026-10-10T04:20:12.684Z script ShopView ModuleScript @ StarterGui.ShopGui.ShopView 
+[OUTPUT] 2026-10-10T04:20:12.685Z script ShopController LocalScript @ StarterGui.ShopGui.ShopController Enabled=true
+[OUTPUT] 2026-10-10T04:20:12.685Z script ShopHud ModuleScript @ StarterGui.ShopGui.ShopHud 
+[OUTPUT] 2026-10-10T04:20:12.685Z script ShopFX ModuleScript @ StarterGui.ShopGui.ShopFX 
+[OUTPUT] 2026-10-10T04:20:12.685Z script ShopRewardFX ModuleScript @ StarterGui.ShopGui.ShopRewardFX 
+[OUTPUT] 2026-10-10T04:20:12.686Z script LobbyHUDVisibility LocalScript @ StarterGui.HUD.LobbyHUDVisibility Enabled=true
+[OUTPUT] 2026-10-10T04:20:12.686Z script DataManager Script @ ServerScriptService.DataManager Enabled=true
+[OUTPUT] 2026-10-10T04:20:12.686Z script CodesServer Script @ ServerScriptService.CodesServer Enabled=true
+[OUTPUT] 2026-10-10T04:20:12.686Z RS.GlobalLuckEndsAt NumberValue 0
+[OUTPUT] 2026-10-10T04:20:12.686Z RS.ShopRewardGranted RemoteEvent
+[OUTPUT] 2026-10-10T04:20:12.686Z workspace attr GlobalLuck2x nil GlobalLuckEndsAt nil GlobalLuckOwner nil
+[OUTPUT] 2026-10-10T04:20:12.686Z workspace.GlobalLuck2x child nil nil
+[OUTPUT] 2026-10-10T04:20:12.687Z require ShopConfig true 
+[OUTPUT] 2026-10-10T04:20:12.687Z PreviewIgnoreOwnership true LobbyOnly true
+[OUTPUT] 2026-10-10T04:20:12.687Z GlobalLuck.PollSeconds 30
+[OUTPUT] 2026-10-10T04:20:12.687Z GlobalLuck.Seconds 3600
+[OUTPUT] 2026-10-10T04:20:12.687Z GlobalLuck.Topic GlobalLuck
+[OUTPUT] 2026-10-10T04:20:12.687Z GlobalLuck.LegacyPassGivesServerLuck false
+[OUTPUT] 2026-10-10T04:20:12.687Z GlobalLuck.ProductKey Global2xLuck1h
+[OUTPUT] 2026-10-10T04:20:12.687Z GlobalLuck.MemoryMap GlobalLuck
+[OUTPUT] 2026-10-10T04:20:12.687Z GlobalLuck.MemoryKey GlobalLuckEnd
+[OUTPUT] 2026-10-10T04:20:12.687Z HideHudWhenOpen HUD/Icons, HUD/CurrencyContainer, HUD/DailyRewardsButton, HUD/IndexButton, HUD/Icon, QuestsGUI/Container, @PlayerList
+[OUTPUT] 2026-10-10T04:20:12.687Z Products.Global2xLuck1h.price 2499
+[OUTPUT] 2026-10-10T04:20:12.687Z Products.Global2xLuck1h.type globalluck
+[OUTPUT] 2026-10-10T04:20:12.687Z Products.Global2xLuck1h.seconds 3600
+[OUTPUT] 2026-10-10T04:20:12.687Z Products.Global2xLuck1h.productId 3717583297
+[OUTPUT] 2026-10-10T04:20:12.687Z getByProductId(3717583297) Global2xLuck1h globalluck 3600
+[OUTPUT] 2026-10-10T04:20:12.687Z require GlobalLuckService true endsAt=0 active=false
+[OUTPUT] 2026-10-10T04:20:12.687Z now 1791606012 ServerTimeNow 1791606012.687572
+[OUTPUT] 2026-10-10T04:20:12.687Z LOGHISTORY count 1
+[OUTPUT] 2026-10-10T04:20:12.687Z LOG Enum.MessageType.MessageInfo 1791606012.261 Configuring as custom script execution server!

@@ -1,0 +1,52 @@
+Applies to SeraphR6-v2 (Tripo-sculpt body on R6 + our wings/halo). Textures: SeraphR6-v2-textures/C_<part>.png.
+
+SERAPH R6 — how the glow is done in Roblox (for the v69 rig step)
+
+Parts (all MeshParts welded into the Seraph rig in ServerStorage.KitRigs, same layout as Kangaroo/Tank: invisible R6 Parts + Skin_<part> MeshParts centred on them):
+- Skin_Head / Skin_Torso / Skin_Left Arm / Skin_Right Arm / Skin_Left Leg / Skin_Right Leg: SmoothPlastic, TextureID = C_<part>.png (1024). Skirt is part of Skin_Torso (short flared, ends ~0.2 studs below the hip line so legs can swing).
+- Wing_R / Wing_L: separate MeshParts, SmoothPlastic, TextureID C_WingR/C_WingL.png, WeldConstraint to Torso at the offsets in SeraphR6-v2-accessory-offsets.json (Roblox axes). CanCollide=false, Massless=true, CanQuery=false, CastShadow=true.
+- WingGlow_R / WingGlow_L: thin shell just outside the long flight feathers. Material=Neon, Color=255,248,230, Transparency=0.35, no texture, CastShadow=false, Massless, CanCollide=false. With Bloom it reads as the white glow along the wing edges.
+- Halo: MeshPart, Material=Neon, Color=255,214,110, welded to Head (offset in the json). CastShadow=false.
+Light + effects (all on the rig, so they come with the morph):
+- PointLight in Torso: Color 255,238,200, Brightness 1.5, Range 14, Shadows=false (the warm "holy aura" on the floor and nearby players).
+- PointLight in Halo: Color 255,220,140, Brightness 1, Range 6.
+- ParticleEmitter "Sparkles" on an Attachment in Torso: Texture = a sparkle/star decal (Roblox library sparkle, free), LightEmission 1, Color 255,240,190 -> 255,255,255, Size 0.15->0, Rate 12, Lifetime 1.2-2, Speed 0.5-1.5, SpreadAngle 180,180, Transparency 0->1, LockedToPart false.
+- ParticleEmitter "Feathers" on Attachments at the wing tips: white feather decal, Rate 1.5, Lifetime 2.5-3.5, Acceleration 0,-1.5,0, RotSpeed -60..60, Size 0.35, LightEmission 0.3 (slow drifting feathers).
+- Optional: Attachments in each hand with a tiny PointLight (Range 3) for the glowing palms in the concept.
+- Bloom: Lighting.Bloom (or a client-side BloomEffect added when the local player wears Seraph): Intensity 0.6-1, Size 24, Threshold 0.85. Neon parts glow only where Bloom/neon rendering is on; phones on low graphics show the Neon colour without halo, which still looks fine.
+Notes:
+- All effects are cosmetic and cheap (2 lights, 2 emitters per Seraph). If many Seraphs are in one server, the PointLight count is the main cost; Range 14 is fine.
+- Wings sit on the Torso, not the arms, so they don't swing when walking. They can get an idle "breathing" flap later by tweening the weld C0 a few degrees.
+
+
+=== v4 changes (SeraphR6-v4.*, offsets in SeraphR6-v4-accessory-offsets.json) ===
+- Halo: new flat torus (outer diameter 1.24, tube 0.12), NO rotation, centred over the skull (Head offset -0.095, 1.36, 0.735 in the json's convention). Material=Neon, Color=255,214,110, CastShadow=false, Massless, CanCollide=false, WeldConstraint to Head. Keep the PointLight in it.
+- Wings: Wing_R / Wing_L are new MeshParts built from ~115 individual 3D feathers each (5 layers), ~10k tris each, texture C_WingR/C_WingL.png (white feather shading, darker at the roots for depth). SmoothPlastic, Color white, CastShadow=true, Massless, CanCollide=false, CanQuery=false, WeldConstraint to Torso at the json offsets.
+- WingGlow_R / WingGlow_L are DROPPED in v4 (a glow shell flattened the feather depth). Wing glow now = Bloom + a 'Feathers' ParticleEmitter (white feather decal, Rate 2, Lifetime 3, slow fall) and the Sparkles emitter on an Attachment near each wing's upper edge.
+
+
+=== v5 UPDATE (SeraphR6-v5.*) — supersedes the wing/halo lines above ===
+- Wing_R / Wing_L: MeshParts from SeraphR6-v5.fbx (WingR/WingL, ~5.7k tris each), welded to Torso at SeraphR6-v5-accessory-offsets.json.
+  Add a SurfaceAppearance: ColorMap = C_Wing.png (bright white feathers, alpha cut-out silhouette), NormalMap = N_Wing.png, AlphaMode = Transparency.
+  MeshPart: DoubleSided = true, Color 255,255,255, Material SmoothPlastic, CastShadow = false (keeps them bright), Massless, CanCollide/CanQuery/CanTouch = false.
+  Both wings use the same two images (the left wing is a mirrored copy with the same UVs).
+- Wing glow edge: a Highlight on each wing (Adornee = wing, FillTransparency 0.9, FillColor white, OutlineColor 255,255,255, OutlineTransparency 0.35, DepthMode Occluded) + Lighting.Bloom (Intensity 0.6-0.8, Size 30, Threshold 0.9). Feathers stay readable; edges glow white. (The old v2-v4 Neon glow shells are dropped.)
+- Halo: Neon, Color 255,217,102 (warm golden yellow like her hair). If Neon washes it toward white in game, use 255,200,70. PointLight in Halo Color 255,214,120, Brightness 1, Range 6.
+- Body: C_Torso / C_LeftArm / C_RightArm / C_LeftLeg / C_RightLeg in SeraphR6-v5-textures are brightened (white cloth only; gold, skin, hair untouched). C_Head unchanged from v4.
+
+
+=== v6 UPDATE (SeraphR6-v6.*) — supersedes the v5 WING lines (halo + body same as v5) ===
+- Wing_R / Wing_L: MeshParts from SeraphR6-v6.fbx (~8.6k tris each), ~360 individual 3D feather blades per wing, OPAQUE (no alpha, no SurfaceAppearance needed).
+  TextureID = C_Wing.png (feather detail atlas, both wings share it), Color 255,255,255, SmoothPlastic, DoubleSided = true (blades are single-sided cards), CastShadow = false, Massless, CanCollide/CanQuery/CanTouch = false. Weld to Torso at SeraphR6-v6-accessory-offsets.json.
+- Glow: Highlight per wing (FillTransparency 0.9, OutlineColor white, OutlineTransparency 0.35) + Bloom (Intensity 0.6-0.8, Size 30, Threshold 0.9).
+
+
+=== v8 WINGS (soft feathers, alpha) ===
+Files: SeraphR6-v8.fbx / SeraphR6-v8-OBJ.zip, texture SeraphR6-v8-textures/C_Wing.png (1024x1024 RGBA), offsets SeraphR6-v8-accessory-offsets.json.
+WingR / WingL are ~320 feather cards each (~9.4k tris). The soft feather shapes (wispy barbs, frayed edges, splits, rounded-pointed tips) live in the ALPHA channel of C_Wing.png, so the alpha MUST be used.
+What to use: put a SurfaceAppearance inside each wing MeshPart: ColorMap = C_Wing.png, AlphaMode = Transparency. MeshPart: Color 255,255,255, Material SmoothPlastic, DoubleSided = true, CastShadow = false, Massless, CanCollide/CanQuery/CanTouch off. (Plain MeshPart.TextureID would also carry PNG alpha, but SurfaceAppearance is the one used/recommended here.)
+Known Roblox caveat: overlapping alpha cards inside one mesh can sort imperfectly at some angles; the feather bodies are fully opaque in the texture and only the edges/fringes are see-through, so any sorting glitch stays at the fringes. Do NOT use AlphaMode = Overlay (it fills the transparent areas with the part colour, so the cards would show as white rectangles).
+Glow unchanged: Highlight per wing (OutlineColor white, OutlineTransparency 0.35, FillTransparency 0.9) + Bloom.
+
+
+v9 (Oct 11): wings rebuilt (new concept-traced angel-wing shape, bent/cupped feather cards with raised shafts over a thick lens core, ~11.9k tris per wing). Same setup as v8: SurfaceAppearance on WingR/WingL with ColorMap = SeraphR6-v9-textures/C_Wing.png, AlphaMode = Transparency, DoubleSided = true, CastShadow = false; offsets in SeraphR6-v9-accessory-offsets.json. Glow unchanged (Highlight per wing + Bloom, Neon halo, PointLight, sparkles).

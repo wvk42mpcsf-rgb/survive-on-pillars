@@ -1,0 +1,4 @@
+NEW ServerScriptService AbilityFX Script bugfix/v57/src/AbilityFX.lua
+REPLACE ServerScriptService.KitAbilityHandler bugfix/v57/src/KitAbilityHandler.lua bugfix/v57/old/KitAbilityHandler.lua
+REPLACE ServerScriptService.PassiveKits bugfix/v57/src/PassiveKits.lua bugfix/v57/old/PassiveKits.lua
+REPLACE StarterPlayer.StarterPlayerScripts.AbilityFeel bugfix/v57/src/AbilityFeel.lua bugfix/v57/old/AbilityFeel.lua

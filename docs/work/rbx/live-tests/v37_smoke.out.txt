@@ -1,0 +1,6 @@
+COMPLETE None {"results": [37]}
+OUTPUT PlaceVersion 37
+OUTPUT RollView v37 true true noFree true
+OUTPUT RollViewV36 kept disabled true
+OUTPUT ClaimDailyRoll server code still there true
+OUTPUT require SopUI true

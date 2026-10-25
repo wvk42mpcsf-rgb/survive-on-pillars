@@ -1,0 +1,46 @@
+# SOP fix pass, Oct 23 2026 (task da1df752): Part 1 fixes + Part 2 sweep
+
+**Live: v428 PRIVATE** (md5 f195ed27). Every publish was downloaded back, byte-identical, and the universe still reads PRIVATE. NEWSOP, the gamepass and real player data were not touched. Alt SOP_Tester8's equipped blessing is back to Berserker.
+- **v427** (13:37Z): all 9 sweep bugs. Rollback: `surviveonpillars-TEST-pre-v427.rbxl` (= v426, md5 eec9a774), or `ServerStorage.SOPv427_Removed` (v426 copies of the 6 changed scripts).
+- **v428** (14:20Z): one Part 2 UI fix (kill feed cut off long names). Rollback: `surviveonpillars-TEST-pre-v428.rbxl` (= v427), or `ServerStorage.SOPv428_Removed`.
+- Locked scripts (Shop, DataSaveCore, DataManager, Battle Pass, purchase logic, RollView, KitAbilityUI/SOPActionHUD, CenterLootSpawner, WaterDeath/WaterImmune/WaterFX, RoundSystem, PillarCollapse + KitAbilityHandler/KitManager/ItemHandler/CombatUtil/Bot*): **153 byte-identical** (w/smoke_v427.luau 1920/0, w/smoke_v428.luau 1914/0).
+- Regression harnesses on v427: loot 31/0, spectate 16/0, orb 20/0; v409_v411 has the same 2 known fails as v426 (Kangaroo texture count).
+- Changelog: SOP-TEST-CHANGELOG.md (v427, v428). Local copy surviveonpillars-TEST.rbxl = v428.
+
+## Part 1: the 9 sweep bugs
+
+| # | Bug | Status | Evidence |
+|---|-----|--------|----------|
+| 1 | Berserker leap lands beside the pillar, slides off, drowns (BAD) | **FIXED v427.** Picks the spot just short of the target, pulls it 3 studs in toward the top's centre, keeps it at least 6 studs in from the edge, and confirms by ray that it's the same pillar at the same height. Falls back to the target's own spot. | **Cloud, live arena:** 386 target spots on every pillar pair; v426 landed off the top in 15 and on the lip (<3 studs) in many more; v427 put all 386 on top, at least 4.8 studs from the edge (w/cl_land.luau / .out). **Real client:** 14 min on v427, about 15 leaps, all landed on top, 0 slid off. Clip: evidence/1-berserker-leap-lands-on-top-v427.mp4 (3 leaps). His 2 deaths that session weren't leaps: his own pillar collapsed at 99% water, and once he got teleported next to another pillar (looks like a bot's Swap Blaster). |
+| 2 | Hot Potato can't throw back a returned bomb (BAD) | **FIXED v427, server-side only** (locked HUD untouched). While a Hot Potato holds a bomb, the server tells his button it's ready, so Q/BLESSING reaches the server's existing throw path. When the bomb leaves his hands (throw, touch pass or blast), his real remaining cooldown comes back. | **Cloud logic** (w/cl_hp.luau / .out, real HotPotatoServer code with a stand-in player): bomb comes back → "ready" sent → press throws it → real cooldown (13.8 s) sent back. v426 sent nothing, so the button stayed locked. **Real client:** not captured. 13 min as Hot Potato and nobody ever came within 15 studs ("No one in range!" the whole time), so no bomb came back. Same known 15-stud range issue. |
+| 3 | Berserker leaps onto a collapsing pillar (BAD) | **FIXED v427.** Skips targets whose pillar is SOPCollapsing/SOPCollapsed. | **Cloud:** with Outer2 collapsing he picks the target on Outer12; with both collapsing, no leap (v426 still leapt); with only Outer12 collapsing he picks Outer2. **Real client:** no leap happened to go at a shaking pillar, and I couldn't make one happen on purpose. |
+| B | Bomb banner keeps counting during a Chronos freeze | **FIXED v427.** During a freeze the server puts the paused seconds in HPBombLeft and keeps HPBombUntil in step with the real fuse; HotPotatoClient shows HPBombLeft. | **Cloud:** during a 3 s freeze the banner held at 6.99, and after it read 6.57 against a real fuse of 6.60. v426: 4.45, then 4.04 against 6.60. |
+| G | HP button flashes "ready" after throwing someone else's bomb | **FIXED v427** (that send is gone; the throw sends his real cooldown) | **Cloud:** v427 sends 14.92 s, v426 sent 0.05 |
+| F | Berserker missing his own cast sound + camera kick | **FIXED v427.** His first RAGE message is now a normal cast message, so SOPKitSoundFeel plays his set and kick. | Code check (SOPKitSoundFeel returned early whenever that flag was true). The client run had no audio capture. |
+| 1-old | "DROWNED!" hidden under "ELIMINATED!" | **FIXED v427, outside the locked scripts:** KnockoffFX notes when it pops your DROWNED!; RoundUILocalScript holds ELIMINATED! until about 1.25 s after it, the way knock-offs already work. A draw or the round's result card in that gap takes its place. | Compiles, smoke OK. **Not seen in the client:** a drown that ends the round can't be staged on demand. |
+| 2-old | White Free Rolls menu | **FIXED v427:** BrainrotUI got a byte-identical copy of the DarkSkin script the other 7 menus use. RewardsView untouched. | Real client: evidence/5-free-rolls-menu-dark-v427.jpg (dark panel; the gold gift stays as the art) |
+| 4-old | "Temporal Stasi" cut off on phones | **FIXED v427:** the ability chip text shrinks to fit (BlessingsView) | Real client at 844x390: evidence/6-phone-blessings-temporal-stasis-fits-v427.jpg + chip zoom |
+
+Left as-is (Nguyen's call): the bomb still passes by touch during a freeze; blessings can still target an invisible Phantom; Chronos freezing Berserker mid-leap is still a risk. The previous sweep's cloud test already showed he drops when frozen mid-air. Not changed, not re-tested.
+
+## Part 2: sweep findings (real client, live v427, Swimmer, about 14 min + PC/phone UI), worst first
+
+1. **Swimmer stays under the surface, then drowns when the water meter runs out (BAD, gameplay).** After falling in, he swam forward under the surface (the swim animation plays: strokes and body roll) and never came up, and about 10 s later it was DROWNED!. I only held W in that window; he died before my space-to-surface test, so "jump doesn't get him out" is Nguyen's report (10:16 AM), not something I saw. Clip: evidence/P2-1-swimmer-cannot-surface-drowns.mp4. A separate worker (08451e8e, Swimmer Water Dash) is building the fix. I did **not** touch it.
+2. **Kill feed cut off long usernames on phones (BAD-ish UI): FIXED v428.** "TheAbdlfK_3202277623 was knocked off by" lost the killer's name (3 lines at minimum text size, the 3rd clipped). Any plain word over 14 letters now shows as its first 12 + "..". Before: evidence/P2-8-phone-killfeed-name-cut-FIXED-v428.jpg. The fix isn't seen in the client yet (a long-named knock-off can't be staged); checked with a lune unit test.
+3. **Swimmer model: headband pokes out past the side of the head** (flat band with a hard edge; front view). Fix: refit the band ring to the head or scale it in about 10%. evidence/P2-3-swimmer-front-headband-floats.jpg, back zoom P2-4. Also, close up the hair edge reads noisy/fringed and the back print looks smeared. A visual polish item, not broken.
+4. **Items: a few holds look awkward (minor, visual):**
+   - The purple-and-gold horn item is held low at the hip, pointing down and back across the leg (P2-5). Fix: raise the grip to hand height and point it forward like the blasters.
+   - The green fan is held flat and sideways at hip height, so it spreads across the body (P2-7). Fix: rotate about 90° so it stands upright in front of the hand.
+   - An item stays in his hand while Swimmer swims, poking out at his hip (in P2-1). Fix: holster items in the water, or hide the tool while the humanoid is Swimming.
+   - Looked fine: Banana (held by the stem, throws), Swap Blaster (upright in hand, swap works), Firework Rocket, green jar, Longbow (left hand, at the side), Slam Hammer. Clip of holds + uses at 2x: evidence/P2-2-items-hold-and-use-2x.mp4. Not seen this session (the loot never gave them): Shield, Fireball, Hookshot, Phoenix Feather, Launch Pad, Black Hole Bomb, Freeze Ray, Comet Gauntlet, Rubber Ball.
+5. **The People/Wins/Coins leaderboard panel sits over the top-right**, covering the "Starting in" banner edge, the podium card's corner and some toasts (P2-9). It was open on every join. Fix: start it collapsed, or move it below the top bar.
+6. **Kill cam and kill feed name the same knock-off differently** ("KNOCKED OFF BY Ethan" vs "was knocked off by iris2025!!", P2-10). Probably a bot's display name vs its username; unverified. Fix: use one name source in both.
+7. **"No one in range!" toast sits flush against the right edge of the screen** (P2-11). It's in KitAbilityUI (locked), so it's reported only.
+8. Phone (844x390): Roblox's own chat panel (bots chatting) covers part of the bottom-centre Spectate button area (P2-8). That's Roblox's chat, not ours; reported only.
+
+Script errors: 0 game-script errors or warnings in the client logs of the HP and Swimmer sessions (w/client_fx427_hp.log, client_fx427_sw.log; only this test client's own shader/texture/wrap-deformer lines). The Berserker session's client log was overwritten by the next launch before I copied it.
+
+## Files
+- w/STATE.md (timeline), w/src/*.lua (patched sources), w/apply_v427.luau, w/apply_v428.luau, w/smoke_v427.luau, w/smoke_v428.luau, w/cl_land.luau(.out), w/cl_hp.luau(.out), drivers drv_bz.py / drv_hp.py, shots_bz/, shots_p2/, client logs.
+- Recordings: /home/user/tab/work/realclient/runs/fx427_bz, fx427_hp, fx427_sw (rec.mp4).
+- DONE.txt written at the end, so the Swimmer Dash worker can use the real client and publish.

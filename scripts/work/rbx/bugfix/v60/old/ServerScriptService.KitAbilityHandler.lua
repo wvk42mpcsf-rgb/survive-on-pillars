@@ -1,0 +1,330 @@
+-- KitAbilityHandler — server-authoritative kit abilities.
+-- Abilities are DATA-DRIVEN: each entry in ReplicatedStorage.KitAbilities has a "kind"
+-- (jump/speed/invis/glide/shield/knock/pull/slow/buff) and the handler dispatches on it.
+-- Adding a new kit ability = add a data entry (no code change needed for existing kinds).
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local SSS = game:GetService("ServerScriptService")
+local Debris = game:GetService("Debris")
+
+local AntiCheat = require(SSS:WaitForChild("AntiCheat", 5))
+local KitManager = require(SSS:WaitForChild("KitManager", 10))
+local KitAbilities = require(RS:WaitForChild("KitAbilities", 10))
+local AirWalk = require(SSS:WaitForChild("AirWalk", 10))
+local KnockTag = require(SSS:WaitForChild("KnockTag", 10))
+local CombatUtil = require(SSS:WaitForChild("CombatUtil", 10)) -- v43: abilities hit bots too
+
+local remote = RS:FindFirstChild("UseKitAbility")
+if not remote then
+	remote = Instance.new("RemoteEvent")
+	remote.Name = "UseKitAbility"
+	remote.Parent = RS
+end
+
+-- Grappling (Web Shooter) --
+local GrappleMain = nil
+pcall(function()
+	local gs = workspace:WaitForChild("GrapplingSystem", 5)
+	GrappleMain = require(gs:WaitForChild("grappleMain", 5))
+end)
+
+local activeGrapples = {} -- [player] = grapple instance (legacy; swing is client-side now)
+
+-- dedicated remote: tells the firing client to start its local swing
+local grappleRemote = RS:FindFirstChild("GrappleStart")
+if not grappleRemote then
+	grappleRemote = Instance.new("RemoteEvent")
+	grappleRemote.Name = "GrappleStart"
+	grappleRemote.Parent = RS
+end
+
+local lastUse = {}
+local function getRoot(player)
+	local char = player.Character
+	return char and char:FindFirstChild("HumanoidRootPart"), char
+end
+local function impulse(part, vel)
+	local bv = Instance.new("BodyVelocity")
+	bv.Velocity = vel
+	bv.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+	bv.P = 3000
+	bv.Parent = part
+	Debris:AddItem(bv, 0.4)
+end
+
+-- movement -----------------------------------------------------------
+local function doJump(player, def)
+	local root = getRoot(player)
+	if not root then return false end
+	impulse(root, Vector3.new(0, def.power or 140, 0))
+	return true
+end
+local function doSpeed(player, def)
+	local _, char = getRoot(player)
+	if not char then return false end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum then return false end
+	-- v44: one speed system (a timed modifier; can't leave anyone stuck fast or slow)
+	CombatUtil.setMod(hum, "ability_speed", { add = def.power or 50 }, def.duration or 3)
+	return true
+end
+local function doBuff(player, def)
+	local _, char = getRoot(player)
+	if not char then return false end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum then return false end
+	CombatUtil.setMod(hum, "ability_buff", { add = def.power or 30, jumpAdd = def.jump or 50 }, def.duration or 4) -- v44
+	return true
+end
+
+-- evasion ------------------------------------------------------------
+local function doInvis(player, def)
+	local char = player.Character
+	if not char then return false end
+	-- v56: hide the face / decals / name tags too (a floating face gave the Phantom away), and restore every part to
+	-- what it was before (it used to set ALL parts to 0, so parts meant to be invisible came back as solid blocks).
+	local saved = {}
+	for _, d in ipairs(char:GetDescendants()) do
+		if d:IsA("BasePart") and d.Name ~= "HumanoidRootPart" then
+			saved[d] = d.Transparency d.Transparency = 1
+		elseif d:IsA("Decal") or d:IsA("Texture") then
+			saved[d] = d.Transparency d.Transparency = 1
+		elseif d:IsA("BillboardGui") then
+			saved[d] = d.Enabled d.Enabled = false
+		end
+	end
+	char:SetAttribute("Phased", true)
+	task.delay(def.duration or 3, function()
+		if not char or not char.Parent then return end
+		for d, v in pairs(saved) do
+			if d.Parent then
+				if d:IsA("BillboardGui") then d.Enabled = v else d.Transparency = v end
+			end
+		end
+		char:SetAttribute("Phased", nil)
+	end)
+	return true
+end
+local function doGlide(player, def)
+	local root = getRoot(player)
+	if not root then return false end
+	local elapsed = 0
+	task.spawn(function()
+		while elapsed < (def.duration or 4) and root and root.Parent do
+			if root.AssemblyLinearVelocity.Y < -2 then
+				root.AssemblyLinearVelocity = Vector3.new(root.AssemblyLinearVelocity.X, -2, root.AssemblyLinearVelocity.Z)
+			end
+			task.wait(0.1)
+			elapsed = elapsed + 0.1
+		end
+	end)
+	return true
+end
+local function doShield(player, def)
+	local char = player.Character
+	if not char then return false end
+	-- v44: Fortify now really protects (knockback/pull/swap/freeze/slow/Judas skip shielded fighters)
+	CombatUtil.addShield(char, def.duration or 4)
+	return true
+end
+
+-- offensive ----------------------------------------------------------
+-- Hermes Blink: teleport a short distance in the look direction, then stop
+-- (so you don't carry momentum into a wall).
+local function doBlink(player, def)
+	local root, char = getRoot(player)
+	if not root or not char then return false end
+	local look = root.CFrame.LookVector
+	local flat = Vector3.new(look.X, 0, look.Z)
+	if flat.Magnitude < 0.01 then flat = Vector3.new(0, 0, -1) else flat = flat.Unit end
+	local dest = root.Position + flat * (def.power or 40)
+	-- keep them at the same height (don't blink into the air/ground)
+	root.CFrame = CFrame.new(dest.X, root.Position.Y, dest.Z) * (root.CFrame - root.Position)
+	root.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+	return true
+end
+
+local function doKnock(player, def)
+	local myRoot = getRoot(player)
+	if not myRoot then return false end
+	for _, e in ipairs(CombatUtil.inRadius(myRoot.Position, player.Character, def.radius or 18, CombatUtil.notProtected)) do
+		KnockTag:tag(e.model, player)
+		local dir = (e.root.Position - myRoot.Position)
+		if dir.Magnitude < 0.1 then dir = Vector3.new(1, 0, 0) end
+		impulse(e.root, dir.Unit * (def.power or 70) + Vector3.new(0, 35, 0))
+	end
+	return true
+end
+local function doPull(player, def)
+	local myRoot = getRoot(player)
+	if not myRoot then return false end
+	for _, e in ipairs(CombatUtil.inRadius(myRoot.Position, player.Character, def.radius or 26, CombatUtil.notProtected)) do
+		KnockTag:tag(e.model, player)
+		local dir = (myRoot.Position - e.root.Position)
+		if dir.Magnitude < 0.1 then dir = Vector3.new(1, 0, 0) end
+		impulse(e.root, dir.Unit * (def.power or 55))
+	end
+	return true
+end
+local function doSlow(player, def)
+	local myRoot = getRoot(player)
+	if not myRoot then return false end
+	for _, e in ipairs(CombatUtil.inRadius(myRoot.Position, player.Character, def.radius or 20, CombatUtil.notProtected)) do
+		CombatUtil.setMod(e.hum, "slow", { mult = 0.4 }, def.duration or 3) -- v44: same 40% slow, min 6, can't stick
+	end
+	return true
+end
+
+-- Sloth: collapse in place, immune to EVERYTHING (knockback included) for the
+-- duration, but can't move at all. Anchoring the root is what makes the immunity
+-- real - a BodyVelocity knockback can't move an anchored part.
+local slothActive = {}
+local function doSloth(player, def)
+	local root, char = getRoot(player)
+	if not root or not char then return false end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum then return false end
+	local dur = def.duration or 10
+
+	player:SetAttribute("SlothImmune", true)
+	player:SetAttribute("SlothUntil", os.clock() + dur)
+	-- v44: through the speed system (anchored, can't move or jump), and SlothImmune is now read by every hit (CombatUtil.isProtected)
+	CombatUtil.clearMod(hum, "freeze")
+	CombatUtil.setMod(hum, "sloth", { freeze = true, noJump = true, anchor = root, platformStand = true }, nil)
+	slothActive[player] = true
+
+	local function release()
+		if not slothActive[player] then return end
+		slothActive[player] = nil
+		if player and player.Parent then
+			player:SetAttribute("SlothImmune", false)
+			player:SetAttribute("SlothUntil", 0)
+		end
+		CombatUtil.clearMod(hum, "sloth")
+	end
+	task.delay(dur, release)
+	return true
+end
+
+-- Judas: teleport directly behind the aimed player (within radius).
+local function doJudas(player, def, targetUserId)
+	local root = getRoot(player)
+	if not root then return false end
+	local radius = def.radius or 60
+	-- v43: targets players AND bots; an aimed player who is out of range falls back to the nearest one in range.
+	local troot
+	if type(targetUserId) == "number" then
+		local tp = Players:GetPlayerByUserId(targetUserId)
+		local tr = tp and tp ~= player and tp:GetAttribute("InRound") and tp.Character and tp.Character:FindFirstChild("HumanoidRootPart")
+		if tr and (tr.Position - root.Position).Magnitude <= radius and not CombatUtil.isProtected(tp.Character) then troot = tr end
+	end
+	if not troot then
+		local best = CombatUtil.nearest(root.Position, player.Character, radius + 0.001, CombatUtil.notProtected)
+		troot = best and best.root
+	end
+	if not troot then return false end
+	-- +Z is BEHIND a character in Roblox (LookVector is -Z)
+	root.CFrame = troot.CFrame * CFrame.new(0, 0, 3.5)
+	root.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+	return true
+end
+
+-- Necromancer: raise a skeleton via the Necromancer system's BindableFunction.
+local function doRaise(player, def)
+	local necro = SSS:FindFirstChild("Necromancer")
+	local bf = necro and necro:FindFirstChild("RaiseSkeleton")
+	if not bf then return false end
+	local ok, result = pcall(function() return bf:Invoke(player) end)
+	return ok and result == true
+end
+
+local function doGrapple(player, def, _targetUserId, targetPos)
+	-- The swing runs on the CLIENT (which owns the character) so it's smooth; the server
+	-- only validates the click here and tells that client to start the swing.
+	if typeof(targetPos) ~= "Vector3" then return false end
+	local root = getRoot(player)
+	if not root then return false end
+	local range = def.range or 160
+	local dist = (targetPos - root.Position).Magnitude
+	if dist > range or dist < 4 then return false end
+	grappleRemote:FireClient(player, targetPos)
+	return true
+end
+
+local FAIL_MSG = { judas = "No target in range!", raise = "Can't raise right now!", grapple = "Too far!" }
+
+local DISPATCH = {
+	jump = doJump, speed = doSpeed, buff = doBuff,
+	invis = doInvis, glide = doGlide, shield = doShield,
+	knock = doKnock, pull = doPull, slow = doSlow,
+	blink = doBlink, sloth = doSloth, judas = doJudas, raise = doRaise,
+	grapple = doGrapple,
+}
+
+remote.OnServerEvent:Connect(function(player, targetUserId, targetPos)
+	if not AntiCheat:isSane(player) then return end
+	if not AntiCheat:rateLimit(player, "UseKitAbility", 8, 1) then return end
+	if not player:GetAttribute("InRound") or player:GetAttribute("RoundFrozen") then return end -- v58: nothing before GO!
+
+	local kitName = KitManager:getKitName(player)
+	local def = KitAbilities[kitName]
+	if not def then return end
+
+	-- grapple target must be a real surface the player can actually see within range
+	if def.kind == "grapple" then
+		if typeof(targetPos) ~= "Vector3" then return end
+		local root = getRoot(player)
+		if not root then return end
+		if (targetPos - root.Position).Magnitude > (def.range or 160) + 5 then return end
+	end
+
+	-- Toggle abilities (e.g. Keyboard Warrior air-walk): press to turn on/off.
+	if def.toggle then
+		if def.kind == "airwalk" then
+			if AirWalk:isActive(player) then
+				AirWalk:stop(player)
+			else
+				AirWalk:start(player)
+			end
+		end
+		remote:FireClient(player, kitName, 0)
+		return
+	end
+
+	local fn = DISPATCH[def.kind]
+	if not fn then return end
+
+	local uid = player.UserId
+	lastUse[uid] = lastUse[uid] or {}
+	local now = os.clock()
+	if lastUse[uid][kitName] and now - lastUse[uid][kitName] < (def.cooldown or 10) then return end
+	local prevUse = lastUse[uid][kitName]
+	lastUse[uid][kitName] = now
+
+	-- v44: an ability that FAILS (no target, out of range, no charges, error) refunds its cooldown and says why.
+	local preRoot = getRoot(player)
+	local prePos = preRoot and preRoot.Position
+	local ok, res = pcall(fn, player, def, targetUserId, targetPos)
+	if ok and res ~= false then
+		-- v57: look-only cast effect + sound for everyone (ServerScriptService.AbilityFX; skipped if it's missing/disabled)
+		local fx = SSS:FindFirstChild("AbilityFX")
+		local castEv = fx and not fx.Disabled and fx:FindFirstChild("Cast")
+		if castEv then castEv:Fire(player, kitName, def, prePos) end
+		remote:FireClient(player, kitName, def.cooldown or 10)
+	else
+		if not ok then warn("[KitAbilityHandler] " .. kitName .. " errored: " .. tostring(res)) end
+		lastUse[uid][kitName] = prevUse
+		remote:FireClient(player, kitName, 0, FAIL_MSG[def.kind] or "No target!")
+	end
+end)
+
+-- safety: release Sloth on death / leave so nobody stays anchored
+Players.PlayerRemoving:Connect(function(player)
+	lastUse[player.UserId] = nil
+	slothActive[player] = nil
+	if activeGrapples[player] then
+		pcall(function() activeGrapples[player]:Detach() end)
+		activeGrapples[player] = nil
+	end
+end)
+print("[KitAbilityHandler] Ready")

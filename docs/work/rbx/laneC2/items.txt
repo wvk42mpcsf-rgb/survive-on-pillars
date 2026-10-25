@@ -1,0 +1,326 @@
+Tool	Knockback Stick	parts=3	Uses=4,MaxUses=4,ItemId=KnockbackStick
+Tool	Feather	parts=3	Uses=1,MaxUses=1,ItemId=Feather
+Tool	Teleport Pearl	parts=3	Uses=1,MaxUses=1,ItemId=TeleportPearl
+Tool	Shield	parts=6	Uses=1,MaxUses=1,ItemId=Shield
+Tool	Sword	parts=5	ItemId=Sword
+Tool	Swapper	parts=4	Uses=1,MaxUses=1,ItemId=Swapper
+Tool	Baseball Bat	parts=3	Uses=5,MaxUses=5,ItemId=BaseballBat
+Tool	Energy Drink	parts=5	Uses=1,MaxUses=1,ItemId=EnergyDrink
+Tool	Boxing Glove	parts=4	Uses=6,MaxUses=6,ItemId=BoxingGlove
+Tool	Fireball	parts=3	Uses=2,MaxUses=2,ItemId=Fireball
+Tool	Snowball	parts=2	Uses=6,MaxUses=6,ItemId=Snowball
+Tool	Rocket Launcher	parts=4	Uses=2,MaxUses=2,ItemId=RocketLauncher
+Tool	TNT	parts=6	Uses=1,MaxUses=1,ItemId=TNT
+Tool	Frying Pan	parts=4	Uses=6,MaxUses=6,ItemId=FryingPan
+Tool	Bear Trap	parts=4	Uses=1,MaxUses=1,ItemId=BearTrap
+Tool	Throwing Axe	parts=5	Uses=2,MaxUses=2,ItemId=ThrowingAxe
+Tool	Golden Apple	parts=4	Uses=1,MaxUses=1,ItemId=GoldenApple
+Tool	Banana Peel	parts=4	Uses=2,MaxUses=2,ItemId=BananaPeel
+Tool	Spear	parts=5	Uses=5,MaxUses=5,ItemId=Spear
+Tool	Hammer	parts=5	Uses=3,MaxUses=3,ItemId=Hammer
+Tool	Smoke Bomb	parts=4	Uses=1,MaxUses=1,ItemId=SmokeBomb
+Tool	Ice Wand	parts=5	Uses=3,MaxUses=3,ItemId=IceWand
+Tool	Bow	parts=6	Uses=3,MaxUses=3,LeftHold=true,ItemId=Bow
+Tool	Slingshot	parts=6	Uses=8,MaxUses=8,LeftHold=true,ItemId=Slingshot
+Tool	Jump Pad	parts=5	Uses=1,MaxUses=1,ItemId=JumpPad
+Tool	Fishing Rod	parts=6	Uses=3,MaxUses=3,ItemId=FishingRod
+Tool	Rubber Chicken	parts=6	Uses=8,MaxUses=8,ItemId=RubberChicken
+Tool	Boomerang	parts=3	Uses=3,MaxUses=3,ItemId=Boomerang
+Tool	Wind Fan	parts=4	Uses=2,MaxUses=2,ItemId=WindFan
+Tool	Gravity Bomb	parts=4	Uses=1,MaxUses=1,ItemId=GravityBomb
+Tool	Grappling Hook	parts=5	Uses=3,MaxUses=3,ItemId=GrapplingHook
+Tool	Bubble Wand	parts=4	Uses=2,MaxUses=2,ItemId=BubbleWand
+Tool	Portal Pads	parts=3	Uses=2,MaxUses=2,ItemId=PortalPads
+Tool	Magnet	parts=4	Uses=2,MaxUses=2,ItemId=Magnet
+Tool	Mirror Shield	parts=5	Uses=1,MaxUses=1,ItemId=MirrorShield
+Tool	Lightning Staff	parts=5	Uses=2,MaxUses=2,ItemId=LightningStaff
+Tool	Lasso	parts=3	Uses=2,MaxUses=2,ItemId=Lasso
+Tool	Glue Bomb	parts=4	Uses=2,MaxUses=2,ItemId=GlueBomb
+Tool	Thunder Drum	parts=6	Uses=2,MaxUses=2,ItemId=ThunderDrum
+Tool	Shrink Ray	parts=5	Uses=2,MaxUses=2,ItemId=ShrinkRay
+Tool	Trampoline	parts=4	Uses=1,MaxUses=1,ItemId=Trampoline
+Tool	Balloons	parts=7	Uses=1,MaxUses=1,ItemId=BalloonBunch
+Tool	Cannon	parts=6	Uses=1,MaxUses=1,ItemId=Cannon
+Tool	Decoy	parts=6	Uses=1,MaxUses=1,ItemId=DecoyDummy
+Tool	Honey Pot	parts=5	Uses=2,MaxUses=2,ItemId=HoneyPot
+Tool	Freeze Ray	parts=6	Uses=2,MaxUses=2,ItemId=FreezeRay
+Tool	Hourglass	parts=5	Uses=1,MaxUses=1,ItemId=Hourglass
+Tool	Cloud Jar	parts=5	Uses=2,MaxUses=2,ItemId=CloudJar
+Tool	Wrecking Ball	parts=6	Uses=4,MaxUses=4,ItemId=WreckingBall
+Tool	Rocket Boots	parts=9	Uses=1,MaxUses=1,ItemId=RocketBoots
+Tool	Pinata	parts=7	Uses=1,MaxUses=1,ItemId=Pinata
+Tool	Pogo Stick	parts=5	Uses=1,MaxUses=1,ItemId=PogoStick
+Tool	Bee Hive	parts=8	Uses=1,MaxUses=1,ItemId=BeeHive
+Tool	Jack-in-the-Box	parts=6	Uses=1,MaxUses=1,ItemId=SpringBoxingGlove
+Tool	Slippery Potion	parts=6	Uses=2,MaxUses=2,ItemId=SlipperyPotion
+Tool	Anvil	parts=4	Uses=2,MaxUses=2,ItemId=Anvil
+Tool	Megaphone	parts=5	Uses=2,MaxUses=2,ItemId=Megaphone
+Tool	Kite	parts=6	Uses=1,MaxUses=1,ItemId=Kite
+Tool	Magic Carpet	parts=4	Uses=1,MaxUses=1,ItemId=MagicCarpet
+Tool	Tornado	parts=5	Uses=1,MaxUses=1,ItemId=TornadoCloud
+Tool	Hot Potato	parts=7	Uses=1,MaxUses=1,ItemId=HotPotato
+Tool	Ink Bottle	parts=7	Uses=2,MaxUses=2,ItemId=InkBottle
+Tool	Bowling Ball	parts=4	Uses=2,MaxUses=2,ItemId=BowlingBall
+Tool	Ghost Potion	parts=7	Uses=1,MaxUses=1,ItemId=GhostPotion
+Tool	Bubblegum	parts=6	Uses=1,MaxUses=1,ItemId=Bubblegum
+Tool	Umbrella	parts=5	Uses=1,MaxUses=1,ItemId=Umbrella
+Tool	Jetpack	parts=6	Uses=3,MaxUses=3,ItemId=Jetpack
+Tool	Snow Globe	parts=7	Uses=1,MaxUses=1,ItemId=SnowGlobe
+Tool	Mystery Box	parts=5	Uses=1,MaxUses=1,ItemId=MysteryBox
+Tool	Gravity Remote	parts=7	Uses=1,MaxUses=1,ItemId=GravityRemote
+Tool	Yo-Yo	parts=5	Uses=6,MaxUses=6,ItemId=YoYo
+Tool	Sticky Hand	parts=4	Uses=3,MaxUses=3,ItemId=StickyHand
+Tool	Caltrops	parts=5	Uses=2,MaxUses=2,ItemId=CaltropBag
+Tool	Teleport Remote	parts=7	Uses=2,MaxUses=2,ItemId=TeleportRemote
+Tool	Boombox	parts=7	Uses=1,MaxUses=1,ItemId=Boombox
+Tool	Super Mushroom	parts=6	Uses=1,MaxUses=1,ItemId=Mushroom
+Tool	Lantern	parts=6	Uses=1,MaxUses=1,ItemId=Lantern
+Tool	Buzzsaw	parts=5	Uses=2,MaxUses=2,ItemId=Buzzsaw
+Tool	Whistle	parts=6	Uses=1,MaxUses=1,ItemId=Whistle
+Tool	Drill	parts=7	Uses=2,MaxUses=2,ItemId=Drill
+Tool	Cream Pie	parts=5	Uses=2,MaxUses=2,ItemId=Pie
+Tool	Spring Shoes	parts=9	Uses=1,MaxUses=1,ItemId=SpringShoes
+Tool	Leaf Blower	parts=7	Uses=1,MaxUses=1,ItemId=LeafBlower
+Tool	Bolas	parts=5	Uses=2,MaxUses=2,ItemId=Bolas
+Tool	Lucky Dice	parts=4	Uses=2,MaxUses=2,ItemId=Dice
+Tool	Firework	parts=7	Uses=2,MaxUses=2,ItemId=FireworkRocket
+Tool	Water Balloon	parts=4	Uses=3,MaxUses=3,ItemId=WaterBalloon
+Tool	Clock Bomb	parts=7	Uses=1,MaxUses=1,ItemId=ClockBomb
+Tool	Plunger	parts=5	Uses=2,MaxUses=2,ItemId=Plunger
+Tool	Paint Bucket	parts=5	Uses=1,MaxUses=1,ItemId=PaintBucket
+Tool	Harpoon Gun	parts=6	Uses=2,MaxUses=2,ItemId=HarpoonGun
+Tool	Crystal Shard	parts=5	Uses=2,MaxUses=2,ItemId=CrystalShard
+Tool	Squeaky Hammer	parts=6	Uses=8,MaxUses=8,ItemId=ToyHammer
+Tool	Ice Cream	parts=7	Uses=3,MaxUses=3,ItemId=IceCreamCone
+Tool	Spiked Shell	parts=5	Uses=1,MaxUses=1,ItemId=SpikedShell
+Tool	Magnifying Glass	parts=5	Uses=2,MaxUses=2,ItemId=MagnifyingGlass
+Tool	Gong	parts=8	Uses=1,MaxUses=1,ItemId=Gong
+Tool	Chili Pepper	parts=4	Uses=1,MaxUses=1,ItemId=ChiliPepper
+Tool	Anchor	parts=5	Uses=1,MaxUses=1,ItemId=Anchor
+Tool	Watermelon	parts=4	Uses=1,MaxUses=1,ItemId=Watermelon
+Tool	Fishing Net	parts=5	Uses=1,MaxUses=1,ItemId=FishingNet
+Tool	Confetti Cannon	parts=9	Uses=2,MaxUses=2,ItemId=ConfettiCannon
+Tool	Rubber Duck	parts=6	Uses=1,MaxUses=1,ItemId=RubberDuck
+Tool	Disco Ball	parts=6	Uses=1,MaxUses=1,ItemId=DiscoBall
+Tool	Garden Rake	parts=5	Uses=1,MaxUses=1,ItemId=GardenRake
+Tool	Hockey Stick	parts=5	Uses=3,MaxUses=3,ItemId=HockeyStick
+Tool	Sponge	parts=5	Uses=1,MaxUses=1,ItemId=Sponge
+Tool	Cactus	parts=9	Uses=1,MaxUses=1,ItemId=CactusPot
+Tool	Pufferfish	parts=9	Uses=2,MaxUses=2,ItemId=Pufferfish
+Tool	Toaster	parts=6	Uses=3,MaxUses=3,ItemId=Toaster
+Tool	Rolling Pin	parts=4	Uses=5,MaxUses=5,ItemId=RollingPin
+Tool	Paper Airplane	parts=4	Uses=2,MaxUses=2,ItemId=PaperAirplane
+Tool	Parachute	parts=5	Uses=1,MaxUses=1,ItemId=ParachutePack
+Tool	Popsicle	parts=4	Uses=1,MaxUses=1,ItemId=Popsicle
+Tool	Jelly	parts=8	Uses=1,MaxUses=1,ItemId=Jelly
+Tool	Tennis Racket	parts=6	Uses=6,MaxUses=6,ItemId=TennisRacket
+Tool	Pinball Flipper	parts=7	Uses=1,MaxUses=1,ItemId=PinballFlipper
+Tool	Bomb Bag	parts=8	Uses=2,MaxUses=2,ItemId=BombBag
+Tool	Trumpet	parts=6	Uses=2,MaxUses=2,ItemId=Trumpet
+Tool	Spray Can	parts=7	Uses=2,MaxUses=2,ItemId=SprayCan
+Tool	Snail	parts=8	Uses=1,MaxUses=1,ItemId=Snail
+Tool	Bounce Shroom	parts=6	Uses=1,MaxUses=1,ItemId=MushroomPad
+Tool	Feather Duster	parts=5	Uses=5,MaxUses=5,ItemId=FeatherDuster
+Tool	Treasure Chest	parts=8	Uses=1,MaxUses=1,ItemId=TreasureChest
+Tool	Water Gun	parts=8	Uses=1,MaxUses=1,ItemId=WaterGun
+Tool	Karma Bell	parts=6	Uses=2,MaxUses=2,ItemId=Bell
+Tool	Pizza Slice	parts=6	Uses=2,MaxUses=2,ItemId=PizzaSlice
+Tool	Cupcake	parts=9	Uses=1,MaxUses=1,ItemId=Cupcake
+Tool	Rain Cloud	parts=4	Uses=1,MaxUses=1,ItemId=RainCloud
+Tool	Snowman	parts=8	Uses=1,MaxUses=1,ItemId=Snowman
+Tool	Frisbee	parts=4	Uses=2,MaxUses=2,ItemId=Frisbee
+Tool	Hair Dryer	parts=10	Uses=2,MaxUses=2,ItemId=HairDryer
+Tool	Birthday Cake	parts=12	Uses=1,MaxUses=1,ItemId=BirthdayCake
+Tool	Kettlebell	parts=6	Uses=2,MaxUses=2,ItemId=KettleBell
+Tool	Spinning Top	parts=8	Uses=1,MaxUses=1,ItemId=SpinningTop
+Tool	Alarm Clock	parts=10	Uses=2,MaxUses=2,ItemId=AlarmClock
+Tool	Pillow	parts=5	Uses=4,MaxUses=4,ItemId=Pillow
+Tool	Sunflower	parts=10	Uses=1,MaxUses=1,ItemId=Sunflower
+Tool	Roller Skates	parts=10	Uses=1,MaxUses=1,ItemId=RollerSkate
+Tool	Fly Swatter	parts=9	Uses=5,MaxUses=5,ItemId=FlySwatter
+Tool	Top Hat	parts=6	Uses=1,MaxUses=1,ItemId=TopHat
+Tool	Traffic Cones	parts=4	Uses=1,MaxUses=1,ItemId=TrafficCone
+Tool	Bowling Pin	parts=3	Uses=1,MaxUses=1,ItemId=BowlingPin
+Tool	Cymbals	parts=5	Uses=2,MaxUses=2,ItemId=Cymbals
+Tool	Magic Wand	parts=5	Uses=2,MaxUses=2,ItemId=MagicWand
+Tool	Piggy Bank	parts=12	Uses=3,MaxUses=3,ItemId=PiggyBank
+Tool	Chess Knight	parts=8	Uses=3,MaxUses=3,ItemId=ChessKnight
+Tool	Vacuum	parts=14	Uses=1,MaxUses=1,ItemId=Vacuum
+Tool	Hypno Pop	parts=10	Uses=2,MaxUses=2,ItemId=Lollipop
+Tool	Spyglass	parts=8	Uses=2,MaxUses=2,ItemId=Spyglass
+Tool	Saxophone	parts=9	Uses=2,MaxUses=2,ItemId=Saxophone
+Tool	Toy Robot	parts=13	Uses=1,MaxUses=1,ItemId=ToyRobot
+Tool	Teddy Bear	parts=6	Uses=1,MaxUses=1,ItemId=TeddyBear
+Tool	Accordion	parts=10	Uses=3,MaxUses=3,ItemId=Accordion
+Tool	Foam Finger	parts=5	Uses=1,MaxUses=1,ItemId=FoamFinger
+Tool	Bucket	parts=10	Uses=2,MaxUses=2,ItemId=Bucket
+Tool	Hot Dog	parts=4	Uses=1,MaxUses=1,ItemId=HotDog
+Tool	Watering Can	parts=8	Uses=1,MaxUses=1,ItemId=WateringCan
+Tool	Glow Stick	parts=4	Uses=1,MaxUses=1,ItemId=GlowStick
+Tool	Shovel	parts=8	Uses=2,MaxUses=2,ItemId=Shovel
+Tool	Skateboard	parts=6	Uses=1,MaxUses=1,ItemId=Skateboard
+Tool	Donut	parts=6	Uses=2,MaxUses=2,ItemId=Donut
+Tool	Guitar	parts=12	Uses=3,MaxUses=3,ItemId=Guitar
+Tool	Wrench	parts=7	Uses=2,MaxUses=2,ItemId=Wrench
+Tool	Fire Extinguisher	parts=11	Uses=1,MaxUses=1,ItemId=FireExtinguisher
+Tool	Pumpkin	parts=5	Uses=2,MaxUses=2,ItemId=Pumpkin
+Tool	Paint Roller	parts=7	Uses=4,MaxUses=4,ItemId=PaintRoller
+Tool	Golf Club	parts=8	Uses=3,MaxUses=3,ItemId=GolfClub
+Tool	Mailbox	parts=10	Uses=2,MaxUses=2,ItemId=Mailbox
+Tool	Lava Lamp	parts=6	Uses=1,MaxUses=1,ItemId=LavaLamp
+Tool	Bubble Tea	parts=6	Uses=1,MaxUses=1,ItemId=BubbleTea
+Tool	Crystal Ball	parts=7	Uses=1,MaxUses=1,ItemId=CrystalBall
+Tool	Lightbulb	parts=6	Uses=2,MaxUses=2,ItemId=Lightbulb
+Tool	Fishbowl	parts=10	Uses=2,MaxUses=2,ItemId=Fishbowl
+Tool	Slime	parts=8	Uses=2,MaxUses=2,ItemId=SlimeBlob
+Tool	UFO	parts=8	Uses=1,MaxUses=1,ItemId=UFOToy
+Tool	Seashell	parts=7	Uses=1,MaxUses=1,ItemId=Seashell
+Tool	Tambourine	parts=8	Uses=2,MaxUses=2,ItemId=Tambourine
+Tool	Pickaxe	parts=8	Uses=5,MaxUses=5,ItemId=Pickaxe
+Tool	Butterfly Net	parts=8	Uses=2,MaxUses=2,ItemId=ButterflyNet
+Tool	Coffee Mug	parts=8	Uses=1,MaxUses=1,ItemId=CoffeeMug
+Tool	Pitchfork	parts=8	Uses=4,MaxUses=4,ItemId=Pitchfork
+Tool	Teapot	parts=8	Uses=2,MaxUses=2,ItemId=Teapot
+Tool	Candle	parts=9	Uses=1,MaxUses=1,ItemId=Candle
+Tool	Sandwich	parts=9	Uses=1,MaxUses=1,ItemId=Sandwich
+Tool	Cuckoo Clock	parts=16	Uses=1,MaxUses=1,ItemId=CuckooClock
+Tool	Battery	parts=8	Uses=1,MaxUses=1,ItemId=Battery
+Tool	Catapult	parts=12	Uses=1,MaxUses=1,ItemId=Catapult
+Tool	Crab	parts=10	Uses=1,MaxUses=1,ItemId=Crab
+Tool	Penguin	parts=10	Uses=1,MaxUses=1,ItemId=Penguin
+Tool	Firefly Jar	parts=8	Uses=1,MaxUses=1,ItemId=FireflyJar
+Tool	Ice Skate	parts=10	Uses=2,MaxUses=2,ItemId=IceSkate
+Tool	Gumball Machine	parts=15	Uses=1,MaxUses=1,ItemId=GumballMachine
+Tool	Satellite Dish	parts=11	Uses=1,MaxUses=1,ItemId=SatelliteDish
+Tool	Hot Air Balloon	parts=12	Uses=1,MaxUses=1,ItemId=HotAirBalloon
+Tool	Pinwheel	parts=11	Uses=1,MaxUses=1,ItemId=Pinwheel
+Tool	Rubik's Cube	parts=8	Uses=1,MaxUses=1,ItemId=RubiksCube
+Tool	Octopus	parts=8	Uses=1,MaxUses=1,ItemId=Octopus
+Tool	Tuba	parts=9	Uses=2,MaxUses=2,ItemId=Tuba
+Tool	Cotton Candy	parts=5	Uses=2,MaxUses=2,ItemId=CottonCandy
+Tool	Kazoo	parts=5	Uses=2,MaxUses=2,ItemId=Kazoo
+Tool	Hamster Ball	parts=10	Uses=1,MaxUses=1,ItemId=HamsterBall
+Tool	Yarn Ball	parts=6	Uses=2,MaxUses=2,ItemId=YarnBall
+Tool	Hedgehog	parts=11	Uses=1,MaxUses=1,ItemId=Hedgehog
+Tool	Dartboard	parts=9	Uses=1,MaxUses=1,ItemId=Dartboard
+Tool	Popcorn	parts=8	Uses=1,MaxUses=1,ItemId=Popcorn
+Tool	Lighthouse	parts=11	Uses=1,MaxUses=1,ItemId=Lighthouse
+Tool	Xylophone	parts=13	Uses=1,MaxUses=1,ItemId=Xylophone
+Tool	Volcano	parts=6	Uses=1,MaxUses=1,ItemId=Volcano
+Tool	Toy Train	parts=15	Uses=1,MaxUses=1,ItemId=ToyTrain
+Tool	Lawnmower	parts=12	Uses=1,MaxUses=1,ItemId=Lawnmower
+Tool	Harmonica	parts=6	Uses=2,MaxUses=2,ItemId=Harmonica
+Tool	Sombrero	parts=8	Uses=1,MaxUses=1,ItemId=Sombrero
+Tool	Scarecrow	parts=16	Uses=1,MaxUses=1,ItemId=Scarecrow
+Tool	Beach Ball	parts=7	Uses=3,MaxUses=3,ItemId=BeachBall
+Tool	Flamingo Float	parts=10	Uses=1,MaxUses=1,ItemId=FlamingoFloat
+Tool	Cauldron	parts=9	Uses=1,MaxUses=1,ItemId=Cauldron
+Tool	Bagpipes	parts=6	Uses=2,MaxUses=2,ItemId=Bagpipes
+Tool	Maracas	parts=7	Uses=1,MaxUses=1,ItemId=Maracas
+Tool	Tiki Torch	parts=9	Uses=1,MaxUses=1,ItemId=TikiTorch
+Tool	Totem Pole	parts=18	Uses=1,MaxUses=1,ItemId=TotemPole
+Tool	Snowboard	parts=8	Uses=1,MaxUses=1,ItemId=Snowboard
+Tool	Rocking Horse	parts=12	Uses=1,MaxUses=1,ItemId=RockingHorse
+Tool	Fire Hydrant	parts=9	Uses=1,MaxUses=1,ItemId=FireHydrant
+Tool	Treasure Map	parts=8	Uses=1,MaxUses=1,ItemId=TreasureMap
+Tool	Wind-up Mouse	parts=11	Uses=1,MaxUses=1,ItemId=WindupMouse
+Tool	Igloo	parts=9	Uses=1,MaxUses=1,ItemId=Igloo
+Tool	Chopsticks	parts=10	Uses=2,MaxUses=2,ItemId=Chopsticks
+Tool	Bonsai	parts=11	Uses=1,MaxUses=1,ItemId=Bonsai
+Tool	Toy Ship	parts=18	Uses=1,MaxUses=1,ItemId=ToyShip
+Tool	Mop	parts=8	Uses=3,MaxUses=3,ItemId=Mop
+Tool	Ladder	parts=5	Uses=2,MaxUses=2,ItemId=Ladder
+Tool	Seesaw	parts=9	Uses=1,MaxUses=1,ItemId=Seesaw
+Tool	Gramophone	parts=13	Uses=1,MaxUses=1,ItemId=Gramophone
+Tool	Rotary Phone	parts=11	Uses=1,MaxUses=1,ItemId=RotaryPhone
+Tool	Kayak Paddle	parts=7	Uses=3,MaxUses=3,ItemId=KayakPaddle
+Tool	Banjo	parts=13	Uses=2,MaxUses=2,ItemId=Banjo
+Tool	Wishing Well	parts=15	Uses=1,MaxUses=1,ItemId=WishingWell
+Tool	Jukebox	parts=12	Uses=1,MaxUses=1,ItemId=Jukebox
+Tool	Paper Lantern	parts=10	Uses=1,MaxUses=1,ItemId=PaperLantern
+Tool	Metronome	parts=10	Uses=1,MaxUses=1,ItemId=Metronome
+Tool	Croquet Mallet	parts=9	Uses=3,MaxUses=3,ItemId=CroquetMallet
+Tool	Snow Cone	parts=9	Uses=1,MaxUses=1,ItemId=SnowCone
+Tool	Fortune Cookie	parts=4	Uses=2,MaxUses=2,ItemId=FortuneCookie
+Tool	Traffic Light	parts=10	Uses=1,MaxUses=1,ItemId=TrafficLight
+Tool	Windsock	parts=9	Uses=1,MaxUses=1,ItemId=Windsock
+Tool	Telescope	parts=10	Uses=1,MaxUses=1,ItemId=Telescope
+Tool	Microphone	parts=8	Uses=1,MaxUses=1,ItemId=Microphone
+Tool	Sled	parts=7	Uses=1,MaxUses=1,ItemId=Sled
+Tool	Hoverboard	parts=7	Uses=1,MaxUses=1,ItemId=Hoverboard
+Tool	Dynamite	parts=6	Uses=1,MaxUses=1,ItemId=Dynamite
+Tool	Trident	parts=7	Uses=2,MaxUses=2,ItemId=Trident
+Tool	Hula Hoop	parts=4	Uses=2,MaxUses=2,ItemId=Hula
+Tool	Horseshoe	parts=4	Uses=1,MaxUses=1,ItemId=Horseshoe
+Tool	Magic Lamp	parts=9	Uses=1,MaxUses=1,ItemId=MagicLamp
+Tool	Stopwatch	parts=8	Uses=1,MaxUses=1,ItemId=Stopwatch
+Tool	Scooter	parts=8	Uses=1,MaxUses=1,ItemId=Scooter
+Tool	Typewriter	parts=10	Uses=1,MaxUses=1,ItemId=Typewriter
+Tool	Abacus	parts=8	Uses=2,MaxUses=2,ItemId=Abacus
+Tool	Trophy	parts=8	Uses=1,MaxUses=1,ItemId=Trophy
+Tool	Didgeridoo	parts=6	Uses=1,MaxUses=1,ItemId=Didgeridoo
+Tool	Shuriken	parts=5	Uses=2,MaxUses=2,ItemId=Shuriken
+Tool	Easel	parts=16	Uses=1,MaxUses=1,ItemId=Easel
+Tool	Crown	parts=8	Uses=1,MaxUses=1,ItemId=Crown
+Tool	Pinecone	parts=3	Uses=3,MaxUses=3,ItemId=Pinecone
+Tool	Dreamcatcher	parts=8	Uses=1,MaxUses=1,ItemId=Dreamcatcher
+Tool	Raygun	parts=9	Uses=2,MaxUses=2,ItemId=Raygun
+Tool	Violin	parts=11	Uses=1,MaxUses=1,ItemId=Violin
+Tool	Compass	parts=9	Uses=1,MaxUses=1,ItemId=Compass
+Tool	Nunchucks	parts=6	Uses=2,MaxUses=2,ItemId=Nunchucks
+Tool	Pineapple	parts=5	Uses=1,MaxUses=1,ItemId=Pineapple
+Tool	Snorkel	parts=8	Uses=1,MaxUses=1,ItemId=Snorkel
+Tool	Acorn	parts=6	Uses=2,MaxUses=2,ItemId=Acorn
+Tool	Hammock	parts=9	Uses=1,MaxUses=1,ItemId=Hammock
+Tool	Joystick	parts=11	Uses=2,MaxUses=2,ItemId=Joystick
+Tool	Burger	parts=8	Uses=1,MaxUses=1,ItemId=Burger
+Tool	Sushi	parts=6	Uses=2,MaxUses=2,ItemId=Sushi
+Tool	Bellows	parts=6	Uses=2,MaxUses=2,ItemId=Bellows
+Tool	Piano	parts=9	Uses=1,MaxUses=1,ItemId=Piano
+Tool	Taco	parts=6	Uses=2,MaxUses=2,ItemId=Taco
+Tool	Flute	parts=7	Uses=1,MaxUses=1,ItemId=Flute
+Tool	Coconut	parts=4	Uses=1,MaxUses=1,ItemId=Coconut
+Tool	Tetherball	parts=6	Uses=1,MaxUses=1,ItemId=Tetherball
+Tool	Microscope	parts=11	Uses=1,MaxUses=1,ItemId=Microscope
+Tool	Waffle	parts=4	Uses=2,MaxUses=2,ItemId=Waffle
+Tool	Pretzel	parts=3	Uses=1,MaxUses=1,ItemId=Pretzel
+Tool	Harp	parts=4	Uses=1,MaxUses=1,ItemId=Harp
+Tool	Rollerblade	parts=8	Uses=1,MaxUses=1,ItemId=Rollerblade
+Tool	Unicycle	parts=7	Uses=2,MaxUses=2,ItemId=Unicycle
+Tool	Gumdrop	parts=4	Uses=2,MaxUses=2,ItemId=Gumdrop
+Tool	Paper Fan	parts=6	Uses=1,MaxUses=1,ItemId=PaperFan
+Tool	Origami Crane	parts=3	Uses=2,MaxUses=2,ItemId=OrigamiCrane
+Tool	Castanets	parts=4	Uses=1,MaxUses=1,ItemId=Castanets
+Tool	Gavel	parts=6	Uses=2,MaxUses=2,ItemId=Gavel
+Tool	Tuning Fork	parts=5	Uses=1,MaxUses=1,ItemId=TuningFork
+Tool	Snow Shovel	parts=6	Uses=1,MaxUses=1,ItemId=SnowShovel
+Tool	Toilet	parts=7	Uses=1,MaxUses=1,ItemId=Toilet
+Tool	Pancake	parts=5	Uses=2,MaxUses=2,ItemId=Pancake
+Tool	Bathtub	parts=5	Uses=1,MaxUses=1,ItemId=Bathtub
+Tool	Service Bell	parts=4	Uses=2,MaxUses=2,ItemId=ServiceBell
+Tool	Snowflake	parts=4	Uses=2,MaxUses=2,ItemId=Snowflake
+Tool	Mushroom Lamp	parts=6	Uses=1,MaxUses=1,ItemId=MushroomLamp
+Tool	Wheelbarrow	parts=8	Uses=2,MaxUses=2,ItemId=Wheelbarrow
+Tool	Walrus	parts=6	Uses=1,MaxUses=1,ItemId=Walrus
+Tool	Salt Shaker	parts=5	Uses=2,MaxUses=2,ItemId=SaltShaker
+Tool	Robot Arm	parts=7	Uses=1,MaxUses=1,ItemId=RobotArm
+Tool	Periscope	parts=5	Uses=2,MaxUses=2,ItemId=Periscope
+Tool	Thermos	parts=6	Uses=1,MaxUses=1,ItemId=Thermos
+Tool	Lobster	parts=5	Uses=2,MaxUses=2,ItemId=Lobster
+Tool	Bagel	parts=4	Uses=2,MaxUses=2,ItemId=Bagel
+Tool	Llama	parts=6	Uses=1,MaxUses=1,ItemId=Llama
+Tool	Tumbleweed	parts=3	Uses=1,MaxUses=1,ItemId=Tumbleweed
+Tool	Corn	parts=3	Uses=2,MaxUses=2,ItemId=Corn
+Tool	Radio	parts=8	Uses=1,MaxUses=1,ItemId=Radio
+Tool	Quill	parts=6	Uses=2,MaxUses=2,ItemId=Quill
+Tool	Sprinkler	parts=6	Uses=1,MaxUses=1,ItemId=Sprinkler
+Tool	Tent	parts=6	Uses=1,MaxUses=1,ItemId=Tent
+Tool	Owl	parts=8	Uses=1,MaxUses=1,ItemId=Owl
+Tool	Shark	parts=7	Uses=2,MaxUses=2,ItemId=Shark
+Tool	Ukulele	parts=4	Uses=2,MaxUses=2,ItemId=Ukulele
+Tool	Frog	parts=8	Uses=2,MaxUses=2,ItemId=Frog
+Tool	Stapler	parts=6	Uses=3,MaxUses=3,ItemId=Stapler
+Tool	Panda	parts=5	Uses=1,MaxUses=1,ItemId=Panda
+Tool	Hairbrush	parts=4	Uses=2,MaxUses=2,ItemId=Hairbrush
+Tool	Lunchbox	parts=7	Uses=1,MaxUses=1,ItemId=Lunchbox
+Tool	Mitten	parts=4	Uses=1,MaxUses=1,ItemId=Mitten

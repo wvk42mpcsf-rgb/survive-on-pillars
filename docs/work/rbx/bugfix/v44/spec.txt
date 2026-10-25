@@ -1,0 +1,7 @@
+REPLACE ServerScriptService.CombatUtil /home/user/tab/work/rbx/bugfix/v44/CombatUtil.lua /home/user/tab/work/rbx/bugfix/v43/CombatUtil.lua
+REPLACE ServerScriptService.ItemHandler /home/user/tab/work/rbx/bugfix/v44/ItemHandler.lua /home/user/tab/work/rbx/bugfix/v43/ItemHandler.lua
+REPLACE ServerScriptService.KitAbilityHandler /home/user/tab/work/rbx/bugfix/v44/KitAbilityHandler.lua /home/user/tab/work/rbx/bugfix/v43/KitAbilityHandler.lua
+REPLACE ServerScriptService.WaterDeath /home/user/tab/work/rbx/bugfix/v44/WaterDeath.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.WaterDeath.lua
+REPLACE ServerScriptService.BotAI /home/user/tab/work/rbx/bugfix/v44/BotAI.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.BotAI.lua
+REPLACE ServerScriptService.KitManager /home/user/tab/work/rbx/bugfix/v44/KitManager.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.KitManager.lua
+REPLACE StarterPlayer.StarterPlayerScripts.KitAbilityUI /home/user/tab/work/rbx/bugfix/v44/KitAbilityUI.lua /home/user/tab/work/rbx/bugfix/v42src/StarterPlayer.StarterPlayerScripts.KitAbilityUI.lua

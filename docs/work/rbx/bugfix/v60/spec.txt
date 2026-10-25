@@ -1,0 +1,8 @@
+REPLACE ReplicatedStorage.ShopService bugfix/v60/src/ReplicatedStorage.ShopService.lua bugfix/v60/old/ReplicatedStorage.ShopService.lua
+REPLACE ServerScriptService.CenterLootSpawner bugfix/v60/src/ServerScriptService.CenterLootSpawner.lua bugfix/v60/old/ServerScriptService.CenterLootSpawner.lua
+REPLACE ServerScriptService.KitAbilityHandler bugfix/v60/src/ServerScriptService.KitAbilityHandler.lua bugfix/v60/old/ServerScriptService.KitAbilityHandler.lua
+REPLACE ServerScriptService.RoundSystem bugfix/v60/src/ServerScriptService.RoundSystem.lua bugfix/v60/old/ServerScriptService.RoundSystem.lua
+REPLACE ServerScriptService.ShopPurchaseHandler bugfix/v60/src/ServerScriptService.ShopPurchaseHandler.lua bugfix/v60/old/ServerScriptService.ShopPurchaseHandler.lua
+REPLACE ServerScriptService.SpectatorHandler bugfix/v60/src/ServerScriptService.SpectatorHandler.lua bugfix/v60/old/ServerScriptService.SpectatorHandler.lua
+REPLACE StarterGui.RoundUILocalScript bugfix/v60/src/StarterGui.RoundUILocalScript.lua bugfix/v60/old/StarterGui.RoundUILocalScript.lua
+NEW ServerScriptService ItemCap ModuleScript bugfix/v60/src/ServerScriptService.ItemCap.lua

@@ -1,0 +1,47 @@
+BERSERKER — "FLATLINE"   (mockup cutscene v1, 18.9 s, 1280x720 30 fps)
+Blessing: Berserker (MYTHICAL). In-game: ROAR knockback, LEAP at the nearest enemy, SLAM, then RAGE (faster, flaming fists, charges through people).
+
+PLOT (setup -> turn -> payoff)
+A heart monitor in the dark. Every heartbeat flashes the screen and shows a grey figure, closer each time (strobe reveal). The BPM climbs from 57 to 231
+and the trace goes jagged... then FLATLINE. Silence. "My heart stopped."  The line-art heart re-ignites with ember light, the flat line trembles, the text glitches, then the line shoots
+straight up off the screen (his LEAP). He falls out of a burning sky and SLAMS down: the screen shatters and the whole world flips to inverted ink
+(blazing orange, black silhouettes). He ROARS (shockwave rings), "THEN IT GOT ANGRY." slams in word by word with the voice, and he dashes across the screen
+three times with burning fists (RAGE speed). Payoff: BERSERKER over a heart that now beats at 140 bpm, a living ECG line on fire under his feet.
+Only makes sense for Berserker: rage = heart rate. The heart monitor is the story, the flatline is the twist, the spike is literally his leap.
+
+PALETTE / LOOK
+Part 1: warm charcoal + monitor grid, ONE glow = molten ember orange -> white-hot. Scanlines, line-art anatomical heart.
+Part 2 (rage flip): inverted ink — orange/yellow field with halftone dots, everything else pure black ink, white-hot cores. Red never used as "darkness".
+Fonts: Share Tech Mono (the monitor readout line), Anton (the word slams), Metal Mania (title), Oswald (HUD). All free/OFL.
+Voice: "My heart... stopped." / "Then it got ANGRY!" (synthesized voice, pitched down + distorted). All other sound synthesized (no copyrighted audio).
+
+BEATS (timestamps)
+0.0  fade in: grid, faint line-art heart, first beep
+0.55-7.1  12 heartbeats, accelerating (57 -> 231 BPM). Each beat: ECG spike sweeps, heart pulses, ember backlight flash reveals the dummy silhouette
+          closer and bigger (far -> head-and-shoulders), HUD BPM counts up, camera shake grows with the tempo
+7.4  FLATLINE: long tone, color drains, ash falls. 7.85 "My heart stopped." typed out like a monitor readout (blinking cursor) + voice
+9.15 the flat line trembles, the heart re-ignites ember-orange, the text glitches, rumble builds
+10.0 the line spikes straight up (the leap), letters blow away upward
+10.3-10.8 he falls out of a burning sky (ghost trail)
+10.8 SLAM: 2-frame flash, glass cracks across the screen, ground shockwaves, debris, PALETTE FLIP to ink-on-fire
+11.4 ROAR: 4 shock rings from his head, speed lines; fists ignite
+11.78-12.6 "THEN / IT / GOT / ANGRY." slam in on the voice's words
+13.4-14.5 three rage dashes (L->R, R->L, close L->R) with afterimages, speed lines, burning fist trails
+14.5 wipe -> reveal; 14.95 BERSERKER slams in (cracked, white-hot outline), 15.3 MYTHICAL pink tag
+15-18.9 heart beats at 140 bpm behind him, every beat pulses the frame + a ground ring, burning ECG line sweeps under his feet, sparks rise; fade out
+
+HOW IT PORTS TO ROBLOX (ScreenGui, no new 3D)
+- Background: 2 ImageLabels per phase (charcoal+grid / orange gradient+halftone), swapped on the slam frame.
+- Heart: one line-art ImageLabel (this video's art), Size tween for beats; a second copy with additive-style glow tint fades in for the re-ignite.
+- ECG: a Frame of ~300 thin bars or a trail of small ImageLabels driven by a curve in a RenderStepped loop (or a 16-frame flipbook of the sweep).
+- Dummy: ViewportFrame with the grey R6 dummy (posed per beat), lit warm by the flash (Lighting/Ambient tween per beat); after the flip every part goes black with a white-hot rim image.
+- Fists: 8-frame flame flipbook ImageLabel parented over the hand positions.
+- Shock rings, cracks, speed lines, debris: ImageLabels with Size/Transparency tweens; text = TextLabels with the fonts above (or images of them).
+- Sound: 2 voice clips + ~10 SFX one-shots, timestamps above.
+
+
+== v2 (Oct 25, 05:50Z) ==
+Rebuilt as a ScreenGui layer scene: the video is played back from port/layers.json, so what you see is what the game will draw.
+Fixes: rage-phase dummy now has hot rim light + ember seams between head/torso/arms/legs (readable limbs, not a black block);
+dash 13.4-14.5 s rebuilt: crisp ink speed bars, one runner, 3 dark-ember afterimages, white-hot fist trail + fist fire;
+bright frames: slam 2 frames (55% white), reveal 3 frames. Port pack: port/ (PORT-NOTES.md).

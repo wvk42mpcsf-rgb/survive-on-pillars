@@ -1,0 +1,7 @@
+COMPLETE None {"results": [18]}
+OUTPUT PlaceVersion 18
+OUTPUT LocalScript BuilderLegacy disabled
+OUTPUT LocalScript BlessingsView enabled
+OUTPUT SopUI true FX true
+OUTPUT require SopUI true 
+OUTPUT BattlePassData true nil

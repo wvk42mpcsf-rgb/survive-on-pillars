@@ -1,0 +1,18 @@
+print("PlaceVersion", game.PlaceVersion)
+local SSS = game:GetService("ServerScriptService")
+local RS = game:GetService("ReplicatedStorage")
+local inv = SSS:FindFirstChild("InviteRewards")
+task.wait(2)
+print("InviteRewards", inv ~= nil, inv and not inv.Disabled, "remote", RS:FindFirstChild("InviteRewards") ~= nil and RS.InviteRewards.ClassName)
+local okCfg, cfg = pcall(require, RS.ShopConfig); print("ShopConfig loads", okCfg, "GroupId", okCfg and cfg.GroupId)
+local dm = SSS.DataManager.Source
+print("new keys", dm:find("inviteRollsLastClaim = 0, -- v48", 1, true) ~= nil, dm:find("inviteSteps = {}, -- v48", 1, true) ~= nil, "settings v47", dm:find("settings = {}, -- v47", 1, true) ~= nil, "store kept", dm:find("SurviveOnPillars_PlayerData_v1", 1, true) ~= nil, "v41 lock", dm:find("681077373", 1, true) ~= nil)
+print("daily +1 off", SSS.KitHandler.Source:find("local DAILY_ROLL_ENABLED = false", 1, true) ~= nil, "DailyView free roll gone", game.StarterGui.DailyRewardsGUI.DailyView.Source:find("FreeRoll", 1, true) == nil)
+print("RewardsView v48", game.StarterGui.BrainrotUI.RewardsView.Source:find("SOP Test v48", 1, true) ~= nil, "LikeForRewardServer kept", SSS:FindFirstChild("LikeForRewardServer") ~= nil)
+local GS = game:GetService("GroupService")
+local okG, groups = pcall(function() return GS:GetGroupsAsync(681077373) end)
+print("GetGroupsAsync live", okG, okG and #groups or tostring(groups))
+print("PromptJoinAsync member", pcall(function() return GS.PromptJoinAsync ~= nil end))
+print("core", SSS.DataSaveCore ~= nil, "TEST_MODE", SSS.RoundSystem.Source:find("local TEST_MODE = true", 1, true) ~= nil, "CombatUtil", SSS:FindFirstChild("CombatUtil") ~= nil)
+local okC = pcall(require, SSS.DataSaveCore); print("DataSaveCore loads", okC)
+return game.PlaceVersion

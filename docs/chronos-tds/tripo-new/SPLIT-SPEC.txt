@@ -1,0 +1,14 @@
+Nguyen 11:16 PM Oct 21 — verbatim. Apply to the downloaded Tripo figure BEFORE importing onto KitRigs.Chronos.
+Task: Split the Chronos 3D mesh model into separate R6-riggable parts. DO NOT modify, re-sculpt, decimate, or alter the geometry, UVs, textures, or shapes in any way. Keep the exact geometry 1:1, only cut and separate into individual mesh pieces
+Cut and export as 8 separate named meshes:
+1. Head (includes hair, beard, face, and head mesh)
+2. Torso (main chest and upper robe)
+3. LeftArm (left arm and sleeve)
+4. RightArm (right arm and sleeve)
+5. LeftLeg (left leg and matching lower robe skirt part)
+6. RightLeg (right leg and matching lower robe skirt part)
+7. Staff (entire golden staff and orb as an independent weapon mesh)
+8. HourglassRelic (back hourglass relic as an independent accessory mesh)
+Rules:
+- Strictly separation only: zero deformation, zero mesh smoothing, zero proportion changes
+- Keep pivot points centered to standard Roblox R6 joint locations so they weld directly onto a 2x2x1 Torso and 1x2x1 Limbs

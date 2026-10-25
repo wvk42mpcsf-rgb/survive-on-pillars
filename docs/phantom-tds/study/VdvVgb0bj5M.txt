@@ -1,0 +1,483 @@
+[00:00:00] Hi everyone. So I was interested of
+[00:00:02] making my own Roblox character, but this
+[00:00:05] is just a quick basic tutorial to get
+[00:00:07] you started if you're interested on the
+[00:00:09] topic. So let's try it out and test it
+[00:00:11] out. How do we make it happen? So I this
+[00:00:15] is quite not so super fast. You can do
+[00:00:17] with me at the same time. First you I
+[00:00:20] you will have to install the Roblox
+[00:00:22] Studio and then you create your own
+[00:00:25] place starting canvas. So here's just a
+[00:00:28] basic canvas with a basic plate here
+[00:00:30] behind. So to start with, we want to go
+[00:00:33] to the avatars bar. And here on the rig
+[00:00:37] builder, click rig builder. We go with R
+[00:00:40] six rig because it's more basic. We go
+[00:00:43] with the masculine because it's more
+[00:00:44] basic. We go with the block avatar.
+[00:00:46] Boom. So here I use our kind of basic
+[00:00:50] reference. We use this a reference
+[00:00:52] because some of these uh the geometry in
+[00:00:55] this uh 3D file isn't perfect. We want
+[00:00:58] so it's for easier for us to edit that.
+[00:01:01] So then we choose the rig and then we go
+[00:01:05] into the position here. Boom. And we
+[00:01:08] just put it in zero. Where's the dude?
+[00:01:10] Dude went to the zero. Boom. Boom. So
+[00:01:13] this is our uh rig that we want to uh
+[00:01:17] export. Find your rig on here on the
+[00:01:20] explorer tab and on the explorer tab you
+[00:01:23] right click export the selection. It
+[00:01:26] will save it as a OBJ and we will rename
+[00:01:30] it. So the next step is that you need a
+[00:01:32] blender. So to get a blender I think you
+[00:01:36] just hit the blender.org
+[00:01:38] and download it or if you have a steam
+[00:01:40] you can also download it from steam. I'm
+[00:01:42] not going to all the basics of the
+[00:01:44] blender in this video but you can learn
+[00:01:46] that in different tutorials. But if you
+[00:01:48] know a little bit blender, this is
+[00:01:50] pretty pretty simple. First with the
+[00:01:52] Blender where we start, we will now
+[00:01:54] delete the camera and the starting
+[00:01:56] block. We'll go to import and import the
+[00:02:00] OBJ file way from the OBJ. Boom. Then we
+[00:02:04] have to go and find our OBJ where we
+[00:02:07] saved it. And here we are the dude.
+[00:02:11] Here's the dude. And here can change the
+[00:02:13] direction what you're watching. You can
+[00:02:15] also you use your key numbers but I have
+[00:02:18] a small keyboard so I use now this. So
+[00:02:22] here's our here is just our kind of a
+[00:02:24] reference and we start then making our
+[00:02:27] own dude. Then next we will add a mesh
+[00:02:33] cube. Boom. And my plan here is now do
+[00:02:37] the half of the body. I will go for the
+[00:02:41] scale. I will scale the Y 1.5
+[00:02:46] as you can see here better. And then
+[00:02:48] we'll scale the X
+[00:02:51] 1.5.
+[00:02:53] Boom. Then let's see the position. I
+[00:02:56] think then this was three and position
+[00:03:00] on X. I think it was no sorry minus 0.5.
+[00:03:06] Okay. Boom. We have the torso cube. And
+[00:03:10] then we want to shift D,
+[00:03:14] duplicate it with E. You can kind of
+[00:03:16] keep it in one place. Then we have a
+[00:03:18] second cube. And then for this we want
+[00:03:21] to move
+[00:03:23] here
+[00:03:25] minus 1.5.
+[00:03:28] Then we go back to the first cube and we
+[00:03:31] control shift B that then S and here
+[00:03:35] this cube is going to be then here
+[00:03:40] it's going to be one here one direction
+[00:03:43] one position. So here we have basically
+[00:03:47] legs and body and then we want to have
+[00:03:51] the head. How do we do the head? Let's
+[00:03:53] do the head. Let's take off these other
+[00:03:55] parts that we created here. Here we are
+[00:03:58] going to do the wireframe. So we can see
+[00:04:01] here the geometry. Then we go with the
+[00:04:04] shift a mesh and cylinder. Let's move
+[00:04:08] the cylinder up here on the base. And
+[00:04:12] then we're going to scale it. Scale it
+[00:04:14] with S.
+[00:04:16] S. We will scale it. I'm trying to scale
+[00:04:19] it at the bottom
+[00:04:22] size.
+[00:04:24] We're going to scale it,
+[00:04:27] but we at the bottom. Then we're going
+[00:04:30] to scale and set.
+[00:04:34] Scale and set like smaller.
+[00:04:38] Drop it down.
+[00:04:40] Okay. Then we go then we scale the base
+[00:04:44] here. Then we go with the tab to the
+[00:04:46] edit mode. Now we're in the edit mode.
+[00:04:49] We check that we have the X-ray toggle
+[00:04:52] here on. We will then choose here the
+[00:04:55] vertex and so with the B we will select
+[00:04:59] the vertexes up we will scale it
+[00:05:05] else we will E extrude it up we will
+[00:05:08] scale it we will extrude it we will
+[00:05:12] scale it
+[00:05:14] with a S will E extrude it up
+[00:05:19] scale with a S
+[00:05:23] extrude up. Boom. E extrude up. We will
+[00:05:28] scale it. S extrude up. Scale.
+[00:05:33] Extrude. E. Scale.
+[00:05:37] Extrude. And S. Boom. So, we have the
+[00:05:42] head.
+[00:05:44] So, now we have the head. But at the
+[00:05:47] same time I'm planning let's take off
+[00:05:51] the I'm also planning that for the head
+[00:05:53] I would like to also mirror the head. So
+[00:05:56] for the mirror head we will take the
+[00:05:59] knife tool here. We will choose two
+[00:06:04] places we want to cut. We put enter. Now
+[00:06:08] we cut cut through the noise. Did I cut
+[00:06:11] it directly in the middle? Yes. Then we
+[00:06:14] go face mode on with a B. We will select
+[00:06:18] this half.
+[00:06:20] We will select this half.
+[00:06:23] Check the selection.
+[00:06:25] Delete faces. Okay. So we have other
+[00:06:28] half here. Then we get all the all the
+[00:06:31] body parts back. And let's see how it
+[00:06:35] looks here. I will also go here. We can
+[00:06:38] also do this. That will take off this
+[00:06:42] one half here. Okay. So basically now we
+[00:06:45] have all parts that we will do that that
+[00:06:49] we will add let's this point we can
+[00:06:51] let's name the parts head also this is
+[00:06:56] the left arm in the perspective of
+[00:07:00] person left leg. Okay then next part we
+[00:07:05] have only half a person we don't want to
+[00:07:07] be half a person. So next stop is we
+[00:07:10] will add here the modifiers. Let's add a
+[00:07:14] modifier of of a mirror. Boom. Okay.
+[00:07:20] Nothing happens. That's why you have to
+[00:07:22] right click and set the origin to the 3D
+[00:07:27] cursor. So here you set the here also
+[00:07:31] this part the 3D cursor. So it mirrors
+[00:07:35] this part. So now it should work easier.
+[00:07:40] Mirror, mirror on the wall. Boom. Now we
+[00:07:44] have a mirror modifiers.
+[00:07:48] That's that. Let's add here the clipping
+[00:07:50] on the body. Maybe also the head. Then
+[00:07:53] let's check the original.
+[00:07:57] Okay, it's a little bit smoother. It has
+[00:07:59] this bevel on the side. No problem.
+[00:08:01] Let's do that. So here's just extra cut.
+[00:08:04] As you can see the the I forot to add
+[00:08:08] shade smooth so it looks better here.
+[00:08:11] Also you can add it to the helmet. So
+[00:08:15] shade smooth so it looks better that
+[00:08:18] way. Okay. Sorry about that. But I will
+[00:08:21] add this extra edit. Okay. Thanks. Boom.
+[00:08:25] And here next step for me that we go
+[00:08:28] here and we add a second modifier level.
+[00:08:33] Then you can here go in the bevel and
+[00:08:36] the amount.
+[00:08:37] Let's see
+[00:08:40] maybe 05.
+[00:08:42] Let's try that.
+[00:08:45] Let's add also here a bevel
+[00:08:49] 05. And this is good that we then have
+[00:08:53] this kind of a nondestructive
+[00:08:55] way of adding the bevel. You can also in
+[00:09:00] some say add the bevel to the geometry
+[00:09:02] but I think this is quite good that you
+[00:09:05] don't destroy geometry. So what I
+[00:09:08] noticed that you have to check now these
+[00:09:12] are you have to put this merge off
+[00:09:15] because these are two together the legs
+[00:09:18] and check here the merge is off. So that
+[00:09:21] you can separate that and uh I think
+[00:09:24] here the merge is good to be to have on
+[00:09:27] but it merges the points that close
+[00:09:29] here. And anyway check that the uh merge
+[00:09:32] is then off here on the legs. Of course
+[00:09:36] you can then check if you want have a
+[00:09:39] different way of uh editing for example
+[00:09:42] the head. In one tutorial I noticed that
+[00:09:46] it could be a little bit difficult to
+[00:09:48] edit this part here. So we can create
+[00:09:52] this kind of a helmet part, extra helmet
+[00:09:55] part. It was kind of cool idea. So let's
+[00:09:57] do that now. So let's add the helmet.
+[00:10:00] And this here we will add plane mesh.
+[00:10:04] We'll build this forward. And let's uh
+[00:10:08] rotate it this
+[00:10:11] with the Y. And then we push control to
+[00:10:15] have this
+[00:10:17] five degree angles change. We move here
+[00:10:22] at the side. We scale it on the side of
+[00:10:26] the head. Let's bring it a little bit
+[00:10:29] closer. Closer.
+[00:10:32] And here we are going to the uh let's
+[00:10:36] scale it up a bit. Then we go to the
+[00:10:39] edit mode. Pick here the sides a little
+[00:10:42] bit maybe on the uh edge model. Then we
+[00:10:47] go here. We can extract E, E, and Y. So
+[00:10:53] it keeps on the Y axis.
+[00:10:56] Let's go top view
+[00:10:59] like like this.
+[00:11:02] Then E
+[00:11:04] Y
+[00:11:07] E on a Y. Let's do some kind of big E
+[00:11:11] and a Y.
+[00:11:15] We get this E and a Y. I'll just keep it
+[00:11:20] E and a Y. It's going to be E and a Y.
+[00:11:24] It's going to be really basic, but you
+[00:11:26] can use more time here.
+[00:11:30] How do you want to do it? What kind of
+[00:11:32] helmet that you are planning to do?
+[00:11:36] We got this way.
+[00:11:38] Then let's also add here a mirror
+[00:11:43] modifier. The plane right click set or
+[00:11:46] set origin to the 3D cursor.
+[00:11:49] The set axis. I also confused that
+[00:11:53] sometimes it goes like this.
+[00:11:56] This is going to be some kind of a
+[00:11:59] helmet. I don't know
+[00:12:02] why it's not like that. Okay.
+[00:12:05] some point I messed up. Don't mess up,
+[00:12:09] but you get the point. Not going to be
+[00:12:12] perfect this time. Then we are going to
+[00:12:15] go to uh
+[00:12:17] apply the mirror modification
+[00:12:20] and then go back to edit. We can check
+[00:12:23] these lines and put a face in it. F
+[00:12:28] edges
+[00:12:30] go
+[00:12:31] F. Then take the edge and push alt. We
+[00:12:38] get this first like here.
+[00:12:41] Then we extrude it. Extrude it on a jet.
+[00:12:47] Scale it.
+[00:12:49] Extrude it on a jet. Scale it. Extrude
+[00:12:53] it on a jet. Scale it. Extrude it on a
+[00:12:58] jet.
+[00:13:00] Scale it. Let's do weird
+[00:13:04] kind of a hat. Extrude it on a jet.
+[00:13:08] Scale it. Then we put a F on it with
+[00:13:12] extra face. Extrude it on a jet. Scale
+[00:13:16] it a bit.
+[00:13:18] Extrude on Jet.
+[00:13:22] Scale it. Okay. Here we have a weird
+[00:13:24] helmet here. You can then have this type
+[00:13:28] of helmet here. Helmet.
+[00:13:31] Okay, then we are going to add more how
+[00:13:37] you want to then edit for example the
+[00:13:40] arms. Let's do
+[00:13:43] other parts away for a while here and
+[00:13:46] let's go to the arms. Go with a tab with
+[00:13:49] the edit mode and then we can use the
+[00:13:51] loop cut. Then we go here in the edit
+[00:13:55] mode. CtrlR for the loop and then with
+[00:13:59] scroll wheel you can change how many
+[00:14:01] points you want here. This is the scroll
+[00:14:04] wheel but if you want then you can move
+[00:14:06] this but push sque then it keeps on
+[00:14:09] place the loop cut is is also here as a
+[00:14:13] tool. Then we going to toggle the X-ray
+[00:14:17] on so we see what we choose like this. A
+[00:14:22] quite good way of adding. You can
+[00:14:26] extrude along the normals
+[00:14:29] to have this kind of shape. Cool shape.
+[00:14:32] For example, like this in or out. Then
+[00:14:36] we can extrude up more normals. Let's
+[00:14:40] make a big shoulders
+[00:14:44] extrude.
+[00:14:46] So this extrude is good option. Then you
+[00:14:48] can also of course just add for example
+[00:14:53] this bevels this kind of a bevel. It's
+[00:14:57] good tool to add more shape bevel tool.
+[00:15:02] One could also with a knife for
+[00:15:04] interesting
+[00:15:08] shapes
+[00:15:10] maybe a moronic like this.
+[00:15:15] Then we can for example extrude this,
+[00:15:18] scale it.
+[00:15:21] So you can create quite cool shapes with
+[00:15:24] the just the knife tool. Then you can go
+[00:15:29] here for example
+[00:15:32] shape. So these are really cool tools to
+[00:15:36] edit model. So these are the tools. Then
+[00:15:40] you can go through
+[00:15:42] also the legs. same point. Add some loop
+[00:15:47] cutsesque.
+[00:15:49] Let's then choose here and scale it. For
+[00:15:53] example, for the legs base mode here.
+[00:15:57] Extrude.
+[00:15:59] Scale. Weird. Edit.
+[00:16:06] Just to show you guys possibilities here
+[00:16:09] of editing this.
+[00:16:13] Okay.
+[00:16:14] Well, of course. Then if you go to the
+[00:16:19] torso,
+[00:16:20] it's a little bit maybe trickier because
+[00:16:24] of course here moves a little bit
+[00:16:27] different the center part how it uh
+[00:16:31] mirrors. But you have to then just, how
+[00:16:34] should I say, figure it out how it works
+[00:16:37] because
+[00:16:41] it's not too complicated. You have to
+[00:16:44] then check how you move the shapes. So
+[00:16:48] then you just edit your model. Let's
+[00:16:50] hide the uh original from the back. You
+[00:16:54] have all the models here. Here's the
+[00:16:56] cool dude. And of course before I think
+[00:16:59] this is then good part to maybe uh copy
+[00:17:03] all to maybe add a copy from the whole
+[00:17:06] dude. Then you can save it because now
+[00:17:09] we are going to apply the modifiers
+[00:17:13] because at least we going to we would
+[00:17:15] left our we'll apply the mirror modifi
+[00:17:17] mod modificator here. We apply that and
+[00:17:20] for the leg we also apply the uh leg
+[00:17:25] modify. Okay. Then we see that it's all
+[00:17:27] already in the all both part are se left
+[00:17:31] arm. We go in the edit mode. We choose a
+[00:17:34] right arm I mean and then we press E by
+[00:17:39] selection. So that now we have separated
+[00:17:42] the uh right arm. So we rename
+[00:17:46] this one to right arm. And here we go
+[00:17:50] also here in this selection. This is
+[00:17:53] always a little bit trickier.
+[00:17:55] the part I don't like.
+[00:18:02] It's a little bit tricky this selection
+[00:18:04] that you select also. You can keep maybe
+[00:18:06] small cap here so it's not so difficult.
+[00:18:10] You can have a small cap here maybe.
+[00:18:13] Anyway, I got this. Then we put the P
+[00:18:16] separate by selection. Then we have
+[00:18:18] this. We rename this to the right leg.
+[00:18:24] Okay. So now we have the parts. We have
+[00:18:26] the helmet. We have the head. We have
+[00:18:30] left arm, right arm, right leg. We have
+[00:18:34] all the parts ready. So just a quick
+[00:18:37] edit here. Addition that I made one
+[00:18:39] video of adding this model previously
+[00:18:41] made that I this was connected the legs
+[00:18:45] too much. So I edited the rig a bit. so
+[00:18:49] that they are a little bit separated and
+[00:18:52] it was easier to separate the whole
+[00:18:53] parts. So I think this is really
+[00:18:55] important now in the face that you check
+[00:18:57] that these aren't together like in my
+[00:19:00] early video but just check that there's
+[00:19:02] a small gap between the legs. Then I'm
+[00:19:04] going to select all parts not the uh
+[00:19:08] original. Then we go file export as OBJ
+[00:19:12] file. We will like
+[00:19:15] new avatar. Then we put the selection
+[00:19:19] only. Then we change this forward axis
+[00:19:22] to set because then it gets wrong
+[00:19:25] direction in the Roblox studio. We go
+[00:19:29] here. This is Y. And we keep the object
+[00:19:35] groups. Then we export. Boom. Now we
+[00:19:38] have OB OBJ ready. Let's go back to
+[00:19:41] Roblox Studio. Boom. Into the import 3D.
+[00:19:45] And we go. First thing you will do here,
+[00:19:49] we will rename all the parts.
+[00:19:51] Well,
+[00:19:56] like this
+[00:19:59] is important.
+[00:20:11] Okay,
+[00:20:12] we're ready to import. Now we have our
+[00:20:15] model here. Boom.
+[00:20:18] Yeah, we're in the game. Sort of. Good.
+[00:20:23] Then we have all the parts here. Then
+[00:20:25] you go to the torso part. You duplicate
+[00:20:28] the torso. Rename it to humanoid
+[00:20:35] root parts.
+[00:20:37] And here under here down in
+[00:20:40] transparency, you put that into one.
+[00:20:43] Okay, that's that. Then actually then
+[00:20:47] you go into the plugins and you have to
+[00:20:50] install this edit rig. It's free. You
+[00:20:53] have to install this rig rig edit light.
+[00:20:57] It's a uh free plugin. You can check the
+[00:21:00] details how to uh add that. Then you go
+[00:21:05] and open the rig edit. So we make the
+[00:21:07] rig. You choose the human root part and
+[00:21:11] then you choose torso. You create a
+[00:21:14] joint. Then you again you might not root
+[00:21:18] but right leg, right arm,
+[00:21:22] left leg, left arm,
+[00:21:29] Then we have all the rudimentary joints.
+[00:21:31] Then we have this helmet here. So you
+[00:21:34] can go head and helmet. Let's weld these
+[00:21:38] together so they keep put. And now you
+[00:21:41] here in this point you can change the
+[00:21:43] point that you want to where the joint
+[00:21:46] is moving. So here it's better here up
+[00:21:50] here.
+[00:21:54] I think this looks good.
+[00:21:57] Looks like a rig. That's that. Then you
+[00:22:01] close it. Go to the avatar. Then here
+[00:22:06] you rename this to start.
+[00:22:11] And here you then add a humanoid in
+[00:22:14] there. And we have a humanoid there.
+[00:22:16] Boom. Then you go here. Your rig is kind
+[00:22:20] of ready. And then you can start
+[00:22:21] animating the dude. Go here. Select rig.
+[00:22:25] Go here.
+[00:22:27] Let's make real a really basic
+[00:22:30] animation. I will not use much time
+[00:22:31] here. Um which you go to 0
+[00:22:38] plus 40
+[00:22:41] 401
+[00:22:46] doesn't matter now
+[00:22:48] 30
+[00:22:50] like this rolls like this then we go
+[00:22:54] into 60
+[00:22:59] I don't know I have to learn more about
+[00:23:01] the animations at some point, but this
+[00:23:04] was just I will just add here
+[00:23:07] really basic
+[00:23:10] animations like this.
+[00:23:14] Let's see if it looks boom boom boom.
+[00:23:17] Then let's go to the zero
+[00:23:22] and let's go neutral.
+[00:23:25] I don't know what's the correct way of
+[00:23:28] doing this.
+[00:23:32] just test. Boom. Boom. Boom.
+[00:23:35] Then it was important. Here is the
+[00:23:37] looping.
+[00:23:40] It's Yeah, but it does something. Okay,
+[00:23:43] that's the important part. Then go here.
+[00:23:47] You pl publish to Roblox.
+[00:23:51] Boom. Boom. Boom. And it's here. Copy
+[00:23:54] this ID
+[00:23:56] to yourself.
+[00:23:59] Then we have one animation ready. Then
+[00:24:02] we go to the starter player started play
+[00:24:06] started character scripts. We add here
+[00:24:10] the script. Okay. Hello world. Then I
+[00:24:14] found this quite basic script which
+[00:24:17] worked for me. You can check better
+[00:24:19] scripts for R six but this is what I
+[00:24:21] found. This is just to get it working.
+[00:24:23] Let's copy this.
+[00:24:26] Go here. Paste here. And then
+[00:24:31] go up here,
+[00:24:33] copy your animation ID and here in walk
+[00:24:37] animation,
+[00:24:39] paste it here.
+[00:24:42] Boom.
+[00:24:44] That's that. Then go to your starter
+[00:24:48] character in the explorer. Drag it all
+[00:24:51] the way. Start the player and let's see
+[00:24:53] what happens. Will it work? Boom.
+[00:25:00] It's a kind of uh weird. It takes a
+[00:25:03] little bit while maybe I'll figure out
+[00:25:05] that in someday. But anyway, as you can
+[00:25:08] see,
+[00:25:10] maybe it's just the timing, but it
+[00:25:13] works.
+[00:25:15] It doesn't have any other animation. You
+[00:25:17] can then animate all the other and use
+[00:25:19] the same method. So, I got cut got cut
+[00:25:22] got cut got cut this far. Let's see what
+[00:25:24] what I'll end up with. Maybe I'll at
+[00:25:26] some point I'll make my own character
+[00:25:28] and maybe I'll publish it in the Roblox
+[00:25:31] store. I don't know. I'm just playing
+[00:25:34] around with this idea and this kind of a
+[00:25:37] new skill to have. But it this has been
+[00:25:40] fun time learning this new applications
+[00:25:44] and how to make it work. But then we can
+[00:25:48] I think I will go into other tutorials
+[00:25:51] later, learn more about coloring and
+[00:25:54] texturing and these kind of things for
+[00:25:56] Roblox characters maybe if there's any
+[00:25:58] interest for you from you guys. Okay.
+[00:26:01] Anyway, please like and subscribe and
+[00:26:04] share and uh have a nice rest of the
+[00:26:07] year. Okay, see you guys. Okay, bye bye
+[00:26:12] bye bye bye bye bye bye.
+[00:26:17] [Music]

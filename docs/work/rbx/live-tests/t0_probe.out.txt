@@ -1,0 +1,8 @@
+state=COMPLETE error=None results={"results": []}
+[OUTPUT] 2026-10-10T04:20:28.037Z task.wait ok 0.5157696619862691
+[OUTPUT] 2026-10-10T04:20:28.037Z Source readable true 443
+[OUTPUT] 2026-10-10T04:20:28.037Z LoadStringEnabled false LoadStringEnabled is not a valid member of ServerScriptService "ServerScriptService"
+[OUTPUT] 2026-10-10T04:20:28.037Z loadstring false loadstring() is not available
+[OUTPUT] 2026-10-10T04:20:28.037Z GetSortedMap true Instance
+[OUTPUT] 2026-10-10T04:20:28.07Z REAL key GetAsync (read-only) true nil nil
+[OUTPUT] 2026-10-10T04:20:28.103Z GetRangeAsync true 0

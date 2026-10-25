@@ -1,0 +1,13 @@
+state=COMPLETE error=None results={"results": []}
+[OUTPUT] 2026-10-10T04:22:57.383Z ModuleScripts (RS/SSS/SS/RF): 59  Scripts+LocalScripts in place: 119
+[ERROR] 2026-10-10T04:22:57.392Z ReplicatedStorage.ShopService:95: attempt to index nil with 'GetAttributeChangedSignal'
+    Stack Begin
+    Script 'ReplicatedStorage.ShopService', Line 95
+    Stack End
+[OUTPUT] 2026-10-10T04:22:57.392Z REQUIRE ERROR ReplicatedStorage.ShopService Requested module experienced an error while loading
+[OUTPUT] 2026-10-10T04:22:57.398Z require results: 58 ok, 1 errored, 0 still yielding after 4s
+[OUTPUT] 2026-10-10T04:22:58.4Z warnings/errors emitted while loading: 1
+[OUTPUT] 2026-10-10T04:22:58.4Z    Enum.MessageType.MessageError ReplicatedStorage.ShopService:95: attempt to index nil with 'GetAttributeChangedSignal'
+    Stack Begin
+    Script 'ReplicatedStorage.ShopService', Line 95
+    Stack End

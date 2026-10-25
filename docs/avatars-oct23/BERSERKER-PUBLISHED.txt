@@ -1,0 +1,2 @@
+426
+Berserker avatar + Rage blessing (roar + leap-slam + rage), SOP Test v426 PRIVATE, md5 eec9a774 (download-back identical). History: v422 first Berserker publish (05:22Z); v423 added the leap; v424 grounded targets only; v425 lands him properly; v426 never leaps at anyone down at the water line (bots in the water stood 'on' the submerged pillar bases). Built on v421 (Chronos v416 + Hot Potato v421). Rollbacks: surviveonpillars-TEST-pre-v422.rbxl (= v421, no Berserker), -pre-v423 (= v422), -pre-v424, -pre-v425, -pre-v426 (= v425). Task d7f29b4b.

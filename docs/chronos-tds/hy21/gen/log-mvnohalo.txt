@@ -1,0 +1,4 @@
+[   1.4s] submit 200 {"status":"IN_QUEUE","request_id":"01a1600f-9f00-7693-9d6c-d4db0d951807","response_url":"https://queue.fal.run/fal-ai/hunyuan3d/requests/01a1600f-9f00-7693-9d6c-d4db0d951807","status_url":"https://queue.fal.run/fal-ai/hunyuan3d/requests/01a1600f-9f00-7693-9d6c-d4db0d951807/status","cancel_url":"https://queue.fal.run/fal-ai/hunyuan3d/requests/01a1600f-9f00-7693-9d6c-d4db0d951807/cancel","logs":null,"metrics":{},"queue_position":0,"user_queue_position":0,"user_queued_count":1}
+[  32.9s] result 200 {"model_mesh":{"url":"https://v3b.fal.media/files/b/0aaf4f76/0T5U6tc_tWYvqbFrGLsJN_multiview_mesh-1792613008-441001.glb","content_type":"model/gltf-binary","file_name":"multiview_mesh-1792613008-441001.glb","file_size":4866244},"seed":441001}
+[  33.5s] saved /home/user/tab/files/game/chronos-tds/hy21/gen/mvnohalo_model_mesh.glb 4866244
+[  33.5s] END

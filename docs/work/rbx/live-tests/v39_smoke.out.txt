@@ -1,0 +1,8 @@
+COMPLETE None {"results": [39]}
+OUTPUT PlaceVersion 39
+OUTPUT KitHandler 50/100/250 true true true Legendary counter true rate limit true
+OUTPUT DataManager legendaryPityCounter load+save+default true DataSaveCore present true
+OUTPUT RollView v39 true true true true
+OUTPUT RollViewV38 kept disabled true V37 disabled true
+OUTPUT ShopView OpenSection true HudSkin cash true
+OUTPUT require SopUI true

@@ -1,0 +1,6 @@
+REPLACE ServerScriptService.DataManager night/v73/new/DataManager.lua night/v73/old/DataManager.lua
+REPLACE ServerScriptService.LeaderboardManager night/v73/new/LeaderboardManager.lua night/v73/old/LeaderboardManager.lua
+REPLACE ServerScriptService.InventoryManager night/v73/new/InventoryManager.lua night/v73/old/InventoryManager.lua
+REPLACE StarterGui.DailyRewardsGUI.DailyView night/v73/new/DailyView.lua night/v73/old/DailyView.lua
+REPLACE StarterGui.HUD.DailyRewards.DailyRewardHandler night/v73/new/DailyRewardHandler.lua night/v73/old/DailyRewardHandler.lua
+REPLACE ServerScriptService.LikeForRewardServer night/v73/new/LikeForRewardServer.lua night/v73/old/LikeForRewardServer.lua

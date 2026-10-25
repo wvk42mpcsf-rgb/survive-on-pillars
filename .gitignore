@@ -1,0 +1,46 @@
+# --- credentials / secrets: never commit ---
+.env
+.env.*
+*.env
+.rbxsec
+*rbxsec*
+*ROBLOSECURITY*
+*cookie*
+*cookies*
+*token*
+*secret*
+*credential*
+*password*
+*.pem
+*.key
+*.p12
+*.har
+.netrc
+auth-handoff.log
+*auth*.log
+# --- client dumps / captures ---
+*.dump
+*.data
+realclient/
+**/net/dump/
+# --- caches, temp, build junk ---
+__pycache__/
+*.pyc
+.cache/
+**/w/
+**/w2/
+**/w3/
+**/tmp/
+*.tmp
+*.blend1
+*.log
+*.out
+.DS_Store
+# --- render bulk ---
+**/vid/
+**/vid_l/
+**/clip*/
+**/frames/
+*.npz
+*.npy
+# --- size guard: GitHub rejects >100 MB; keep files under 50 MB ---

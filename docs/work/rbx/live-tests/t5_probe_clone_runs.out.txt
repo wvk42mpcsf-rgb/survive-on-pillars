@@ -1,0 +1,3 @@
+state=FAILED error={'code': 'SCRIPT_ERROR', 'message': "The current thread cannot write 'RunContext' (lacking capability Plugin)"} results=null
+[OUTPUT] 2026-10-10T04:22:38.786Z before: GlobalLuck2x nil
+[OUTPUT] 2026-10-10T04:22:41.788Z after clone+3s: GlobalLuck2x nil GlobalLuckEndsAt nil RunContext Enum.RunContext.Legacy

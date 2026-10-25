@@ -1,0 +1,1 @@
+NEW StarterPlayer.StarterPlayerScripts FirstTimeHint LocalScript day/v83/new/FirstTimeHint.lua

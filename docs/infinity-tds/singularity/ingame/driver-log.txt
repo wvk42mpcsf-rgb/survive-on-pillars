@@ -1,0 +1,30 @@
+    0.0 15:12:51 start
+   55.4 15:13:46 dismiss click
+   60.9 15:13:51 dismiss click
+   66.3 15:13:57 dismiss click
+   72.3 15:14:03 cycle 1: Q HOLD start (full charge)
+   77.1 15:14:08 Q release (full)
+   96.4 15:14:27 Q tap
+  117.1 15:14:48 cycle 2: Q HOLD start (full charge)
+  121.9 15:14:52 Q release (full)
+  141.2 15:15:12 Q tap
+  161.9 15:15:33 cycle 3: Q HOLD start (full charge)
+  166.7 15:15:37 Q release (full)
+  186.1 15:15:57 Q tap
+  205.8 15:16:16 jump
+  206.8 15:16:17 cycle 4: Q HOLD start (full charge)
+  211.5 15:16:22 Q release (full)
+  230.9 15:16:41 Q tap
+15:17:20.651 zoom-in-2
+15:17:21.369 M2 Q HOLD start
+15:17:26.115 M2 Q release full
+15:17:46.335 M2 Q tap
+15:18:06.218 M2 Q HOLD start
+15:18:10.979 M2 Q release full
+15:18:31.206 M2 Q tap
+15:18:51.098 M2 Q HOLD start
+15:18:55.836 M2 Q release full
+15:19:16.057 M2 Q tap
+15:19:35.951 M2 Q HOLD start
+15:19:40.697 M2 Q release full
+15:20:00.911 M2 Q tap

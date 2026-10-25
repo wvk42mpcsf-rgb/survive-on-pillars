@@ -1,0 +1,8 @@
+COMPLETE None {"results": [19]}
+OUTPUT PlaceVersion 19
+OUTPUT LocalScript InventoryUISetupLegacy disabled
+OUTPUT LocalScript PotionsClient enabled
+OUTPUT LocalScript ItemsView enabled
+OUTPUT SopUI true FX true
+OUTPUT require SopUI true 
+OUTPUT BattlePassData true 25 3000

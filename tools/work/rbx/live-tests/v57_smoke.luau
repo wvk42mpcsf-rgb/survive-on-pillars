@@ -1,0 +1,5 @@
+print("PlaceVersion", game.PlaceVersion)
+local SSS = game:GetService("ServerScriptService")
+print("v57 fx", SSS:FindFirstChild("AbilityFX") ~= nil, SSS.KitAbilityHandler.Source:find("castEv", 1, true) ~= nil, SSS.PassiveKits.Source:find("castEv", 1, true) ~= nil)
+print("v57 feel", game.StarterPlayer.StarterPlayerScripts.AbilityFeel.Source:find("FeelChargeBadge", 1, true) ~= nil)
+print("v56 kept", SSS.KitAbilityHandler.Source:find("Phased", 1, true) ~= nil, "DataSaveCore", SSS:FindFirstChild("DataSaveCore") ~= nil)

@@ -1,0 +1,5 @@
+REPLACE ServerScriptService.RoundSystem bugfix/v58/src/RoundSystem.lua bugfix/v58/old/RoundSystem.lua
+REPLACE ServerScriptService.ItemHandler bugfix/v58/src/ItemHandler.lua bugfix/v58/old/ItemHandler.lua
+REPLACE ServerScriptService.KitAbilityHandler bugfix/v58/src/KitAbilityHandler.lua bugfix/v58/old/KitAbilityHandler.lua
+REPLACE ServerScriptService.DataManager bugfix/v58/src/DataManager.lua bugfix/v58/old/DataManager.lua
+REPLACE ServerScriptService.ShopPurchaseHandler bugfix/v58/src/ShopPurchaseHandler.lua bugfix/v58/old/ShopPurchaseHandler.lua

@@ -1,0 +1,6 @@
+REPLACE StarterGui.BrainrotUI.RewardsView /home/user/tab/work/rbx/bugfix/v48/RewardsView.lua /home/user/tab/work/rbx/bugfix/v48/RewardsView.old.lua
+REPLACE ServerScriptService.DataManager /home/user/tab/work/rbx/bugfix/v48/DataManager.lua /home/user/tab/work/rbx/bugfix/v48/DataManager.old.lua
+REPLACE ServerScriptService.KitHandler /home/user/tab/work/rbx/bugfix/v48/KitHandler.lua /home/user/tab/work/rbx/bugfix/v48/KitHandler.old.lua
+REPLACE StarterGui.DailyRewardsGUI.DailyView /home/user/tab/work/rbx/bugfix/v48/DailyView.lua /home/user/tab/work/rbx/bugfix/v48/DailyView.old.lua
+REPLACE ReplicatedStorage.ShopConfig /home/user/tab/work/rbx/bugfix/v48/ShopConfig.lua /home/user/tab/work/rbx/bugfix/v48/ShopConfig.old.lua
+NEW ServerScriptService InviteRewards Script /home/user/tab/work/rbx/bugfix/v48/InviteRewards.lua

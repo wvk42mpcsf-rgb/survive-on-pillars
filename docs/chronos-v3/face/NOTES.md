@@ -1,0 +1,6 @@
+Chronos face texture v3 (Oct 22 2026, helper 0c8f9610 for pass-3 f1ae260e)
+- Chronos_BaseColor_1024_v3.png = Chronos_BaseColor_1024.png with ONLY head front-face texels changed (9,815 px; 0 px changed outside the head's visible-face UV texels + 2px gutter; 0 px in any other part's UV islands). Uploaded as Image asset 113287563906061 (ChronosFaceV3), moderation Approved (ids.json).
+- Edits: skin creases/AI noise flattened (normalized-gaussian skin fill, outlines/mouth/brows/beard/hair untouched); glowing eye = flat #00F0FF almond with thin dark rim; squint eye = white almond, navy iris, black pupil, white catch-light, dark lash line.
+- Glowing eye is at OBJ/Skin_Head -X (viewer's RIGHT in a front view = character's LEFT, Roblox RightVector=+X). Same eye as the concept + approved model; kept in place.
+- Neon lens (Skin_Head local, studs, Roblox axes): CFrame.fromMatrix(Vector3.new(-0.2582,0.0117,-0.6075), Vector3.new(-0.8013,0,0.5982), Vector3.new(-0.1412,0.9717,-0.1892)) -> its Z axis = surface normal (-0.5813,-0.2361,-0.7787). Ellipsoid 0.32 x 0.24 x 0.08 (Part + SpecialMesh Sphere, or a Ball-ish MeshPart). Painted glow area spans 0.40 x 0.28 studs, centre (-0.272,0.010,-0.584) on the surface.
+- render_face.py (Blender at /home/user/opt/blender-4.2.3-linux-x64) + plate.json reproduce the renders.

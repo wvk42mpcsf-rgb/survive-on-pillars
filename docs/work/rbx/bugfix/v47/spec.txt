@@ -1,0 +1,4 @@
+REPLACE ServerScriptService.RoundSystem /home/user/tab/work/rbx/bugfix/v47/RoundSystem.lua /home/user/tab/work/rbx/bugfix/v45/RoundSystem.lua
+REPLACE ServerScriptService.DataManager /home/user/tab/work/rbx/bugfix/v47/DataManager.lua /home/user/tab/work/rbx/bugfix/v42src/ServerScriptService.DataManager.lua
+REPLACE StarterGui.SettingsGUI.SettingsController /home/user/tab/work/rbx/bugfix/v47/SettingsController.lua /home/user/tab/work/rbx/bugfix/v42src/StarterGui.SettingsGUI.SettingsController.lua
+DISABLE ServerScriptService.PurchaseHandler

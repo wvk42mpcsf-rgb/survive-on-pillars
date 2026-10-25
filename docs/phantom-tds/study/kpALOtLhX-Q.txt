@@ -1,0 +1,507 @@
+[00:00:00] in this video I'm going to be using
+[00:00:01] blender 4.0 to create the Roblox
+[00:00:04] character renders I'm also going to be
+[00:00:06] using the Roblox starter rigs made by
+[00:00:08] softy so if you guys want you can put in
+[00:00:10] zero for the price click I want this and
+[00:00:12] it will send the download to your email
+[00:00:14] I am also going to be using a Roblox
+[00:00:16] plug-in so to get to that hit create Hit
+[00:00:19] store make sure you click on plugins and
+[00:00:22] if you type in load you're going to find
+[00:00:25] the load character light version so you
+[00:00:27] go click on that and click try in studio
+[00:00:30] and that is all you're going to need for
+[00:00:32] this tutorial the first thing you want
+[00:00:33] to do is to make sure you have your
+[00:00:35] actual Avatar equip that you want to
+[00:00:37] have rendered once you have it equipped
+[00:00:38] you want to go to create go to the
+[00:00:41] Creations Tab and then what you want to
+[00:00:43] do is go and create an experience so
+[00:00:45] once Roblox Studio has fully opened up
+[00:00:47] you could go and delete the spawn pl we
+[00:00:49] do not need that at all then what you
+[00:00:51] want to do is go up to the very top
+[00:00:52] click on the plugins tab then you should
+[00:00:55] see the load character plugin from
+[00:00:56] already Pro click on that if to pop open
+[00:00:59] this tab where you can go highlight the
+[00:01:00] name and basically put in your Roblox
+[00:01:02] username make sure you go and check
+[00:01:04] spawn at origin and spawn as R six R15
+[00:01:07] will not work for this unfortunately
+[00:01:09] then you can go and close the tab and as
+[00:01:11] you can see our Avatar is partially in
+[00:01:13] the ground what you want to do is click
+[00:01:15] on the Home tab click on move and
+[00:01:18] slightly raise the character up to right
+[00:01:20] where the foot is roughly on the ground
+[00:01:22] from here make sure you go and deselect
+[00:01:24] everything by just clicking off into the
+[00:01:25] sky and if we go into the Explorer tab
+[00:01:28] we will click down on our Roblox
+[00:01:30] username and we are going to highlight
+[00:01:31] every single accessory our character has
+[00:01:33] to offer so basically hats hairs back
+[00:01:37] bling anything like that select it and
+[00:01:39] only those then you want to right click
+[00:01:41] go down to export selection and for me I
+[00:01:44] like going to the desktop I'm going to
+[00:01:46] right click and I'm going to go and
+[00:01:48] create a new folder and call it Roblox
+[00:01:50] blender I'm then going to open up this
+[00:01:51] folder called Roblox blender and create
+[00:01:53] a new folder called outfit textures make
+[00:01:57] sure to go and open that up and we're
+[00:01:58] going to title these hats then all you
+[00:02:01] have to do is click save and once it's
+[00:02:03] saved you can delete all the hats and
+[00:02:05] accessories now from here the next thing
+[00:02:07] you want to do is go and right click on
+[00:02:09] your Roblox username in the Explorer tab
+[00:02:12] come down to export selection and we're
+[00:02:15] going to call this texture then go and
+[00:02:17] hit save then after that if you want to
+[00:02:19] you can delete everything else and close
+[00:02:21] out of Roblox Studio once you are done
+[00:02:23] closing Roblox Studio the first thing I
+[00:02:24] want you to do is to open up the Roblox
+[00:02:26] blender file I had to create double
+[00:02:28] click it open it up and make sure to go
+[00:02:31] and paste in the Roblox starter rig file
+[00:02:33] that I had you guys go and download
+[00:02:35] double click on the Roblox starter rigs
+[00:02:38] click on Rigs and then from here you can
+[00:02:40] choose whichever type of rig you want to
+[00:02:42] go and use there's a 2.0 rig the blocky
+[00:02:44] rig boy rig girl rig man rig superhero
+[00:02:47] rig and the woman rig so whichever rig
+[00:02:49] you want to go and use feel free to go
+[00:02:51] and double click on it for the purpose
+[00:02:52] of this video I'm going to be clicking
+[00:02:54] on the blocky rig so make sure to go
+[00:02:56] double click it and it will go and open
+[00:02:58] up something like this for whatever rig
+[00:03:00] you decided to choose now just in case
+[00:03:01] you're new to blender I will be going
+[00:03:03] over a few of the controls on how to
+[00:03:05] move around the blender rig space so if
+[00:03:07] you hold down the scroll wheel on your
+[00:03:09] mouse you'll be able to go and look
+[00:03:11] around the rig as you guys can see here
+[00:03:13] you go look up down left right anywhere
+[00:03:16] you want to go and look if you want to
+[00:03:18] go and zoom in use a scroll wheel to
+[00:03:21] zoom in and to zoom out really simple
+[00:03:24] and nice if you if you're really zoomed
+[00:03:26] in and let's say you want to go and see
+[00:03:27] the head hold down the shift key then
+[00:03:30] hold down the scroll wheel on your mouse
+[00:03:32] and look up and it will look out
+[00:03:34] wherever you want to go this of course
+[00:03:36] works if you're slanted and it will move
+[00:03:37] it like it's in a flat surface then of
+[00:03:39] course you can let go of the shift and
+[00:03:41] look around just to make sure everything
+[00:03:42] is in position the first thing you're
+[00:03:44] going to want to do is to make sure
+[00:03:45] nothing is selected so if everything is
+[00:03:47] highlighted like this make sure to go
+[00:03:49] and click off in an empty space what you
+[00:03:51] want to do next is go and click on the
+[00:03:53] head from here we're going to go up to
+[00:03:55] the shading tab go and click on that and
+[00:03:57] from there you should see this entire
+[00:03:58] rig layout and what we want to do is
+[00:04:00] hold down the scroll wheel to move it
+[00:04:02] around then of course you could zoom in
+[00:04:03] by scrolling in on the scroll wheel we
+[00:04:05] want to focus on the main texture though
+[00:04:07] make sure to go and hit the X cuz we do
+[00:04:09] not need this texture as you can see the
+[00:04:11] entire Roblox rig is should to be
+[00:04:12] turning black if it's not turning black
+[00:04:15] if you go to the top right you will see
+[00:04:17] that uh there are four circles here make
+[00:04:19] sure you have the viewport shading one
+[00:04:22] selected after that what you want to do
+[00:04:24] is click the open file it will open up
+[00:04:26] your file and you want to go to where
+[00:04:28] you saved your Roblox blender folder
+[00:04:31] double click it go to the outfit
+[00:04:33] textures file I had to create open that
+[00:04:35] up and what you want to do is select the
+[00:04:37] first texture that has your username
+[00:04:39] click on that and click open image now
+[00:04:42] as you can see this is my entire Roblox
+[00:04:44] Avatar texture and it looks pretty good
+[00:04:46] to me one thing that might happen is
+[00:04:48] let's say you go and open it up and for
+[00:04:49] some reason you select the wrong one if
+[00:04:51] you open the image up it might look
+[00:04:53] really wrong just like this in that case
+[00:04:55] you can just go hit X and open up the
+[00:04:57] specific file that actually has your
+[00:04:59] Roblox character texture once you have
+[00:05:01] that opened up go to the top and click
+[00:05:04] on the layout tab now if you're
+[00:05:05] wondering why you don't see your Roblox
+[00:05:07] character texture what you have to do is
+[00:05:09] go to the top right and how I mentioned
+[00:05:11] that there's those four circles make
+[00:05:13] sure you click on the third one which is
+[00:05:14] the viewport shading once you click on
+[00:05:16] that it should load up your Roblox
+[00:05:17] character texture and as you can see it
+[00:05:19] looks pretty good to me the next thing
+[00:05:21] we're going to want to do is to import
+[00:05:23] any accessories that we have which may
+[00:05:24] include hats hair and any back bling you
+[00:05:26] may have to do that go to the top left
+[00:05:29] and click on a file go down to import
+[00:05:33] and you want to go to wave front. obj
+[00:05:36] click on that then you want to go and
+[00:05:38] locate the Roblox blender file I had to
+[00:05:40] create open that up go to outfit
+[00:05:43] textures then what you want to do is
+[00:05:46] click on hats. obj or whatever you name
+[00:05:49] the hats I had you export in Roblox
+[00:05:50] Studio you then want to go over to the
+[00:05:53] options Tab and make sure you split by
+[00:05:54] group this makes sure that every single
+[00:05:57] accessory is going to be its own
+[00:05:58] individual piece so the Hat will be
+[00:06:00] separate the hair will be separate and
+[00:06:02] the back accessory will be separate as
+[00:06:04] well which in my instance is going to be
+[00:06:05] the wings once you have all these
+[00:06:07] settings selected go and click import
+[00:06:09] wavefront obj now as you can see the
+[00:06:11] hats are now fully imported and
+[00:06:13] basically what we're able to do is we
+[00:06:15] can move the hair by itself we can move
+[00:06:17] the Hat by itself and we can also move
+[00:06:19] the wings just by itself and it will no
+[00:06:21] longer be a complete group but as you
+[00:06:23] can see the Hat could be a little bit
+[00:06:25] higher in my opinion so what we're going
+[00:06:26] to do is we're going to click on one and
+[00:06:29] hold shift and select all of the
+[00:06:30] accessory pieces make sure you're on the
+[00:06:33] Move tool so that we can go and slightly
+[00:06:35] raise it up just to make sure it looks
+[00:06:37] good from our own perspective from there
+[00:06:39] you could go and click off on an empty
+[00:06:41] space in the workspace now the next
+[00:06:43] thing we want to do is to make sure we
+[00:06:44] attach the hair and the hat to the neck
+[00:06:47] piece so how we're going to do that is
+[00:06:49] first we're going to go click on the
+[00:06:51] gear icon it will highlight the entire
+[00:06:52] rig go up to object mode click on it and
+[00:06:56] go down to pose mode then click off on a
+[00:06:59] empty space just so nothing is selected
+[00:07:01] what you want to do now is go over to
+[00:07:03] the right to the scene collection and
+[00:07:05] you want to click on the hair and the
+[00:07:07] hat first so first you want to go and
+[00:07:08] click on handle one which is going to be
+[00:07:10] our hat then we're going to hold control
+[00:07:12] and click on handle three which is going
+[00:07:14] to be our hair then if we zoom in as you
+[00:07:16] can see we have this very specific neck
+[00:07:18] piece then we want to go and hold shift
+[00:07:19] and click on that neck piece as you can
+[00:07:21] see it is highlighted now if you don't
+[00:07:23] see an arrow you could go and have the
+[00:07:25] move tool selected so just so you know
+[00:07:26] you have the right part selected you
+[00:07:28] then want to go and hit contrl p on your
+[00:07:31] keyboard and go down and click on bone
+[00:07:34] what this will do is make the hair and
+[00:07:36] the hat fully attached to the neck piece
+[00:07:39] so if we go to the rotate tool we'll
+[00:07:41] click that if I rotated my head back and
+[00:07:43] forth it is fully attached to the neck
+[00:07:46] joint the next thing we're going to want
+[00:07:47] to go and do is to attach These Wings to
+[00:07:50] the chest piece of our Roblox rig to do
+[00:07:52] that make sure you go click off on the
+[00:07:54] empty part in the scene selection so
+[00:07:56] that nothing is selected at all you then
+[00:07:58] want to go and click on Whatever item is
+[00:08:00] called the wings in this case it's going
+[00:08:02] to be handled too we then want to go and
+[00:08:04] click on the chest piece and as you can
+[00:08:07] see we have a rotate one there if you
+[00:08:08] don't see the rotate you can go and
+[00:08:10] click on the rotate tool just to make
+[00:08:12] sure you have the specific one selected
+[00:08:14] go and hit contrl p and click bone this
+[00:08:17] makes it so that if we go and move our
+[00:08:19] body the wings will be attached to the
+[00:08:21] chest piece now from there everything
+[00:08:23] should be fully attached to our Roblox
+[00:08:25] Avatar if you have something selected
+[00:08:27] make sure to click off on a random scene
+[00:08:29] select here then what we want to do is
+[00:08:31] go up to the top left click on pose mode
+[00:08:34] and come back to object mode now from
+[00:08:36] here if you would like to go and save
+[00:08:37] this specific Roblox rig what you can do
+[00:08:39] is go to the top left and click on file
+[00:08:42] click on save as locate your original
+[00:08:44] Roblox blender folder open that up and
+[00:08:47] then go and call this whatever your
+[00:08:49] Roblox name is so I'm just going to call
+[00:08:51] this sore Viper rig just cuz that's what
+[00:08:53] my Roblox account has called and then
+[00:08:55] click save as and whenever you go and
+[00:08:57] want to open this up again let's say we
+[00:08:59] go and close blender all we have to do
+[00:09:01] is loc at our Roblox blender folder open
+[00:09:03] it up and then as you can see we have
+[00:09:05] our sore Viper rig double click that and
+[00:09:08] it should open up the exact same file
+[00:09:10] that we were working in as you can see
+[00:09:12] if you do not see the texture that could
+[00:09:13] be because you're in the second mode so
+[00:09:15] if it looks like this make sure you go
+[00:09:17] to the top right and make sure you click
+[00:09:19] on the third option for the viewport
+[00:09:21] shading and that will bring in the
+[00:09:22] texture again the first thing you want
+[00:09:24] to do is if you look to the middle right
+[00:09:25] of your screen you should see the render
+[00:09:27] tab which looks like a camera make sure
+[00:09:29] you go and click on that for the render
+[00:09:31] engine setting make sure you click on
+[00:09:33] cycles and if you can make sure your
+[00:09:35] device is set to GPU compute as this
+[00:09:38] will help render a lot quicker once
+[00:09:39] you're done there go up to the top left
+[00:09:42] click add and click on the camera this
+[00:09:46] should add in a camera at the very
+[00:09:47] bottom as you can see right here and
+[00:09:49] what we're going to do is go up and
+[00:09:50] click on view go to cameras go to active
+[00:09:54] camera and that will put you in the
+[00:09:56] perspective of the camera you then want
+[00:09:58] to go to view navigation and walk
+[00:10:01] navigation just in case you have a 65%
+[00:10:03] keyboard this will allow you to use W
+[00:10:05] ASD to moving camera around if you hold
+[00:10:08] down shift it will allow you to go
+[00:10:09] slightly quicker what you want to do now
+[00:10:11] is pose it right in front of your Roblox
+[00:10:13] Avatar then we're going to go to the
+[00:10:15] right again to the output setting and
+[00:10:17] I'm going to be changing the resolution
+[00:10:19] to 2000x 2000 of course if your PC is a
+[00:10:22] bit slow at rendering you could do a
+[00:10:24] th000 by a th000 but if your PC is
+[00:10:27] fairly good 2,000 x 2,000 will give you
+[00:10:29] the best quality depending on how fast
+[00:10:31] it takes you to render it now as you can
+[00:10:33] see our wings are slightly out of it so
+[00:10:35] what we're going to do is go back to
+[00:10:36] view navigation walk navigation and move
+[00:10:40] out just so that everything is fully in
+[00:10:42] view of our Roblox Avatar if you want to
+[00:10:44] go and get out of the camera view hold
+[00:10:46] down the scroll wheel on the mouse and
+[00:10:48] just look out and you will no longer be
+[00:10:50] in the camera perspective then you can
+[00:10:51] go and click off in a random part to
+[00:10:53] deselect the camera now the next thing
+[00:10:55] we're going to do is go up to the top
+[00:10:56] right again to where the four circles
+[00:10:58] are and we're going to click on the
+[00:10:59] viewport shading tab on the very last
+[00:11:02] one this will show you the perspective
+[00:11:04] of the lighting and of course this may
+[00:11:06] be really laggy to actually run on your
+[00:11:08] PC depending so if you're having a
+[00:11:10] problem go to the right click on the
+[00:11:12] render Tab and go to the EV just for the
+[00:11:15] meantime this will allow it to run a lot
+[00:11:17] smoother just so you can see what the
+[00:11:18] lighting is going to look like and so
+[00:11:20] you can set it up to add lighting go to
+[00:11:22] the top left click on ADD click on light
+[00:11:26] and click on area light you should see a
+[00:11:28] small box here where if you have the
+[00:11:29] move tool selected you could go and move
+[00:11:32] it out and if you go and highlight the
+[00:11:34] very corner you could click and drag to
+[00:11:36] increase the size of the light box where
+[00:11:38] you're then going to want to do is
+[00:11:39] position one to the right and one to the
+[00:11:42] left of your Roblox Avatar and it
+[00:11:44] doesn't need to be too far away just
+[00:11:46] slightly to the side of it you can also
+[00:11:48] go and click on the data tab or the
+[00:11:50] light bulb looking one if you click on
+[00:11:52] that that will allow you to change the
+[00:11:53] shape of this from a square to an
+[00:11:55] ellipse as you can see it looks like a
+[00:11:57] really long oval so you click the corner
+[00:11:59] again you can go and basically make it
+[00:12:01] as close to a square as you can go and
+[00:12:03] hit crl C then crl + V to duplicate this
+[00:12:07] and move it over to the other side next
+[00:12:09] just click off into an empty space so
+[00:12:11] nothing is selected click on one of the
+[00:12:13] light sources and as you can see there
+[00:12:14] is a small yellow dot if you click on
+[00:12:17] the dot and drag it with your mouse you
+[00:12:19] can actually move it onto your Roblox
+[00:12:20] Avatar as you can see do that with both
+[00:12:23] of the lights this makes sure that the
+[00:12:26] entire light is pointing directly at the
+[00:12:28] Roblox Avatar next what we're going to
+[00:12:30] do is we are going to be playing around
+[00:12:31] with the lighting so make sure you have
+[00:12:33] the lighting selected go down to the
+[00:12:35] light bu part that says data and then
+[00:12:37] for the power we are going to left click
+[00:12:39] and drag till we're able to go and see
+[00:12:42] the light as you can see it may take
+[00:12:45] quiet a bit a good starting point is
+[00:12:47] going to be 500 watts so make sure to go
+[00:12:49] and adjust these to 500 WTS for both of
+[00:12:52] the lights as you can see that is pretty
+[00:12:54] well lit in my opinion if you want you
+[00:12:56] could also go and select one of the
+[00:12:57] lights and change the color so if you
+[00:13:00] want something that's more like a sunset
+[00:13:01] you could slightly drag and more towards
+[00:13:03] the orange part of it or if you want
+[00:13:04] blue you can do that as well so it gives
+[00:13:06] you some area to play around with the
+[00:13:08] color of it so let's say we wanted to
+[00:13:09] look a little bit more like a natural
+[00:13:11] lighting and stuff so one this one's
+[00:13:13] going to be the white lighting this one
+[00:13:15] is going to be more like the sun which
+[00:13:16] is going to be this texture right here
+[00:13:18] if you guys want to go and copy it over
+[00:13:20] if not you can do two fully complete
+[00:13:22] white lights that is totally fine from
+[00:13:24] here we're going to go back up to the
+[00:13:26] render tab or the camera icon looking
+[00:13:28] one click on that and we're going to go
+[00:13:29] back down to Cycles just to see how this
+[00:13:32] is fully going to look this may be
+[00:13:34] really laggy depending on your PC of
+[00:13:35] course but here is our entire render of
+[00:13:38] course from here what we can also do
+[00:13:39] again is go up to the top left hit file
+[00:13:42] hit save or if you haven't already make
+[00:13:44] sure to save everything right now as
+[00:13:46] your Roblox rig just so you're able to
+[00:13:48] open it back up and this is where you're
+[00:13:49] going to start with now let's say if you
+[00:13:51] guys want to go and have headless this
+[00:13:52] is one thing I will add in for you guys
+[00:13:54] all you have to do is click on the head
+[00:13:55] hit X and hit delete and there you have
+[00:13:58] headlight really nice and really simple
+[00:14:01] now from here let's say you want to go
+[00:14:02] and pose your object what you want to do
+[00:14:04] is go to the top right again and make
+[00:14:06] sure you're on the third circle which is
+[00:14:08] the viewport shading one and as you can
+[00:14:09] see it's going to run a lot smoother
+[00:14:12] from here you want to go and click on
+[00:14:13] the gear icon go over to object mode and
+[00:14:17] make sure you're in pose mode from here
+[00:14:19] you can go and deselect everything and
+[00:14:20] click on just one of these areas and if
+[00:14:23] you have the rotate part selected you're
+[00:14:25] able to rotate that arm as you see fit
+[00:14:27] to create a very specific pose if your
+[00:14:30] arm looks like this and you want to move
+[00:14:31] it up more use the arrow tool to go and
+[00:14:34] adjust where the arm is to make a look a
+[00:14:37] lot more natural I will be going and
+[00:14:39] doing the exact same thing with this arm
+[00:14:41] and you can go and create whatever kind
+[00:14:42] of pose you want to go and do if you
+[00:14:44] want to go and look at some other
+[00:14:46] YouTube thumbnails you can really see
+[00:14:48] what is really possible with the posing
+[00:14:50] you have here you can also go ahead and
+[00:14:51] do this with the legs if you want to do
+[00:14:53] multiple at a time hold shift and click
+[00:14:55] on two sections this will allow you to
+[00:14:57] evenly rotate both Parts click off on
+[00:15:00] this one left click on one hold shift
+[00:15:02] then left click on the other one and
+[00:15:04] then rotate again this basically allows
+[00:15:06] you to rotate them at the exact same
+[00:15:08] width so if you want to go and make the
+[00:15:10] exact same adjustments you can now for
+[00:15:12] this I'm going to rotate it slightly out
+[00:15:14] and same with this leg as well so it
+[00:15:15] looks like a more natural pose now for
+[00:15:17] me this looks totally fine but of course
+[00:15:19] this really depends on what you want for
+[00:15:21] your thumbnail once you're done make
+[00:15:22] sure you go back up to the top left
+[00:15:24] click on pose mode and click on object
+[00:15:26] mode from here you can go back up and
+[00:15:29] put on the viewport shading tab again
+[00:15:31] for the fourth circle just to see the
+[00:15:32] lighting and how it's going to look you
+[00:15:34] can then go and click on your camera as
+[00:15:36] you can see right here go up to the top
+[00:15:38] left click on view cameras active camera
+[00:15:42] and make sure that your entire Avatar is
+[00:15:44] in frame next you want to go to the
+[00:15:45] render Tab and you want to click on the
+[00:15:47] film section and from there you want to
+[00:15:49] go and click on transparent this will
+[00:15:51] make the background transparent so it is
+[00:15:53] just your Roblox Avatar now once your
+[00:15:55] Roblox Avatar is in frame fully and you
+[00:15:57] like where it's positioned you can go to
+[00:15:59] the top left click on render and click
+[00:16:01] on render image once you do that it will
+[00:16:03] load up this image right here and
+[00:16:05] depending on how good your PC is it may
+[00:16:07] take a decent amount of time trying to
+[00:16:09] render the full image of course you can
+[00:16:11] decrease the size to 1,00 by 1,000
+[00:16:14] instead of 2,000 x 2000 to increase the
+[00:16:17] speed time once the image is done
+[00:16:18] rendering in the top left it should look
+[00:16:20] something like this you're then able to
+[00:16:22] go and click on image click on save as
+[00:16:25] then locate your Roblox blender file
+[00:16:27] click on that right click and you want
+[00:16:30] to go and add a new folder and call this
+[00:16:32] renders you could then go and click on
+[00:16:34] the renders folder and title it whatever
+[00:16:37] you want to go and call it for me I like
+[00:16:39] going in chronological order so I'll
+[00:16:40] call it whatever my avatar name is and
+[00:16:42] do like 1 2 3 4 so on and so on but then
+[00:16:46] you go click save as image and there you
+[00:16:49] guys go now once your render is fully
+[00:16:51] complete what you can do is go to the
+[00:16:53] top right hit the X icon and make sure
+[00:16:55] you do not save any of these changes or
+[00:16:58] this will be your default starting
+[00:16:59] position whenever you open up your
+[00:17:00] blender file so click on don't save so
+[00:17:03] that now when we go and open up our rig
+[00:17:05] again it will go back to the default
+[00:17:07] setting of where it was so we could go
+[00:17:09] and pose it again to how we want it to
+[00:17:11] be if you have any questions feel free
+[00:17:13] to go and comment those down below and I
+[00:17:15] will try to answer them to the best of
+[00:17:17] my ability and I hope to see you guys in
+[00:17:19] the next one bye-bye

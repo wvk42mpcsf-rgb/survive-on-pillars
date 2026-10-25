@@ -1,0 +1,48 @@
+PHOENIX (LEGENDARY) — "IGNITION"   mockup v1, 22.5 s, 1280x720 30fps
+
+PLOT (setup -> turn -> payoff, only works for Phoenix)
+A burnt-out grey world, ash falling like snow. The placeholder dummy stands like an ash statue with one dying ember in its chest,
+beating like a heart. The beats slow and stop, the dummy crumbles to ash and the SCREEN ITSELF burns away (the cutscene "dies" —
+a fake ending). One ember is left on the ash pile... it beats again. Every ash flake in the air reverses and ignites, a firestorm
+spirals up, the dummy re-forms from the sparks, fire wings tear open with a phoenix cry, it launches into the sky, arcs as a
+fireball and DIVE-BOMBS the camera (his real ability: Phoenix Dive + Rebirth). Impact -> reveal.
+
+PALETTE / LOOK
+Phase 1: high-key cold ash (pale grey sky, charcoal silhouettes, grey ash) — the ember is the ONLY colour.
+Flip at the rebirth: black + one fire ramp (deep red -> orange -> gold -> white core). Stylised noise-flames, glow, embers.
+Font: Metamorphous (OFL, mythic Greek feel) — burn-in letters for the line, molten forged letters for the title.
+Line (text + voice): "Death isn't my end..."  /  "...it's my ignition."
+
+BEATS
+0.0  extreme close-up on the ember in the chest, pulling back to reveal the ash world (heartbeats 0.55/1.55/2.6/3.75/5.0/6.2, slowing)
+3.3  "Death isn't my end..." burns into the sky letter by letter (VO)
+6.6  heart stops, dummy crumbles to ash top-down, blown away
+7.0-8.6  the whole frame burns away from the edges inward (glowing burn front) -> black
+8.6  one ember on the ash pile, heartbeat ring
+9.2  ignition: all ash reverses, each flake lights up as a rising spark (heartbeats accelerate)
+10.4  fire column + spark tornado;  10.9 "...it's my ignition." forged in molten letters (VO)
+12.2  dummy re-forms from the sparks, bottom-up
+13.4  FIRE WINGS tear open (shockwave, phoenix cry), the text blows away
+14.4  crouch + launch straight up (ground shock ring, fire trail)
+15.0  night sky: the tiny phoenix arcs across as a comet with fire wings and tail
+16.6  turns, folds its wings and dives at the camera (speed lines)
+17.5  IMPACT (2-frame flash, fire ring clears outward) -> reveal: dummy with fire wings over a cracked, glowing crater
+18.2  "PHOENIX" forges in, LEGENDARY tag (255,200,50);  20.2 one big wing-beat;  fade to black at 22.5
+
+ROBLOX PORT (2D ScreenGui layers)
+- Ash world: 3 parallax ImageLabels (sky gradient, far/mid ridge with dead trees, foreground mound) + 2 smoke-plume flipbooks.
+- Ash/ember particles: ~150 small ImageLabels per layer, positions tweened from tables (or a UI particle module); colour tween grey->orange on ignition.
+- Dummy: ViewportFrame with the default R6 dummy (static poses: idle, reborn, crouch, dive) — no new model.
+- Crumble + screen burn: flipbook spritesheets (8x8) of the burn mask over a captured frame, or a UIGradient Transparency sweep with a noise texture.
+- Fire column / fire wings / comet tail: looping flame flipbooks (pre-rendered from this renderer) on ImageLabels; wings = 2 rotating wing sprites.
+- Text: per-letter TextLabels/ImageLabels with tweens (colour hot->cool), Metamorphous uploaded as image glyphs or a custom font face.
+- Impact: white-orange frame (2 frames), UIStroke ring ImageLabel scaling out, camera-shake by offsetting the root Frame.
+- Audio: heartbeat, crackle, roar, phoenix cry, boom + VO as Sound objects on a timeline.
+
+
+=== v2 (Oct 25, 05:30) — phoenix_v2.mp4 / _v2_send.mp4 / _v2_grid.jpg (same timeline + soundtrack as v1) ===
+- 0-6.6 s alive: glowing cracks split the ash statue and an ember pulse ripples out through them on every heartbeat; four wind gusts blow sheets of ash across (the ember flares in each); slow camera orbit (parallax ridges + statue turning); the head sinks over the beats then DROPS on the last one.
+- No dead gap: after the burn-away the burnt world keeps smouldering (ember veins + specks pulsing with the heartbeat), the ash pile glows, and big heartbeat glow rings pulse out from the ember.
+- Fire column rebuilt from layered licking flame tongues (3 depths, each a 16-frame lick) instead of one noise blob — the same sprites make the launch blast and the crater fire.
+- Final hold never stops: wings breathe, a heartbeat ember glows in the reborn chest, embers rise across the frame, a gold glint sweeps across PHOENIX every 1.8 s.
+- Roblox port pack: port/ (layers.json, images/, audio/, PORT-NOTES.md, port_preview_emulated.mp4).

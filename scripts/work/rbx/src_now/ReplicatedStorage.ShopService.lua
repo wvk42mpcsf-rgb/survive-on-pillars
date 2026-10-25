@@ -1,0 +1,177 @@
+-- ShopService (Tab, Oct 2026): the shop's CLIENT wiring, with no visuals in it.
+-- A shop view (StarterGui.ShopGui.<ShopConfig.View>) draws the shop and calls these; swapping the look never
+-- touches purchases, ownership, balances or codes. Everything server-side is authoritative:
+--   passes   -> MarketplaceService:PromptGamePassPurchase  (LeaderboardManager + DataManager grant Pass_<name>)
+--   products -> MarketplaceService:PromptProductPurchase   (LeaderboardManager.ProcessReceipt grants cash / rolls)
+--   codes    -> ReplicatedStorage.RedeemCode (RemoteFunction, ServerScriptService.CodesServer)
+--   cash buys of the legacy passes -> ReplicatedStorage.ShopPurchase (ServerScriptService.ShopPurchaseHandler)
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local MarketplaceService = game:GetService("MarketplaceService")
+
+local Config = require(ReplicatedStorage:WaitForChild("ShopConfig"))
+local player = Players.LocalPlayer
+
+local Shop = {}
+Shop.Config = Config
+Shop.Catalog = Config.Catalog
+Shop.Art = Config.Art or {}
+
+-- tiny signal
+local function signal()
+	local s = { fns = {} }
+	function s:Connect(fn)
+		table.insert(self.fns, fn)
+		local c = { Connected = true }
+		function c.Disconnect()
+			c.Connected = false
+			local i = table.find(s.fns, fn)
+			if i then table.remove(s.fns, i) end
+		end
+		return c
+	end
+	function s:Fire(...)
+		for _, fn in ipairs(table.clone(self.fns)) do task.spawn(fn, ...) end
+	end
+	return s
+end
+
+Shop.BalanceChanged = signal()      -- (cash, rolls)
+Shop.OwnershipChanged = signal()    -- (passKey, owned)
+Shop.GlobalLuckChanged = signal()   -- (active, ownerName)
+Shop.PurchaseFinished = signal()    -- ("pass" | "product", key, bought)
+Shop.CashPurchaseResult = signal()  -- (status, itemId, itemName) from the legacy cash shop remote
+
+-- ===== numbers =====
+function Shop.format(n)
+	local s = tostring(math.floor(tonumber(n) or 0))
+	while true do
+		local k
+		s, k = s:gsub("^(-?%d+)(%d%d%d)", "%1,%2")
+		if k == 0 then break end
+	end
+	return s
+end
+
+-- ===== catalog lookups =====
+function Shop.pass(key) return Config.GamePasses[key] end
+function Shop.product(key) return Config.Products[key] end
+function Shop.price(item)
+	if item.kind == "pass" then local g = Config.GamePasses[item.key] return g and g.price or 0 end
+	if item.kind == "product" then local p = Config.Products[item.key] return p and p.price or 0 end
+	return 0
+end
+function Shop.amount(item)
+	local p = item.kind == "product" and Config.Products[item.key]
+	return p and p.amount or 0, p and p.type or nil
+end
+function Shop.section(key)
+	for _, s in ipairs(Config.Catalog or {}) do if s.key == key then return s end end
+end
+
+-- ===== ownership =====
+function Shop.owns(passKey)
+	for _, a in ipairs(Config:ownedAttrs(passKey)) do
+		if player:GetAttribute(a) == true then return true end
+	end
+	return false
+end
+do
+	local watched = {}
+	for key in pairs(Config.GamePasses) do
+		for _, a in ipairs(Config:ownedAttrs(key)) do
+			watched[a] = watched[a] or {}
+			table.insert(watched[a], key)
+		end
+	end
+	for attr, keys in pairs(watched) do
+		player:GetAttributeChangedSignal(attr):Connect(function()
+			for _, k in ipairs(keys) do Shop.OwnershipChanged:Fire(k, Shop.owns(k)) end
+		end)
+	end
+end
+
+-- ===== buying (never spends anything by itself: Roblox shows its own confirm prompt) =====
+-- returns false, reason when the item can't be bought here
+function Shop.buyPass(key)
+	local g = Config.GamePasses[key]
+	if not g or (g.gamepassId or 0) <= 0 then return false, "unavailable" end
+	if Shop.owns(key) then return false, "owned" end
+	local ok = pcall(function() MarketplaceService:PromptGamePassPurchase(player, g.gamepassId) end)
+	return ok, ok and nil or "prompt_failed"
+end
+function Shop.buyProduct(key)
+	local p = Config.Products[key]
+	if not p or (p.productId or 0) <= 0 then return false, "unavailable" end
+	local ok = pcall(function() MarketplaceService:PromptProductPurchase(player, p.productId) end)
+	return ok, ok and nil or "prompt_failed"
+end
+function Shop.buy(item)
+	if item.kind == "pass" then return Shop.buyPass(item.key) end
+	if item.kind == "product" then return Shop.buyProduct(item.key) end
+	return false, "unknown"
+end
+local shopRemote = ReplicatedStorage:FindFirstChild("ShopPurchase")
+function Shop.buyWithCash(legacyItemId) -- the old in-game cash prices (ServerScriptService.ShopCatalog)
+	shopRemote = shopRemote or ReplicatedStorage:FindFirstChild("ShopPurchase")
+	if not shopRemote then return false, "unavailable" end
+	shopRemote:FireServer(legacyItemId)
+	return true
+end
+task.spawn(function()
+	shopRemote = shopRemote or ReplicatedStorage:WaitForChild("ShopPurchase", 10)
+	if shopRemote then
+		shopRemote.OnClientEvent:Connect(function(status, id, nm) Shop.CashPurchaseResult:Fire(status, id, nm) end)
+	end
+end)
+
+local passById, productById = {}, {}
+for k, g in pairs(Config.GamePasses) do if (g.gamepassId or 0) > 0 then passById[g.gamepassId] = k end end
+for k, p in pairs(Config.Products) do if (p.productId or 0) > 0 then productById[p.productId] = k end end
+MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(plr, id, bought)
+	if plr == player then Shop.PurchaseFinished:Fire("pass", passById[id], bought == true) end
+end)
+MarketplaceService.PromptProductPurchaseFinished:Connect(function(uid, id, bought)
+	if uid == player.UserId then Shop.PurchaseFinished:Fire("product", productById[id], bought == true) end
+end)
+
+-- ===== codes =====
+-- yields; returns ok, message (message is ready to show)
+local redeemBusy = false
+function Shop.redeem(code)
+	if type(code) ~= "string" or code:gsub("%s", "") == "" then return false, "Type a code first!" end
+	if redeemBusy then return false, "One sec..." end
+	local rf = ReplicatedStorage:FindFirstChild("RedeemCode") or ReplicatedStorage:WaitForChild("RedeemCode", 5)
+	if not rf then return false, "Codes are offline right now" end
+	redeemBusy = true
+	local ok, res = pcall(function() return rf:InvokeServer(code) end)
+	redeemBusy = false
+	if ok and type(res) == "table" then return res.ok == true, tostring(res.msg or "") end
+	return false, "Try again in a sec!"
+end
+
+-- ===== balances =====
+local coinsValue
+function Shop.cash() return coinsValue and coinsValue.Value or 0 end
+function Shop.rolls() return player:GetAttribute("Rolls") or 0 end
+local function fireBalance() Shop.BalanceChanged:Fire(Shop.cash(), Shop.rolls()) end
+player:GetAttributeChangedSignal("Rolls"):Connect(fireBalance)
+task.spawn(function()
+	local ls = player:WaitForChild("leaderstats", 30)
+	coinsValue = ls and (ls:FindFirstChild("Coins") or ls:WaitForChild("Coins", 10))
+	if coinsValue then coinsValue.Changed:Connect(fireBalance) end
+	fireBalance()
+end)
+
+-- ===== global luck (server sets these while a Global 2x Luck owner is in the server) =====
+function Shop.globalLuck()
+	return workspace:GetAttribute("GlobalLuck2x") == true, workspace:GetAttribute("GlobalLuckOwner") or ""
+end
+local function fireGL() Shop.GlobalLuckChanged:Fire(Shop.globalLuck()) end
+workspace:GetAttributeChangedSignal("GlobalLuck2x"):Connect(fireGL)
+workspace:GetAttributeChangedSignal("GlobalLuckOwner"):Connect(fireGL)
+
+-- ===== settings =====
+function Shop.reducedMotion() return player:GetAttribute("ReducedMotion") == true end
+
+return Shop

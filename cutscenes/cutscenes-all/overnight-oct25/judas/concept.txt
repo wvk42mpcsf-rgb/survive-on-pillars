@@ -1,0 +1,53 @@
+JUDAS — "Thirty Pieces"   (LEGENDARY · ability: Betrayal)        v1 mockup, 21.9 s, 1280x720 30fps
+Not in game. Nothing published. Character = default grey R6 placeholder (as shadows on a wall).
+
+PLOT (setup -> turn -> payoff)
+A candle lights a stone wall. On it, the SHADOWS of two R6 friends, one with his arm round the other.
+Silver coins start dropping onto the table, one by one, a roman counter ticking I ... XXX, faster and faster.
+With every coin, Judas's shadow grows taller and leans over his friend, his hand creeping above the friend's head,
+while the friend keeps talking, unaware. At XXX: "That's all you were worth."
+A draft kills the candle. In the dark ONE GOLD EYE opens on the wall (his Midas eye; scarred shut on the other side),
+looks at the friend, and a crimson lock-on reticle MARKS him. The eye melts down the wall into the floor and slides
+behind the friend. The candle re-lights: Judas's shadow is gone... the dagger blade rises out of the floor first,
+then his shadow stands up BEHIND the friend, gold eye lit -> crimson slash, the friend is shoved forward out of frame,
+the coins burst at the camera. One coin spins up and lands face-on: JUDAS · BETRAYAL · XXX, his shadow alone on the wall.
+Fits the real ability: mark the target, throw down the 30 pieces of silver, melt into shadow, step out behind, backstab-shove.
+
+LOOK
+Palette: near-black + ONE warm candle GOLD glow; silver coins; CRIMSON only for the mark, the reticle and the stab
+(same rule as Chronos's red flip). Line art: carved stone arch framing the "shadow theatre", keystone engraved XXX,
+engraved coin sprite + hero coin with curved rim text. Font: Cinzel (engraved Roman capitals, OFL).
+Techniques: real-time candle light falloff + flicker (shadows sway opposite the flame), shadow growth as the story,
+parallax foreground chalice (defocused), camera push to the eye in the dark, eye-light lighting the wall, lock-on
+reticle, crimson crescent slash, light sweep across the hero coin, film grain, vignette.
+
+LINE
+"Thirty pieces."   ...   "That's all you were worth."
+
+BEATS (seconds)
+0.0-0.5   black -> spark, candle catches; light spreads over the wall, two shadows revealed (friends)
+1.4-3.0   friend's shadow laughs, flame breathes, dust in the light
+3.3       first coin lands (I). "Thirty pieces." types in
+3.3-10.2  coins I..XXX accelerating (0.55 s -> 0.07 s apart); Judas's shadow grows/leans; friend drops his arm, gestures
+          (oblivious); Judas's hand creeps up over the friend's head
+10.2      XXX. 10.65 "That's all" / 11.25 "you were worth."
+12.35     draft: flame bends, text dissolves; 12.9 candle OUT (ember + smoke)
+13.25     gold eye opens (camera pushes in to it); 13.8 it looks left
+14.1      crimson reticle closes + locks on the friend's shadow, crimson outline
+14.75     eye melts down the wall, a crimson ripple slides along the floor behind him
+15.6      candle re-lights (2-frame gold flash); friend alone, looks around
+16.15     dagger blade, then Judas's shadow, rises from the floor behind him
+16.77     STAB: crimson slash (3 red frames), shake, friend shoved off-frame, 30 coins burst at camera
+17.37     hero coin spins up out of the burst
+18.57     coin lands face-on (JUDAS · BETRAYAL · XXX, gold eye inlay), title JUDAS + LEGENDARY (255,200,50); coins rain
+21.17     2-frame gold flash -> fade (back to game)
+
+PORT TO ROBLOX (ScreenGui, no 3D needed)
+- Wall/arch/table = 1 painted ImageLabel; the candle light = 2-3 stacked radial-gradient ImageLabels whose
+  ImageTransparency/Size flicker by script.
+- Shadows = R6 silhouette ImageLabels (one per limb so arms can rotate: Rotation + AnchorPoint at the shoulder);
+  "growth" = TweenService on Size/Position. Flame = 6-frame flipbook. Coins = one coin sprite, spin = tween Size.X.
+- Roman counter / text = TextLabels (Cinzel is in Roblox's Font list? -> if not, upload the text as images).
+- Eye, reticle, slash crescent, hero coin = custom images; reticle = 4 rotated tick images tweened inward.
+- Camera push = scale/position tween of one parent Frame holding all wall layers.
+- Sound: our own synth (mockup); in game swap to uploaded versions of the same sounds.

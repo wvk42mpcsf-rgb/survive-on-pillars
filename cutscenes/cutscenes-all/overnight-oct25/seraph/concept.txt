@@ -1,0 +1,48 @@
+SERAPH (CELESTIAL) — "THE WINDOW"   mockup v1, 22.1 s, 1280x720 30fps
+
+PLOT (setup -> turn -> payoff, only works for Seraph)
+Inside a dark cathedral a huge stained-glass rose window shows a figure in glass — the placeholder dummy, arms raised to a tiny glass
+sun, praying. Dawn lights the window ring by ring with chimes. Cracks spread from the figure's chest, ticking faster and faster.
+The window SHATTERS inward and the shards hang in the air in slow motion — behind them the real dummy stands in the light where the
+glass figure was. The hanging shards fly to its back and lock into SIX stained-glass wings (a real seraph has six) and the window's
+gold rim becomes its halo. One wing-beat, it launches; the camera flies through the empty window into the sky; it rises through
+the clouds and the title appears. Uses Seraph's real ability (true flight) and its avatar colours.
+
+PALETTE / LOOK
+Warm cathedral dark (umber stone) + stained glass in the Seraph avatar's own colours: white (245,245,250), gold (215,175,60),
+sky blue (120,200,255), with black lead lines. Light = warm gold god-rays and dust. Sky at the end: blue -> gold dawn.
+Totally different language from Chronos (line art) and Phoenix (fire): flat glass shapes with lead outlines, mottled glass, glints.
+Fonts: Cormorant Garamond Italic for the line, UnifrakturMaguntia (blackletter, cathedral) for the title.
+Line (text + layered choir-voice): "They prayed for an angel..."  /  "...so I answered."
+
+BEATS
+0.0  tilt up from the dark nave to the rose window (dust in the light);  1.0 "They prayed for an angel..." (VO)
+2.2-5.7  window lights ring by ring (outer petals, roundels, medallion), each with a chime; the glass figure lights last
+7.2-10.2  cracks spread from the figure's chest on 11 accelerating ticks, light leaking through
+10.3  SHATTER (2-frame flash, shake) -> 10.8 shards hang in slow motion, the real dummy stands in the light
+11.2  "...so I answered." (VO)
+12.7-14.2  shards fly to its back and morph into six glass wings; the gold rim pieces become the halo; arms lower
+14.2  light sweep across the finished wings;  14.8 one big wing-beat, launches up
+15.0  camera pushes through the empty window into the light
+16.0  sky: rises through cloud layers, glory rays behind it, glass shards orbiting
+17.4  arrives and spreads all six wings;  17.7 "Seraph" (blackletter, glass-styled + light sweep), CELESTIAL tag (255,230,140); fade at 22.1
+
+ROBLOX PORT (2D ScreenGui layers)
+- Window: ~170 ImageLabels (one per glass piece) on a Frame, or 4 ring images; "lighting up" = tween ImageColor3/transparency per piece.
+- Lead/tracery: one overlay ImageLabel. God rays: 2 additive ray images + dust particle ImageLabels.
+- Cracks: a crack flipbook (11 frames, one per tick) on top of the window.
+- Shatter: each glass piece is already its own ImageLabel -> tween Position/Rotation/Size outward (fast then very slow);
+  fake 3D tumble = tween Size.X. Gather = tween each piece to its wing slot (68 slots) + crossfade to the feather image.
+- Dummy: ViewportFrame default R6 dummy (back-lit silhouette, then front-lit) — no new model.
+- Wings/halo: the 68 feather pieces + 32 halo pieces as ImageLabels parented to a wing Frame; flap = rotate the 6 wing Frames.
+- Camera push: scale the whole window Frame up from its centre; sky = gradient + 3 scrolling cloud ImageLabels + rotating glory-rays image.
+- Title: pre-rendered "Seraph" image (gold glass + lead outline) + a UIGradient sweep for the glint.
+- Audio: choir pad, chimes, crack ticks, shatter, wing whoomps, bells + VO as Sound objects.
+
+
+=== v2 (Oct 25, 05:30) — seraph_v2.mp4 / _v2_send.mp4 / _v2_grid.jpg (same timeline + soundtrack as v1) ===
+- Opening is lit: moonlight shafts through the clerestory with moonlit patches on the floor, brighter candle flicker + warm pools, the window glows faintly from the first frame.
+- The glass figure is real leaded glass: robe, sleeves, cuffs and legs cut into separate panes (white / gold / sky blue / deep blue) with lead lines, not a flat grey silhouette.
+- Sky rebuilt: 5 parallax cloud layers with lit tops, darker bellies and silver linings near the light, volumetric shafts through the gaps, blue sky opened up behind the seraph and front clouds never veil it.
+- Ending: the glass settles into a tidy halo of orbiting glass — 16 lancets + 12 diamonds on two counter-rotating tilted rings with faint orbit trails, passing behind and in front of the figure, glinting as they turn (no confetti).
+- Roblox port pack: port/ (layers.json, images/, audio/, PORT-NOTES.md, port_preview_emulated.mp4).

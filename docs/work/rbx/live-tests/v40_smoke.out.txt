@@ -1,0 +1,9 @@
+COMPLETE None {"results": [40]}
+OUTPUT PlaceVersion 40
+OUTPUT KitHandler 50/100/250 true true true Legendary counter true rate limit true
+OUTPUT DataManager legendaryPityCounter load+save+default true DataSaveCore present true
+OUTPUT RollView v39 true true true true
+OUTPUT RollViewV38 kept disabled true V37 disabled true
+OUTPUT ShopView OpenSection true HudSkin cash true
+OUTPUT require SopUI true
+OUTPUT v40 equip no pity reset true SelectKit setKit kept true pity writes in KitHandler 9

@@ -1,0 +1,5 @@
+REPLACE ServerScriptService.ItemHandler bugfix/v59/src/ItemHandler.lua bugfix/v59/old/ItemHandler.lua
+REPLACE ServerScriptService.RoundSystem bugfix/v59/src/RoundSystem.lua bugfix/v59/old/RoundSystem.lua
+REPLACE ServerScriptService.CenterLootSpawner bugfix/v59/src/CenterLootSpawner.lua bugfix/v59/old/CenterLootSpawner.lua
+REPLACE ServerScriptService.KitManager bugfix/v59/src/KitManager.lua bugfix/v59/old/KitManager.lua
+REPLACE ServerScriptService.WaterDeath bugfix/v59/src/WaterDeath.lua bugfix/v59/old/WaterDeath.lua

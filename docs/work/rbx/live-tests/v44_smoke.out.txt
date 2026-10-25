@@ -1,0 +1,8 @@
+COMPLETE None {"results": [44]}
+OUTPUT PlaceVersion 44
+OUTPUT CombatUtil v44 true true
+OUTPUT live speed math 30.399999618530273 16
+OUTPUT shield protects true
+OUTPUT BotAI loads true
+OUTPUT refund true toast true
+OUTPUT v43 kept true true v41 true

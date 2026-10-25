@@ -1,0 +1,4 @@
+REPLACE StarterGui.RoundUILocalScript bugfix/v55/src/RoundUILocalScript.lua bugfix/v55/old/RoundUILocalScript.lua
+REPLACE StarterPlayer.StarterPlayerScripts.KitAbilityUI bugfix/v55/src/KitAbilityUI.lua bugfix/v55/old/KitAbilityUI.lua
+NEW StarterPlayer.StarterPlayerScripts AbilityFeel LocalScript bugfix/v55/src/AbilityFeel.lua
+NEW StarterPlayer.StarterPlayerScripts HudFeel LocalScript bugfix/v55/src/HudFeel.lua

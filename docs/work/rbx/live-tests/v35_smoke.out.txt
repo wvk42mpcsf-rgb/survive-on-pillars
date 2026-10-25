@@ -1,0 +1,5 @@
+COMPLETE None {"results": [35]}
+OUTPUT PlaceVersion 35
+OUTPUT PotionManager v35 true true
+OUTPUT ItemsView v35 true true
+OUTPUT KitHandler RollLuck true

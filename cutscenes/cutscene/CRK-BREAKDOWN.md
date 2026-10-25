@@ -1,0 +1,11 @@
+CRK 'Epic Cotton Cookie' draw animation — beat breakdown (ref: files/game/cutscene/crk-cotton-ref.webm, actual draw = 0:05.5-0:33; strips crk-ref-strip.jpg, beats-0-20.jpg, beats-20-40.jpg)
+1. 0:05.5 GATE: ornate pastel-blue/pink gate (Gacha 'oven') fills screen, light bursts through the middle seam, doors swing open -> pure white flash.
+2. 0:07 SILHOUETTE: through the open gate, a small silhouette of the cookie stands in a bright white/pink room; it fills with an iridescent rainbow/pearl gradient (holo shimmer) and grows toward camera; camera pushes in.
+3. 0:09 SWIRL: quick dark-magenta swirl/whip transition with sparkles, then grey/white flash.
+4. 0:10 QUOTE CARD: soft pale-blue sky gradient with drifting sparkles, a faint themed emblem (here a little crown/lantern icon) fades in, then the character's quote types in, centered, bold dark text ("You'd be surprised how one small light can light up so many roads."). Holds ~2s, fades to white.
+5. 0:12.5 SPOTLIGHT TEASES: black screen with soft oval vignette 'peeks' at close-up details of the character, slowly panning (themed props: bubbles/orbs, a lantern, a bell, sleeve/hair), each ~1.5s with dust sparkles, dark between.
+6. 0:20 FINAL TEASE -> WHITE FLASH: last close-up of the face, then full white flash.
+7. 0:21 REVEAL: full character splash on a themed decorated background (branches, bells, glowing orbs — 'decorations involving the character'), slow push-in, light rays/lens flare, sparkle particles.
+8. 0:22.5 UI SLAMS IN: NAME banner top-right ('Cotton Cookie') with a small rarity tag ('Epic') + role tag, a red 'NEW' stamp badge top-left, and a speech-box quote bottom-center ('I hope this light will reach all corners of this land...'). Holds ~10s until tap.
+Total ~16s, skippable (tap). Music swells, chimes on flashes.
+SOP mapping: gate = SOP-themed pillar gate; silhouette = the blessing's R6 avatar black/rainbow; quote = per-blessing line; spotlight teases = close-ups of the blessing avatar's signature parts + its themed props (Chronos hourglass, Hot Potato bomb, Swimmer water, Infinity symbol...); reveal = avatar posed on a themed set with the blessing's decorations + rarity colours; UI = blessing name + rarity tag (rarity colour) + NEW badge (first time) + quote box. Must be skippable. RollView is LOCKED: separate script listening to roll results.

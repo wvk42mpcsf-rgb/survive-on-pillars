@@ -1,0 +1,1 @@
+REPLACE ServerScriptService.WinnerCrown night/v75/new/WinnerCrown.lua night/v75/old/WinnerCrown.lua

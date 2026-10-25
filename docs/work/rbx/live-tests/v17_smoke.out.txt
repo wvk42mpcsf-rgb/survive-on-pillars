@@ -1,0 +1,7 @@
+COMPLETE None {"results": [17]}
+OUTPUT PlaceVersion 17
+OUTPUT LocalScript BuilderV5Legacy disabled
+OUTPUT LocalScript BattlePassView enabled
+OUTPUT SopUI true FX true
+OUTPUT require SopUI true 
+OUTPUT BattlePassData true 25 3000

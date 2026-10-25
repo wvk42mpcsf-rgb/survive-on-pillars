@@ -1,0 +1,83 @@
+    0.0 05:53:28 start
+   55.4 05:54:24 dismiss click
+   60.9 05:54:29 dismiss click
+   66.3 05:54:34 dismiss click
+   72.3 05:54:40 zoom out 3
+   72.6 05:54:41 cycle 1: held slot 5 (457)
+   72.6 05:54:41 unequip: pressed 5
+   73.5 05:54:42 S tap (face camera)
+   74.1 05:54:42 cycle 1: Q KEY (no click)
+   81.4 05:54:49 jump
+   83.8 05:54:52 walk W/S 0.15
+   86.5 05:54:55 run (sprint on) W/S 0.15, sprint off
+   88.4 05:54:57 jump
+   91.8 05:55:00 turn left
+   95.9 05:55:04 turn right
+  100.4 05:55:09 cycle 2: held slot 4 (455)
+  100.5 05:55:09 unequip: pressed 4
+  101.3 05:55:09 S tap (face camera)
+  102.0 05:55:10 cycle 2: Q KEY (no click)
+  109.2 05:55:17 jump
+  111.7 05:55:20 walk W/S 0.15
+  114.4 05:55:22 run (sprint on) W/S 0.15, sprint off
+  116.3 05:55:24 jump
+  119.7 05:55:28 turn left
+  123.7 05:55:32 turn right
+  128.3 05:55:36 cycle 3: held slot None (13)
+  129.2 05:55:37 S tap (face camera)
+  129.8 05:55:38 cycle 3: Q KEY (no click)
+  137.2 05:55:45 jump
+  139.5 05:55:48 walk W/S 0.15
+  142.2 05:55:50 run (sprint on) W/S 0.15, sprint off
+  144.2 05:55:52 jump
+  147.6 05:55:56 turn left
+  151.5 05:56:00 turn right
+  156.2 05:56:04 cycle 4: held slot None (13)
+  157.1 05:56:05 S tap (face camera)
+  157.7 05:56:06 cycle 4: Q KEY (no click)
+  165.0 05:56:13 jump
+  167.5 05:56:16 walk W/S 0.15
+  170.1 05:56:18 run (sprint on) W/S 0.15, sprint off
+  172.0 05:56:20 jump
+  175.5 05:56:24 turn left
+  179.5 05:56:28 turn right
+  184.0 05:56:32 cycle 5: held slot None (0)
+  184.9 05:56:33 S tap (face camera)
+  185.5 05:56:34 cycle 5: Q KEY (no click)
+  192.9 05:56:41 jump
+  195.2 05:56:43 walk W/S 0.15
+  197.9 05:56:46 run (sprint on) W/S 0.15, sprint off
+  199.8 05:56:48 jump
+  203.3 05:56:51 turn left
+  207.3 05:56:55 turn right
+  211.8 05:57:00 cycle 6: held slot 3 (478)
+  211.8 05:57:00 unequip: pressed 3
+  212.7 05:57:01 S tap (face camera)
+  213.4 05:57:01 cycle 6: Q KEY (no click)
+  220.6 05:57:09 jump
+  223.0 05:57:11 walk W/S 0.15
+  225.7 05:57:14 run (sprint on) W/S 0.15, sprint off
+  227.7 05:57:16 jump
+  231.1 05:57:19 turn left
+  235.1 05:57:23 turn right
+  239.7 05:57:28 cycle 7: held slot 2 (484)
+  239.7 05:57:28 unequip: pressed 2
+  240.5 05:57:29 S tap (face camera)
+  241.2 05:57:29 cycle 7: Q KEY (no click)
+  248.5 05:57:37 jump
+  250.9 05:57:39 walk W/S 0.15
+  253.6 05:57:42 run (sprint on) W/S 0.15, sprint off
+  255.6 05:57:44 jump
+  258.9 05:57:47 turn left
+  262.9 05:57:51 turn right
+  267.5 05:57:56 cycle 8: held slot 2 (520)
+  267.5 05:57:56 unequip: pressed 2
+  268.4 05:57:56 S tap (face camera)
+  269.0 05:57:57 cycle 8: Q KEY (no click)
+  276.3 05:58:04 jump
+  278.7 05:58:07 walk W/S 0.15
+  280.6 05:58:09 run (sprint on) W/S 0.15, sprint off
+  280.7 05:58:09 jump
+  281.1 05:58:09 turn left
+  281.6 05:58:10 turn right
+  281.6 05:58:10 end

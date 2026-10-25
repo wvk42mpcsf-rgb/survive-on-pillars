@@ -1,0 +1,2 @@
+REPLACE StarterGui.HUD.HudSkin /home/user/tab/work/rbx/bugfix/v50/src/HudSkin.lua /home/user/tab/work/rbx/bugfix/v50/HudSkin.old.lua
+REPLACE StarterPlayer.StarterPlayerScripts.DeviceLayout /home/user/tab/work/rbx/bugfix/v50/src/DeviceLayout.lua /home/user/tab/work/rbx/bugfix/v50/DeviceLayout.old.lua

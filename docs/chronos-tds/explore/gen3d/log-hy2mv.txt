@@ -1,0 +1,4 @@
+[   1.3s] submit 200 {"status":"IN_QUEUE","request_id":"01a16001-a0e2-7a02-9f1f-b549307ecf6c","response_url":"https://queue.fal.run/fal-ai/hunyuan3d/requests/01a16001-a0e2-7a02-9f1f-b549307ecf6c","status_url":"https://queue.fal.run/fal-ai/hunyuan3d/requests/01a16001-a0e2-7a02-9f1f-b549307ecf6c/status","cancel_url":"https://queue.fal.run/fal-ai/hunyuan3d/requests/01a16001-a0e2-7a02-9f1f-b549307ecf6c/cancel","logs":null,"metrics":{},"queue_position":0,"user_queue_position":0,"user_queued_count":1}
+[  37.9s] result 200 {"model_mesh":{"url":"https://v3b.fal.media/files/b/0aaf4f1b/AjlgqhSmDprsjImYWsoDG_multiview_mesh-1792612090-686893.glb","content_type":"model/gltf-binary","file_name":"multiview_mesh-1792612090-686893.glb","file_size":5393552},"seed":686893}
+[  38.4s] saved /home/user/tab/files/game/chronos-tds/explore/gen3d/hy2mv_model_mesh.glb 5393552
+[  38.4s] END
