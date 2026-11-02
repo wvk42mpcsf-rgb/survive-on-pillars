@@ -1,7 +1,12 @@
 # Survive On Pillars (SOP) - private backup
 
-Private backup of Nguyen's Survive On Pillars files. Storage and version history only.
+Private backup of the owner's Survive On Pillars files. Storage and version history only.
 Nothing in this repo is connected to Roblox, and nothing here is published.
+
+## Current state (2026-11-01)
+- The live test place is **SOP Test v597** (PRIVATE), published 2026-11-01 7:23 PM ET on top of v596: avatar-only fixes, all scripts byte-identical to v596. See `docs/VERSIONS.md`.
+- **v597 is the base now.** The place files in `place/` here are old (v508 and earlier): never publish them; re-publishing an older version wipes the avatar fixes.
+- The v597 place file is not in this repo (place files and meshes stay off GitHub for now).
 
 ## Layout
 - place/ - the current place file (surviveonpillars-TEST.rbxl = live v508)
